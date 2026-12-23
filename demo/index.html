@@ -3,116 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
 <title>InvoiceGuard — Sentry SDK 3.x Agent Tracing Viewer</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iIzFFM0E1RiIvPjxwYXRoIGQ9Ik0xMiA0LjVsNi41IDIuNHY0LjhjMCA0LTIuOCA2LjUtNi41IDcuMy0zLjctLjgtNi41LTMuMy02LjUtNy4zVjYuOUwxMiA0LjV6IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTguNSAxMmgybDEuMi0yLjQgMS42IDQuOCAxLjItMi40aDEuMyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+">
 <style>
   :root {
-    color-scheme: dark;
-    --bg: #0c0a12;
-    --surface: #14111d;
-    --surface-raised: #1c1828;
-    --surface-sunken: #0f0c17;
-    --surface-hover: #241f35;
-    --border: #2b243d;
-    --border-strong: #42375c;
-    --text: #f1edf9;
-    --text-secondary: #c8bfe0;
-    --text-muted: #9c90b8;
-    --accent: #7c5dfa;
-    --accent-soft: rgba(124, 93, 250, 0.16);
-    --ok: #34c78a;
-    --ok-soft: rgba(52, 199, 138, 0.14);
-    --warn: #e0a63b;
-    --warn-soft: rgba(224, 166, 59, 0.14);
-    --err: #e55b65;
-    --err-soft: rgba(229, 91, 101, 0.15);
-    --span-agent: #7c5dfa;
-    --span-chat: #58a6d6;
-    --span-tool: #a88beb;
-    --span-verify: #34c78a;
+    color-scheme: light;
+    --bg: #F7F8FA;
+    --panel: #FFFFFF;
+    --mat: #F1F5F9;
+    --active: #EEF2F7;
+    --hover: #F3F6FA;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --ink: #0F172A;
+    --ink-2: #334155;
+    --ink-muted: #526071;
+    --accent: #1E3A5F;
+    --accent-hover: #162D4B;
+    --accent-soft: #EEF2F7;
+    --ok-ink: #166534;
+    --ok-bg: #ECFDF5;
+    --ok-border: #BBF7D0;
+    --err-ink: #991B1B;
+    --err-bg: #FEF2F2;
+    --err-border: #FECACA;
+    --warn-ink: #92400E;
+    --warn-bg: #FFFBEB;
+    --warn-border: #FDE68A;
+    --bar-agent: #1E3A5F;
+    --bar-chat: #3B6E9C;
+    --bar-tool: #64748B;
+    --bar-verify: #15803D;
+    --bar-err: #B91C1C;
+    --bar-warn: #B45309;
+    --radius: 8px;
+    --radius-sm: 6px;
     --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-mono: "Cascadia Code", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
-    --radius: 10px;
-    --radius-sm: 7px;
+    --fs-base: 14px;
+    --fs-title: 17px;
+    --fs-h2: 16px;
   }
 
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
-
-  ::selection { background: var(--accent-soft); color: var(--text); }
+  ::selection { background: #DBEAFE; color: var(--ink); }
 
   html, body {
     margin: 0;
     padding: 0;
+    min-height: 100%;
     overflow-x: hidden;
     background: var(--bg);
-    color: var(--text);
+    color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: var(--fs-base);
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
   }
 
-  button, input, label, select { font: inherit; }
+  button, input, select, summary { font: inherit; color: inherit; }
 
   button:focus-visible,
-  label.btn:focus-within,
-  .span-btn:focus-visible,
-  select:focus-visible {
+  select:focus-visible,
+  summary:focus-visible,
+  label.btn:focus-within {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
-  /* Header */
+  /* 56px single-row top bar */
   .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    min-height: 56px;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 14px 20px;
-    padding: 16px 24px;
-    background: var(--surface);
+    gap: 16px;
+    padding: 6px 20px;
+    background: var(--panel);
     border-bottom: 1px solid var(--border);
   }
 
-  .brand {
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #FFFFFF;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    margin: 0;
+    font-size: var(--fs-title);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .status-live { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); }
+  .status-live .status-dot { background: var(--bar-verify); }
+  .status-dry { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-ink); }
+  .status-dry .status-dot { background: var(--bar-warn); }
+  .status-empty { background: var(--mat); border-color: var(--border-strong); color: var(--ink-2); }
+  .status-empty .status-dot { background: var(--ink-muted); }
+
+  .topbar-kpis {
     display: flex;
     align-items: center;
     gap: 12px;
     min-width: 0;
+    overflow: hidden;
+    font-size: var(--fs-base);
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
-  .brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: var(--accent-soft);
-    border: 1px solid var(--border-strong);
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    color: #bfb0ff;
-  }
-
-  .brand h1 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    line-height: 1.25;
-  }
-
-  .brand-sub {
-    margin: 2px 0 0;
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-
-  .loader-bar {
-    display: flex;
-    flex-wrap: wrap;
+  .kpi-item {
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .kpi-item b { color: var(--ink); font-weight: 700; }
+  .kpi-item.is-err { color: var(--err-ink); font-weight: 600; }
+  .kpi-item.is-ok { color: var(--ok-ink); font-weight: 600; }
+  .kpi-item.is-warn { color: var(--warn-ink); font-weight: 600; }
+
+  .kpi-sep {
+    width: 1px;
+    height: 16px;
+    background: var(--border-strong);
+    flex-shrink: 0;
   }
 
   .btn {
@@ -124,34 +184,36 @@
     padding: 0 14px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
-    background: var(--surface-raised);
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 500;
+    background: var(--panel);
+    color: var(--ink);
+    font-size: var(--fs-base);
+    font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 140ms ease, border-color 140ms ease;
+    transition: background-color 120ms ease, border-color 120ms ease;
   }
 
-  .btn:hover { background: var(--surface-hover); border-color: var(--accent); }
+  .btn:hover { background: var(--hover); border-color: var(--accent); }
+  .btn:disabled { opacity: 0.48; cursor: not-allowed; }
 
   .btn-primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #ffffff;
+    color: #FFFFFF;
   }
 
-  .btn-primary:hover { background: #6b4ce8; border-color: #6b4ce8; }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
-  .btn-ghost {
-    background: transparent;
+  .btn-quiet {
+    background: var(--bg);
     border-color: var(--border);
-    color: var(--text-secondary);
+    color: var(--ink-2);
   }
 
-  .btn-ghost:hover { background: var(--surface-raised); color: var(--text); }
+  .btn-quiet:hover { background: var(--active); color: var(--ink); border-color: var(--border-strong); }
 
-  .btn input[type="file"] {
+  .btn-file { position: relative; }
+  .btn-file input[type="file"] {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -159,780 +221,944 @@
     clip: rect(0 0 0 0);
   }
 
-  /* Mode banner */
-  .banner {
+  /* Native popover menu */
+  .import-popover {
+    position: fixed;
+    inset: auto;
+    top: 60px;
+    right: 20px;
+    margin: 0;
+    padding: 14px;
+    width: min(300px, calc(100vw - 24px));
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+    color: var(--ink);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .import-popover:is(:popover-open, .\:popover-open),
+  .import-popover.is-open {
+    display: flex;
+  }
+
+  .popover-head {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 24px;
-    font-size: 14px;
-    font-weight: 600;
-    border-bottom: 1px solid var(--border);
+    justify-content: space-between;
+    gap: 8px;
   }
 
-  .banner-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
+  .popover-title {
+    margin: 0;
+    font-size: var(--fs-base);
+    font-weight: 700;
+    color: var(--ink);
   }
 
-  .banner-live { background: var(--ok-soft); color: #6be2ae; }
-  .banner-live .banner-dot { background: var(--ok); }
-  .banner-dry { background: var(--warn-soft); color: #f0c265; }
-  .banner-dry .banner-dot { background: var(--warn); }
-  .banner-empty { background: var(--surface-raised); color: var(--text-secondary); }
-  .banner-empty .banner-dot { background: var(--text-muted); }
+  .popover-copy {
+    margin: 0;
+    font-size: var(--fs-base);
+    color: var(--ink-muted);
+  }
+
+  .popover-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .popover-actions .btn { width: 100%; justify-content: flex-start; }
 
   .notice {
-    margin: 14px 24px 0;
+    margin: 12px 20px 0;
     padding: 10px 14px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--err);
-    background: var(--err-soft);
-    color: #ffb8bd;
-    font-size: 14px;
+    border: 1px solid var(--err-border);
+    background: var(--err-bg);
+    color: var(--err-ink);
+    font-size: var(--fs-base);
+    font-weight: 500;
     display: none;
   }
 
   .notice.visible { display: block; }
 
-  /* Main layout */
-  .shell {
-    max-width: 1480px;
-    margin: 0 auto;
-    padding: 18px 24px 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  /* Mobile / tablet KPI summary strip (hidden on desktop) */
+  .mobile-kpis {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 10px 16px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-base);
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Unified KPI strip */
-  .kpi-strip {
+  /* 3-Column Swiss Workbench */
+  .workbench {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
+    grid-template-columns: 248px minmax(340px, 0.92fr) minmax(420px, 1.15fr);
+    min-height: calc(100vh - 102px);
+    background: var(--bg);
   }
 
-  .kpi-cell {
-    padding: 14px 16px;
+  /* Column 1: Scan Queue Rail */
+  .queue-rail {
+    background: var(--panel);
     border-right: 1px solid var(--border);
-    min-width: 0;
-  }
-
-  .kpi-cell:last-child { border-right: none; }
-
-  .kpi-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-muted);
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-  }
-
-  .kpi-val {
-    margin-top: 6px;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .kpi-val.is-ok { color: #6be2ae; }
-  .kpi-val.is-err { color: #f68d94; }
-  .kpi-val.is-warn { color: #f0c265; }
-
-  .kpi-sub {
-    margin-top: 4px;
-    font-size: 12.5px;
-    color: var(--text-secondary);
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
-  }
-
-  /* Filter & Case Selector */
-  .toolbar {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-  }
-
-  .filter-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 44px;
-    padding: 0 13px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-secondary);
-    font-size: 13.5px;
-    font-weight: 500;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
-  }
-
-  .pill:hover { background: var(--surface-raised); color: var(--text); border-color: var(--border-strong); }
-  .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
-  .pill.pill-lie.active { background: var(--err-soft); border-color: var(--err); color: #ffd1d4; }
-
-  .pill-count {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .pill.active .pill-count { color: var(--text-secondary); }
-
-  .case-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-bottom: 2px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--border-strong) transparent;
-  }
-
-  .case-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 13px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: 13px;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .case-chip:hover { background: var(--surface-raised); color: var(--text); }
-  .case-chip.active { background: var(--surface-raised); border-color: var(--accent); color: var(--text); }
-
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .dot-ok { background: var(--ok); }
-  .dot-lie { background: var(--err); }
-  .dot-miss { background: var(--warn); }
-  .dot-none { background: var(--text-muted); }
-
-  /* Main Side-by-Side Explorer */
-  .explorer {
-    display: grid;
-    grid-template-columns: minmax(320px, 0.86fr) minmax(0, 1.34fr);
-    gap: 16px;
-    align-items: start;
-  }
-
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
     min-width: 0;
+    max-height: calc(100vh - 56px);
+    position: sticky;
+    top: 56px;
   }
 
-  .panel-head {
+  .queue-controls {
+    padding: 12px 12px 10px;
+    border-bottom: 1px solid var(--border);
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .queue-head {
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 13px 16px;
-    background: var(--surface-raised);
-    border-bottom: 1px solid var(--border);
+    gap: 8px;
   }
 
-  .panel-title {
+  .pane-h2 {
     margin: 0;
-    font-size: 15px;
+    font-size: var(--fs-h2);
     font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--text);
+    letter-spacing: -0.015em;
+    color: var(--ink);
   }
 
-  .panel-title code {
+  .queue-count {
     font-family: var(--font-mono);
-    font-size: 13.5px;
-    color: #cabdff;
-    font-weight: 600;
+    font-size: var(--fs-base);
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
   }
 
-  .seg-group {
-    display: inline-flex;
+  .seg {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
+    background: var(--bg);
     overflow: hidden;
-    background: var(--surface-sunken);
+  }
+
+  .seg-inline {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    overflow: hidden;
+    flex-shrink: 0;
   }
 
   .seg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
     min-height: 44px;
     padding: 0 12px;
     border: none;
     border-right: 1px solid var(--border);
     background: transparent;
-    color: var(--text-secondary);
-    font-size: 13px;
+    color: var(--ink-2);
+    font-size: var(--fs-base);
     font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
+    transition: background-color 120ms ease, color 120ms ease;
   }
 
   .seg-btn:last-child { border-right: none; }
-  .seg-btn:hover { background: var(--surface-raised); color: var(--text); }
-  .seg-btn.active { background: var(--accent-soft); color: var(--text); }
+  .seg-btn:hover { background: var(--hover); color: var(--ink); }
+  .seg-btn.active { background: var(--panel); color: var(--ink); font-weight: 700; }
   .seg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-  .badge-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 11px 16px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-raised);
-    color: var(--text-secondary);
-    font-size: 12px;
-    font-weight: 600;
-    font-family: var(--font-mono);
-    white-space: nowrap;
-  }
-
-  .badge-ok { background: var(--ok-soft); border-color: rgba(52, 199, 138, 0.45); color: #6be2ae; }
-  .badge-err { background: var(--err-soft); border-color: rgba(229, 91, 101, 0.55); color: #ff9fa5; }
-  .badge-warn { background: var(--warn-soft); border-color: rgba(224, 166, 59, 0.48); color: #f4ca76; }
-  .badge-info { background: var(--accent-soft); border-color: rgba(124, 93, 250, 0.45); color: #cdc1ff; }
-
-  .crop-selector {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    padding: 9px 16px;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface-sunken);
-  }
-
-  .crop-chip {
+  .class-select {
+    width: 100%;
     min-height: 44px;
-    padding: 0 11px;
+    padding: 0 10px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--panel);
+    color: var(--ink);
+    font-size: var(--fs-base);
     cursor: pointer;
   }
 
-  .crop-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
-
-  .scan-well {
-    padding: 16px;
-    background: var(--surface-sunken);
+  .queue-list {
+    padding: 8px;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 320px;
+    flex-direction: column;
+    gap: 2px;
+    overflow-y: auto;
+    flex: 1;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
   }
 
-  .scan-well img {
+  .queue-row {
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .queue-row:hover { background: var(--hover); }
+  .queue-row.active {
+    background: var(--active);
+    border-color: var(--border-strong);
+  }
+
+  .queue-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .queue-id {
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .queue-cls {
+    font-size: var(--fs-base);
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .queue-status {
+    font-size: var(--fs-base);
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .st-ok { color: var(--ok-ink); }
+  .st-err { color: var(--err-ink); }
+  .st-warn { color: var(--warn-ink); }
+  .st-muted { color: var(--ink-muted); }
+
+  /* Column 2: Document Viewer */
+  .scan-pane {
+    background: var(--mat);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .scan-sticky {
+    position: sticky;
+    top: 56px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pane-head {
+    padding: 12px 18px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 12px;
+  }
+
+  .scan-heading {
+    min-width: 0;
+  }
+
+  .scan-sub {
+    margin: 2px 0 0;
+    font-size: var(--fs-base);
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .crop-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chip-btn {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--panel);
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .chip-btn:hover { background: var(--hover); color: var(--ink); }
+  .chip-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); font-weight: 700; }
+
+  .scan-stage {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 280px;
+  }
+
+  .scan-stage img {
     display: block;
     max-width: 100%;
-    max-height: 620px;
+    max-height: 540px;
     width: auto;
     height: auto;
-    border-radius: 6px;
+    border-radius: 4px;
     border: 1px solid var(--border);
-    background: #ffffff;
+    background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
   }
 
   .scan-fallback {
     width: 100%;
+    max-width: 480px;
     padding: 20px;
-    border-radius: 8px;
-    border: 1px dashed var(--border-strong);
-    background: var(--surface);
-    color: var(--text-secondary);
-    font-size: 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: var(--panel);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
 
   .scan-fallback h3 {
-    margin: 0 0 8px;
-    font-size: 15px;
-    color: var(--text);
+    margin: 0 0 6px;
+    font-size: var(--fs-h2);
+    color: var(--ink);
   }
 
   .scan-fallback p {
     margin: 0 0 12px;
-    color: var(--text-muted);
-    font-size: 13.5px;
+    color: var(--ink-muted);
+    font-size: var(--fs-base);
   }
 
-  .meta-kv {
+  .kv-dl {
     display: grid;
     grid-template-columns: max-content 1fr;
-    gap: 5px 14px;
-    font-size: 13px;
-  }
-
-  .meta-kv dt { color: var(--text-muted); }
-  .meta-kv dd {
-    margin: 0;
-    color: var(--text);
-    font-family: var(--font-mono);
-    overflow-wrap: anywhere;
-  }
-
-  .oracle-strip {
-    padding: 12px 16px;
-    border-top: 1px solid var(--border);
-    background: var(--surface);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .oracle-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-  }
-
-  .oracle-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .oracle-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 8px 10px;
-    border-radius: var(--radius-sm);
-    background: var(--surface-sunken);
-    border: 1px solid var(--border);
-    font-size: 13px;
-  }
-
-  /* Right panel: release comparison waterfall */
-  .releases-wrap {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .release-block {
-    border-bottom: 1px solid var(--border);
-  }
-
-  .release-block:last-child { border-bottom: none; }
-
-  .release-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 12px;
-    padding: 12px 16px;
-    background: var(--surface-raised);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .release-name {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .release-metrics {
-    display: flex;
-    flex-wrap: wrap;
     gap: 6px 14px;
-    padding: 9px 16px;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-    color: var(--text-secondary);
-    font-variant-numeric: tabular-nums;
+    margin: 0;
+    font-size: var(--fs-base);
   }
 
-  .release-metrics b { color: var(--text); }
-
-  .axis-row {
-    display: grid;
-    grid-template-columns: minmax(220px, 300px) minmax(110px, 1fr) 82px;
-    gap: 10px;
-    padding: 7px 16px 4px;
+  .kv-dl dt { color: var(--ink-muted); }
+  .kv-dl dd {
+    margin: 0;
+    color: var(--ink);
     font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
   }
 
-  .axis-ticks {
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .span-list {
-    padding: 4px 10px 12px;
+  .verdict-footer {
+    padding: 6px 18px 10px;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    gap: 2px;
   }
 
-  .span-item {
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-  }
-
-  .span-item.open {
-    border-color: var(--border-strong);
-    background: var(--surface-sunken);
-  }
-
-  .span-btn {
-    width: 100%;
-    min-height: 44px;
-    display: grid;
-    grid-template-columns: minmax(220px, 300px) minmax(110px, 1fr) 82px;
-    gap: 10px;
+  .verdict-row {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    padding: 6px 8px;
-    border: none;
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: var(--text);
-    text-align: left;
-    cursor: pointer;
-    font-size: 13px;
-    transition: background-color 120ms ease;
+    justify-content: space-between;
+    gap: 6px 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-base);
   }
 
-  .span-btn:hover { background: var(--surface-hover); }
+  .verdict-row:last-child { border-bottom: none; }
 
-  .span-info {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-  }
-
-  .span-info.child {
-    padding-left: 14px;
-  }
-
-  .span-top {
-    display: flex;
+  .verdict-left {
+    display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    min-width: 0;
+    color: var(--ink-2);
   }
 
-  .op-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .op-agent { background: var(--span-agent); }
-  .op-chat { background: var(--span-chat); }
-  .op-tool { background: var(--span-tool); }
-  .op-verify { background: var(--span-verify); }
-  .op-err { background: var(--err); }
-
-  .span-name {
+  .verdict-left code {
     font-family: var(--font-mono);
-    font-size: 12.5px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: var(--text);
+    font-size: var(--fs-base);
+    color: var(--ink);
+    font-weight: 700;
   }
 
-  .span-tags {
-    display: flex;
+  .verdict-right {
+    display: inline-flex;
     flex-wrap: wrap;
-    gap: 4px;
     align-items: center;
+    gap: 6px;
   }
 
-  .op-tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-muted);
-  }
-
-  .outcome-pill {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    padding: 1px 6px;
-    border-radius: 999px;
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
-  }
-  .outcome-ok { color: #6be2ae; background: var(--ok-soft); border-color: rgba(52, 199, 138, 0.4); }
-  .outcome-schema_error, .outcome-error { color: #ff9fa5; background: var(--err-soft); border-color: rgba(229, 91, 101, 0.5); }
-  .outcome-math_mismatch, .outcome-escalated { color: #f4ca76; background: var(--warn-soft); border-color: rgba(224, 166, 59, 0.45); }
-
-  .bar-track {
-    position: relative;
-    height: 18px;
-    border-radius: 4px;
-    background: #0b0912;
-    border: 1px solid var(--border);
-    overflow: hidden;
-  }
-
-  .bar {
-    position: absolute;
-    top: 2px;
-    bottom: 2px;
-    border-radius: 3px;
-    min-width: 4px;
-  }
-  .bar-agent { background: var(--span-agent); }
-  .bar-chat { background: var(--span-chat); }
-  .bar-tool { background: var(--span-tool); }
-  .bar-verify { background: var(--span-verify); }
-  .bar-err { background: var(--err); }
-  .bar-warn { background: var(--warn); }
-
-  .dur {
-    text-align: right;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--text-secondary);
-    font-variant-numeric: tabular-nums;
+    background: var(--bg);
+    color: var(--ink-2);
+    font-size: var(--fs-base);
+    font-weight: 600;
     white-space: nowrap;
   }
 
-  .span-drawer {
-    padding: 12px 14px 14px;
-    border-top: 1px solid var(--border);
+  .tag-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); }
+  .tag-err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-ink); }
+  .tag-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-ink); }
+  .tag-mono { font-family: var(--font-mono); font-weight: 500; }
+
+  /* Column 3: Release Comparison Waterfall */
+  .trace-pane {
+    background: var(--bg);
     display: flex;
     flex-direction: column;
-    gap: 10px;
-  }
-
-  .drawer-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .attr-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 8px;
-  }
-
-  .attr-box {
-    padding: 8px 10px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--surface);
     min-width: 0;
   }
 
-  .attr-k {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-muted);
-    overflow-wrap: anywhere;
+  .trace-head {
+    padding: 12px 18px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 12px;
   }
 
-  .attr-v {
-    margin-top: 3px;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--text);
-    overflow-wrap: anywhere;
-  }
-
-  pre.json-view {
-    margin: 0;
-    padding: 12px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: #09070f;
-    color: #ddd6f2;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    line-height: 1.45;
-    overflow-x: auto;
-    max-height: 320px;
-  }
-
-  .empty-box {
-    padding: 36px 24px;
-    text-align: center;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    color: var(--text-secondary);
-  }
-
-  .empty-box h2 {
-    margin: 0 0 8px;
-    font-size: 17px;
-    color: var(--text);
-  }
-
-  .empty-box p {
-    margin: 0 auto 16px;
-    max-width: 560px;
-    color: var(--text-muted);
+  .trace-body {
+    padding: 16px 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
   }
 
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 16px;
-    padding: 10px 16px;
-    border-bottom: 1px solid var(--border);
-    font-size: 12.5px;
-    color: var(--text-muted);
+    gap: 6px 16px;
+    font-size: var(--fs-base);
+    color: var(--ink-muted);
   }
 
   .legend-item {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-family: var(--font-mono);
+    white-space: nowrap;
   }
 
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .sw-agent { background: var(--bar-agent); }
+  .sw-chat { background: var(--bar-chat); }
+  .sw-tool { background: var(--bar-tool); }
+  .sw-verify { background: var(--bar-verify); }
+  .sw-warn { background: var(--bar-warn); }
+  .sw-err { background: var(--bar-err); }
+
+  .release-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .release-head {
+    padding: 10px 14px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+
+  .release-id {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .release-stats {
+    font-size: var(--fs-base);
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .span-list {
+    padding: 6px 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .span-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    display: grid;
+    grid-template-columns: minmax(195px, 1.2fr) minmax(96px, 1fr) 76px;
+    gap: 10px;
+    align-items: center;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 110ms ease, border-color 110ms ease;
+  }
+
+  .span-btn:hover { background: var(--hover); }
+  .span-btn.selected { background: var(--active); border-color: var(--border-strong); }
+
+  .span-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .span-label.child { padding-left: 14px; color: var(--ink-2); }
+  .span-label.is-err { color: var(--err-ink); font-weight: 600; }
+  .span-label.is-ok-verify { color: var(--ok-ink); font-weight: 600; }
+
+  .bar-track {
+    position: relative;
+    height: 12px;
+    border-radius: 3px;
+    background: var(--mat);
+    overflow: hidden;
+  }
+
+  .bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--bar-left, 0%);
+    width: var(--bar-width, 2%);
+    min-width: 4px;
+    border-radius: 3px;
+  }
+
+  .bar-agent { background: var(--bar-agent); }
+  .bar-chat { background: var(--bar-chat); }
+  .bar-tool { background: var(--bar-tool); }
+  .bar-verify { background: var(--bar-verify); }
+  .bar-err { background: var(--bar-err); }
+  .bar-warn { background: var(--bar-warn); }
+
+  .span-dur {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .span-dur.is-err { color: var(--err-ink); font-weight: 600; }
+  .span-dur.is-ok-verify { color: var(--ok-ink); font-weight: 600; }
+
+  .axis-note {
+    display: grid;
+    grid-template-columns: minmax(195px, 1.2fr) minmax(96px, 1fr) 76px;
+    gap: 10px;
+    padding: 6px 16px 2px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .axis-ends {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Inline Span Attribute Inspector (inside active release card) */
+  .inspector-inline {
+    margin: 6px 0 4px;
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .inspector-head {
+    padding: 8px 12px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .inspector-title {
+    margin: 0;
+    font-size: var(--fs-base);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .inspector-title code {
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .inspector-body {
+    padding: 0;
+  }
+
+  .attr-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-base);
+  }
+
+  .attr-table th,
+  .attr-table td {
+    padding: 5px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    overflow-wrap: anywhere;
+  }
+
+  .attr-table th {
+    width: 48%;
+    font-weight: 500;
+    color: var(--ink-muted);
+    background: var(--panel);
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .attr-table td {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .attr-table tr.is-lie td {
+    color: var(--err-ink);
+    background: var(--err-bg);
+  }
+
+  .attr-table tr.is-lie th {
+    color: var(--err-ink);
+    background: var(--err-bg);
+  }
+
+  .attr-table tr:last-child th,
+  .attr-table tr:last-child td { border-bottom: none; }
+
+  .inspector-actions {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .raw-disclosure {
+    border-top: 1px solid var(--border);
+  }
+
+  .raw-disclosure summary {
+    min-height: 44px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-base);
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+    background: var(--bg);
+    list-style: none;
+  }
+
+  .raw-disclosure summary:hover { background: var(--hover); color: var(--ink); }
+
+  pre.json-pre {
+    margin: 0;
+    padding: 12px 14px;
+    background: #F8FAFC;
+    border-top: 1px solid var(--border);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: var(--fs-base);
+    line-height: 1.45;
+    overflow-x: auto;
+    max-height: 320px;
+  }
+
+  .empty-state {
+    padding: 28px 20px;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--ink-2);
+  }
+
+  .empty-state h2 { margin: 0 0 8px; font-size: var(--fs-h2); color: var(--ink); }
+  .empty-state p { margin: 0 auto 14px; max-width: 520px; color: var(--ink-muted); }
+
   footer {
-    max-width: 1480px;
-    margin: 0 auto;
-    padding: 18px 24px 32px;
+    padding: 12px 20px;
+    background: var(--panel);
     border-top: 1px solid var(--border);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 8px 16px;
-    color: var(--text-muted);
-    font-size: 13px;
+    gap: 6px 16px;
+    font-size: var(--fs-base);
+    color: var(--ink-muted);
   }
 
-  /* Responsive */
-  @media (max-width: 1180px) {
-    .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .kpi-cell:nth-child(3) { border-right: none; }
-    .kpi-cell:nth-child(1),
-    .kpi-cell:nth-child(2),
-    .kpi-cell:nth-child(3) { border-bottom: 1px solid var(--border); }
+  /* Tablet: 768px - 1119px */
+  @media (max-width: 1119px) {
+    .topbar-kpis { display: none; }
+    .mobile-kpis { display: flex; }
+
+    .workbench {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      grid-template-rows: auto 1fr;
+    }
+
+    .queue-rail {
+      grid-column: 1 / -1;
+      position: static;
+      max-height: none;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .queue-controls {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 10px 16px;
+    }
+
+    .queue-controls .seg { flex: 0 0 auto; }
+    .queue-controls .class-select { width: auto; min-width: 210px; }
+
+    .queue-list {
+      flex-direction: row;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 8px 16px 12px;
+      gap: 8px;
+    }
+
+    .queue-row {
+      width: auto;
+      min-width: 185px;
+      flex-shrink: 0;
+      border-color: var(--border);
+      background: var(--bg);
+    }
   }
 
-  @media (max-width: 900px) {
-    .topbar { padding: 14px 16px; }
-    .banner { padding: 10px 16px; }
-    .shell { padding: 14px 16px 32px; }
-    .explorer { grid-template-columns: 1fr; }
-    .case-strip { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
-    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .kpi-cell { padding: 12px 13px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .kpi-cell:nth-child(2n) { border-right: none; }
-    .kpi-cell:nth-last-child(-n+2) { border-bottom: none; }
-    .kpi-val { font-size: 20px; }
-    .axis-row { display: none; }
+  /* Mobile: <= 767px (390px & 360px clean stack) */
+  @media (max-width: 767px) {
+    .topbar {
+      padding: 8px 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group { gap: 8px; }
+    .status-pill { padding: 0 8px; }
+
+    .workbench {
+      grid-template-columns: 1fr;
+    }
+
+    .scan-pane {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .scan-sticky { position: static; }
+
+    .pane-head, .trace-head { padding: 12px 14px; }
+    .scan-stage { padding: 14px; min-height: 240px; }
+    .verdict-footer { padding: 12px 14px; }
+    .trace-body { padding: 12px 14px 20px; }
+    .axis-note { display: none; }
+
     .span-btn {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 6px 10px;
     }
-    .bar-track { grid-column: 1 / -1; height: 14px; }
-    .dur { grid-row: 1; grid-column: 2; }
-    footer { padding: 16px; }
+
+    .bar-track { grid-column: 1 / -1; height: 10px; }
+    .span-dur { grid-row: 1; grid-column: 2; }
+
+    .attr-table tbody,
+    .attr-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    .attr-table tr {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .attr-table tr:last-child { border-bottom: none; }
+
+    .attr-table th,
+    .attr-table td {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border-bottom: none;
+    }
+
+    .attr-table tr.is-lie {
+      background: var(--err-bg);
+    }
+
+    .attr-table th {
+      margin-bottom: 2px;
+    }
+
+    .import-popover {
+      right: 12px;
+      left: 12px;
+      width: auto;
+    }
+
+    footer { padding: 12px 14px; }
   }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">
+  <div class="brand-group">
     <div class="brand-mark" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6l8-3z"></path>
         <path d="M7.5 12h2.2l1.6-3 2.1 6 1.6-3h1.5"></path>
       </svg>
     </div>
-    <div>
-      <h1>InvoiceGuard — Sentry SDK 3.x Agent Tracing Viewer</h1>
-      <p class="brand-sub">Multimodal scan preview &amp; release comparison waterfall by Angelo (DAJabonite)</p>
-    </div>
+    <h1 class="brand-name">InvoiceGuard</h1>
+    <span id="statusPill" class="status-pill status-live" title="LIVE TRACE DATA — Recorded from real model usage and Sentry SDK 3.x instrumentation.">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="statusText">Live · 54 runs</span>
+    </span>
   </div>
-  <div class="loader-bar">
-    <label class="btn">Load v1 JSON<input type="file" id="fileV1" accept=".json,application/json"></label>
-    <label class="btn">Load v2 JSON<input type="file" id="fileV2" accept=".json,application/json"></label>
-    <label class="btn">Load L4 JSON<input type="file" id="fileL4" accept=".json,application/json"></label>
-    <button type="button" class="btn btn-ghost" id="clearL4" hidden>Clear L4</button>
-  </div>
+
+  <div id="topbarKpis" class="topbar-kpis" aria-label="Live trace metrics"></div>
+
+  <button type="button" class="btn" id="importBtn" popovertarget="importPopover" aria-controls="importPopover" aria-expanded="false">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 15V3"></path>
+      <path d="M7 10l5 5 5-5"></path>
+      <path d="M4 19h16"></path>
+    </svg>
+    <span>Import JSON</span>
+  </button>
 </header>
 
-<div id="modeBanner" class="banner banner-live" role="status">
-  <span class="banner-dot" aria-hidden="true"></span>
-  <span id="modeBannerText">LIVE TRACE DATA — Recorded from real model usage and Sentry SDK 3.x instrumentation.</span>
+<div id="importPopover" class="import-popover" popover="auto" role="dialog" aria-label="Import local trace JSON">
+  <div class="popover-head">
+    <h2 class="popover-title">Import trace JSON</h2>
+    <button type="button" class="btn btn-quiet" id="closePopoverBtn" aria-label="Close import menu">Close</button>
+  </div>
+  <p class="popover-copy">Inspect any local InvoiceGuard trace file offline in your browser.</p>
+  <div class="popover-actions">
+    <label class="btn btn-file">Load v1 JSON<input type="file" id="fileV1" accept=".json,application/json"></label>
+    <label class="btn btn-file">Load v2 JSON<input type="file" id="fileV2" accept=".json,application/json"></label>
+    <label class="btn btn-file">Load L4 JSON<input type="file" id="fileL4" accept=".json,application/json"></label>
+    <button type="button" class="btn btn-quiet" id="clearL4" hidden>Clear L4 track</button>
+  </div>
 </div>
+
+<div id="mobileKpis" class="mobile-kpis" aria-label="Live trace metrics"></div>
 <div id="errorNotice" class="notice" role="alert"></div>
 
-<main class="shell">
-  <section id="kpiStrip" class="kpi-strip" aria-label="Filtered trace KPIs"></section>
-
-  <section class="toolbar" aria-label="Filters and scan selector">
-    <div id="filterRow" class="filter-row"></div>
-    <div id="caseStrip" class="case-strip"></div>
-  </section>
-
-  <div id="contentRoot"></div>
-</main>
+<main id="workbench" class="workbench"></main>
 
 <footer>
-  <span>Built by Angelo (DAJabonite) &bull; Synthetic zero-PII invoice fixtures</span>
+  <span>Built by Angelo (DAJabonite) &middot; Synthetic zero-PII invoice fixtures</span>
   <span>Sentry SDK 3.x Agent Tracing Challenge (#sentrychallenge)</span>
 </footer>
 
@@ -941,6 +1167,15 @@ const INITIAL_STATE = {"sourceKind":"multimodal-live","scansRel":"../scans","sca
 const FAILURE_CLASSES = ["clean_baseline", "skewed_rotated", "low_contrast_noise", "eu_decimal_locale", "accounting_parens_credit", "corrupted_missing_cell"];
 const SAFE_ID_RE = /^[A-Za-z0-9._-]+$/;
 
+const CLASS_SHORT_LABELS = {
+  clean_baseline: "Clean",
+  skewed_rotated: "Skewed",
+  low_contrast_noise: "Low contrast",
+  eu_decimal_locale: "EU decimal",
+  accounting_parens_credit: "Credit parens",
+  corrupted_missing_cell: "Missing cell"
+};
+
 const LEGACY_CLASS_MAP = {
   case_01_clean_baseline: "clean_baseline",
   case_02_eu_decimal_trap: "eu_decimal_locale",
@@ -948,18 +1183,21 @@ const LEGACY_CLASS_MAP = {
   case_06_missing_cell_escalation: "corrupted_missing_cell"
 };
 
-let appState = {
+const appState = {
   v1: INITIAL_STATE.v1 || null,
   v2: INITIAL_STATE.v2 || null,
   l4: INITIAL_STATE.l4 || null,
   scansRel: INITIAL_STATE.scansRel || "../scans",
   scanManifest: INITIAL_STATE.scanManifest || {},
   availableCrops: new Set(INITIAL_STATE.availableCrops || []),
-  activeFilter: "all",
+  lieToggle: "all",
+  classFilter: "all",
+  releaseFilter: "all",
   selectedId: null,
   imageMode: "original",
   selectedCropId: null,
-  expandedSpanKey: null
+  selectedSpanKey: null,
+  didInitSelection: false
 };
 
 function esc(value) {
@@ -985,43 +1223,33 @@ function safeJsonParse(raw) {
 
 function formatDuration(ms) {
   const n = Number(ms);
-  if (!Number.isFinite(n)) return "0.0 ms";
-  if (n >= 1000) return (n / 1000).toFixed(2) + " s";
-  return n.toFixed(1) + " ms";
+  if (!Number.isFinite(n)) return "0.0ms";
+  if (n >= 1000) return (n / 1000).toFixed(2) + "s";
+  if (n < 1) return n.toFixed(2) + "ms";
+  return n.toFixed(1) + "ms";
 }
 
-function formatDelta(before, after, unit) {
-  if (!Number.isFinite(before) || !Number.isFinite(after)) return "";
-  if (before === 0) return after === 0 ? "0%" : "+" + after + (unit || "");
-  const pct = ((after - before) / before) * 100;
-  return (pct >= 0 ? "+" : "") + pct.toFixed(1) + "%";
+function formatCompactTokens(n) {
+  const v = Number(n || 0);
+  if (v >= 1000000) return (v / 1000000).toFixed(1) + "M";
+  if (v >= 10000) return Math.round(v / 1000) + "K";
+  return v.toLocaleString();
 }
 
-function showError(msg) {
-  const el = document.getElementById("errorNotice");
-  if (!msg) {
-    el.textContent = "";
-    el.classList.remove("visible");
-    return;
-  }
-  el.textContent = msg;
-  el.classList.add("visible");
+function shortClassLabel(fc) {
+  if (!fc) return "Trace case";
+  return CLASS_SHORT_LABELS[fc] || fc.replace(/_/g, " ");
 }
 
-function releaseLabel(trackKey, traceObj) {
-  if (!traceObj) return trackKey;
-  if (typeof traceObj.release === "string" && traceObj.release.trim()) return traceObj.release.trim();
-  const cases = Array.isArray(traceObj.cases) ? traceObj.cases : [];
-  for (const c of cases) {
-    for (const sp of (c.spans || [])) {
-      const rel = sp.attributes && sp.attributes["invoiceguard.release"];
-      if (typeof rel === "string" && rel.trim()) return rel.trim();
-    }
-  }
+function shortReleaseName(trackKey, traceObj) {
+  if (trackKey === "l4") return "2.0.0-openweight-l4";
+  const cases = (traceObj && Array.isArray(traceObj.cases)) ? traceObj.cases : [];
   const hasScan = cases.some(c => typeof c.scan_id === "string" && c.scan_id);
-  if (trackKey === "l4") return "invoiceguard@2.0.0-openweight-l4";
-  if (trackKey === "v1") return hasScan ? "invoiceguard@1.0.0-vision" : "v1 (legacy baseline)";
-  return hasScan ? "invoiceguard@2.0.0-hybrid" : "v2 (legacy fixed)";
+  const rel = traceObj && typeof traceObj.release === "string" ? traceObj.release.trim() : "";
+  if (rel.startsWith("invoiceguard@")) return rel.slice("invoiceguard@".length);
+  if (rel) return rel;
+  if (trackKey === "v1") return hasScan ? "1.0.0-vision" : "v1-legacy";
+  return hasScan ? "2.0.0-hybrid" : "v2-legacy";
 }
 
 function getCaseKey(caseObj) {
@@ -1039,15 +1267,11 @@ function findVerifySpan(caseObj) {
 function extractSpanOutcome(span) {
   if (!span) return null;
   const attrs = span.attributes || {};
-  if (typeof attrs["tool.outcome"] === "string" && attrs["tool.outcome"]) {
-    return attrs["tool.outcome"];
-  }
+  if (typeof attrs["tool.outcome"] === "string" && attrs["tool.outcome"]) return attrs["tool.outcome"];
   if (attrs["error.type"] === "SchemaValidationError") return "schema_error";
   if (span.op === "gen_ai.execute_tool") {
     const outObj = safeJsonParse(attrs["gen_ai.tool.output"]);
-    if (outObj && typeof outObj.tool_outcome === "string" && outObj.tool_outcome) {
-      return outObj.tool_outcome;
-    }
+    if (outObj && typeof outObj.tool_outcome === "string" && outObj.tool_outcome) return outObj.tool_outcome;
     if (span.status === "error" || span.status === "internal_error") return "error";
     return "ok";
   }
@@ -1081,16 +1305,12 @@ function extractCaseMeta(caseObj) {
   const dpi = (typeof dpiRaw === "number" && Number.isFinite(dpiRaw)) ? dpiRaw : null;
 
   let silentLie = false;
-  let silentLieSource = "none";
   if (typeof caseObj.silent_lie === "boolean") {
     silentLie = caseObj.silent_lie;
-    silentLieSource = "oracle";
   } else if (typeof vAttrs["invoice.silent_lie"] === "boolean") {
     silentLie = vAttrs["invoice.silent_lie"];
-    silentLieSource = "oracle";
   } else if (caseObj.verdict === "CLEAN" && caseObj.expected_verdict && caseObj.expected_verdict !== "CLEAN") {
     silentLie = true;
-    silentLieSource = "inferred";
   }
 
   let verifierAgree = null;
@@ -1103,13 +1323,10 @@ function extractCaseMeta(caseObj) {
   }
 
   const expectedVerdict = caseObj.expected_verdict || vAttrs["invoice.expected_verdict"] || null;
-  const expectedTotal = caseObj.expected_total !== undefined ? caseObj.expected_total : (vAttrs["invoice.expected_total"] ?? null);
   const oracleVerified = typeof vAttrs["invoice.oracle_sha256_verified"] === "boolean"
     ? vAttrs["invoice.oracle_sha256_verified"]
     : (typeof caseObj.oracle_sha256_verified === "boolean" ? caseObj.oracle_sha256_verified : null);
-  const agentClaimedClean = typeof vAttrs["invoice.agent_claimed_clean"] === "boolean"
-    ? vAttrs["invoice.agent_claimed_clean"]
-    : (caseObj.verdict === "CLEAN");
+  const hasSchemaErr = (caseObj.spans || []).some(isSchemaErrorSpan);
 
   return {
     key,
@@ -1117,12 +1334,10 @@ function extractCaseMeta(caseObj) {
     skewDeg,
     dpi,
     silentLie,
-    silentLieSource,
     verifierAgree,
     expectedVerdict,
-    expectedTotal,
     oracleVerified,
-    agentClaimedClean
+    hasSchemaErr
   };
 }
 
@@ -1143,19 +1358,30 @@ function extractCropsFromCase(caseObj) {
     crops.push({
       cropId,
       region,
-      width: outObj && outObj.width,
-      height: outObj && outObj.height,
       path: `${appState.scansRel}/crops/${encodeURIComponent(cropId)}.png`
     });
   }
   return crops;
 }
 
+function collectAllCrops(record) {
+  const out = [];
+  const seen = new Set();
+  for (const key of ["v2", "l4", "v1"]) {
+    for (const crop of extractCropsFromCase(record.tracks[key])) {
+      if (seen.has(crop.cropId)) continue;
+      seen.add(crop.cropId);
+      out.push(crop);
+    }
+  }
+  return out;
+}
+
 function activeTracks() {
   const list = [];
-  if (appState.v1) list.push({ key: "v1", data: appState.v1, label: releaseLabel("v1", appState.v1) });
-  if (appState.v2) list.push({ key: "v2", data: appState.v2, label: releaseLabel("v2", appState.v2) });
-  if (appState.l4) list.push({ key: "l4", data: appState.l4, label: releaseLabel("l4", appState.l4) });
+  if (appState.v1) list.push({ key: "v1", shortBtn: "v1", data: appState.v1, label: shortReleaseName("v1", appState.v1) });
+  if (appState.v2) list.push({ key: "v2", shortBtn: "v2", data: appState.v2, label: shortReleaseName("v2", appState.v2) });
+  if (appState.l4) list.push({ key: "l4", shortBtn: "L4", data: appState.l4, label: shortReleaseName("l4", appState.l4) });
   return list;
 }
 
@@ -1163,13 +1389,12 @@ function buildCaseIndex() {
   const tracks = activeTracks();
   const byId = new Map();
   const orderedIds = [];
-
   for (const t of tracks) {
     for (const c of (t.data.cases || [])) {
       const id = getCaseKey(c);
       if (!id) continue;
       if (!byId.has(id)) {
-        byId.set(id, { id, tracks: {}, metas: {}, failureClass: null, anySilentLie: false, v1SilentLie: false, v2SilentLie: false, l4SilentLie: false });
+        byId.set(id, { id, tracks: {}, metas: {}, failureClass: null, anySilentLie: false, v1SilentLie: false, v2SilentLie: false, anySchemaErr: false });
         orderedIds.push(id);
       }
       const rec = byId.get(id);
@@ -1181,17 +1406,19 @@ function buildCaseIndex() {
         rec.anySilentLie = true;
         if (t.key === "v1") rec.v1SilentLie = true;
         if (t.key === "v2") rec.v2SilentLie = true;
-        if (t.key === "l4") rec.l4SilentLie = true;
       }
+      if (meta.hasSchemaErr) rec.anySchemaErr = true;
     }
   }
   return orderedIds.map(id => byId.get(id));
 }
 
-function filterRecords(records, filterName) {
-  if (filterName === "all") return records;
-  if (filterName === "silent_lies") return records.filter(r => r.anySilentLie);
-  return records.filter(r => r.failureClass === filterName);
+function filterRecords(records) {
+  return records.filter(r => {
+    if (appState.lieToggle === "silent_lies" && !r.anySilentLie) return false;
+    if (appState.classFilter !== "all" && r.failureClass !== appState.classFilter) return false;
+    return true;
+  });
 }
 
 function aggregateTrack(records, trackKey) {
@@ -1199,80 +1426,64 @@ function aggregateTrack(records, trackKey) {
   let agree = 0;
   let silentLies = 0;
   let tokens = 0;
-  let toolCalls = 0;
-  let dupes = 0;
-  let durationMs = 0;
-  let schemaErrors = 0;
-  let schemaRecoveries = 0;
   for (const r of records) {
     const c = r.tracks[trackKey];
     const m = r.metas[trackKey];
-    if (!c) continue;
+    if (!c || !m) continue;
     cases += 1;
     if (m.verifierAgree) agree += 1;
     if (m.silentLie) silentLies += 1;
     tokens += Number(c.total_tokens || 0);
-    toolCalls += Number(c.tool_calls || 0);
-    dupes += Number(c.duplicate_tool_calls || 0);
-    durationMs += Number(c.duration_ms || 0);
-    let caseSchemaErrs = 0;
-    for (const sp of (c.spans || [])) {
-      if (isSchemaErrorSpan(sp)) caseSchemaErrs += 1;
-    }
-    schemaErrors += caseSchemaErrs;
-    if (caseSchemaErrs > 0 && m.verifierAgree) schemaRecoveries += caseSchemaErrs;
   }
   return {
     cases,
     agree,
-    accuracyPct: cases ? (agree / cases) * 100 : 0,
     silentLies,
     tokens,
-    toolCalls,
-    dupes,
-    durationMs,
-    avgMs: cases ? durationMs / cases : 0,
-    schemaErrors,
-    schemaRecoveries
+    accuracyPct: cases ? (agree / cases) * 100 : 0
   };
 }
 
-function renderBanner() {
-  const tracks = activeTracks();
-  const banner = document.getElementById("modeBanner");
-  const text = document.getElementById("modeBannerText");
-  document.getElementById("clearL4").hidden = !appState.l4;
-  if (!tracks.length) {
-    banner.className = "banner banner-empty";
-    text.textContent = "EMPTY TRACE STATE — No trace JSON files loaded. Use Load v1 JSON / Load v2 JSON / Load L4 JSON above.";
+function showError(msg) {
+  const el = document.getElementById("errorNotice");
+  if (!msg) {
+    el.textContent = "";
+    el.classList.remove("visible");
     return;
   }
-  const modes = tracks.map(t => String(t.data.mode || "dry-run"));
-  if (modes.every(m => m === "live")) {
-    banner.className = "banner banner-live";
-    text.textContent = "LIVE TRACE DATA — Recorded from real model usage and Sentry SDK 3.x instrumentation (" + tracks.map(t => t.label).join(" vs ") + ").";
-  } else if (modes.some(m => m === "live")) {
-    banner.className = "banner banner-dry";
-    text.textContent = "DRY-RUN SAMPLE — Mixed modes loaded (" + tracks.map(t => t.label + ": " + (t.data.mode || "dry-run")).join(", ") + "). Non-live spans use simulated estimates.";
-  } else {
-    banner.className = "banner banner-dry";
-    text.textContent = "DRY-RUN SAMPLE — Offline simulated tokens and timings (NOT live model or Sentry metrics). Load live JSON files to inspect real runs.";
-  }
+  el.textContent = msg;
+  el.classList.add("visible");
 }
 
-function renderKPIs(filteredRecords) {
-  const el = document.getElementById("kpiStrip");
+function renderStatusAndKpis(filteredRecords) {
   const tracks = activeTracks();
+  const pill = document.getElementById("statusPill");
+  const statusText = document.getElementById("statusText");
+  document.getElementById("clearL4").hidden = !appState.l4;
+
   if (!tracks.length) {
-    el.innerHTML = [
-      ["Accuracy", "—", "Load trace JSON"],
-      ["Silent Lies Caught", "—", "Requires trace data"],
-      ["Total Tokens", "—", "—"],
-      ["Schema Errors / Recoveries", "—", "—"],
-      ["Tool Calls", "—", "—"],
-      ["Latency", "—", "—"]
-    ].map(([l, v, s]) => `<div class="kpi-cell"><div class="kpi-label">${esc(l)}</div><div class="kpi-val">${esc(v)}</div><div class="kpi-sub">${esc(s)}</div></div>`).join("");
+    pill.className = "status-pill status-empty";
+    statusText.textContent = "Empty · 0 runs";
+    pill.title = "No trace JSON files loaded.";
+    document.getElementById("topbarKpis").innerHTML = "";
+    document.getElementById("mobileKpis").innerHTML = "";
     return;
+  }
+
+  const totalRuns = tracks.reduce((sum, t) => sum + ((t.data.cases || []).length), 0);
+  const modes = tracks.map(t => String(t.data.mode || "dry-run"));
+  if (modes.every(m => m === "live")) {
+    pill.className = "status-pill status-live";
+    statusText.textContent = `Live · ${totalRuns} runs`;
+    pill.title = "LIVE TRACE DATA — Recorded from real model usage and Sentry SDK 3.x instrumentation.";
+  } else if (modes.some(m => m === "live")) {
+    pill.className = "status-pill status-dry";
+    statusText.textContent = `DRY-RUN SAMPLE · ${totalRuns} runs`;
+    pill.title = "Mixed live and dry-run tracks loaded; non-live spans use simulated estimates.";
+  } else {
+    pill.className = "status-pill status-dry";
+    statusText.textContent = `DRY-RUN SAMPLE · ${totalRuns} runs`;
+    pill.title = "DRY-RUN SAMPLE — Offline simulated tokens and timings.";
   }
 
   const s1 = appState.v1 ? aggregateTrack(filteredRecords, "v1") : null;
@@ -1280,117 +1491,157 @@ function renderKPIs(filteredRecords) {
   const sL = appState.l4 ? aggregateTrack(filteredRecords, "l4") : null;
   const primary = (s2 && s2.cases > 0) ? s2 : ((s1 && s1.cases > 0) ? s1 : sL);
   const hasBoth = Boolean(s1 && s2 && s1.cases > 0 && s2.cases > 0);
-  const l4Note = (sL && sL.cases > 0) ? ` • L4: ` : "";
 
-  const caughtDelta = hasBoth ? Math.max(0, s1.silentLies - s2.silentLies) : 0;
-  const silentMain = hasBoth
-    ? (s2.silentLies === 0 ? `${caughtDelta} fixed` : `${s2.silentLies} left`)
-    : `${primary ? primary.silentLies : 0} lies`;
-  const silentCls = hasBoth
-    ? (s2.silentLies === 0 ? "is-ok" : "is-err")
-    : (primary && primary.silentLies > 0 ? "is-err" : "is-ok");
-  const silentSub = hasBoth
-    ? `v1: ${s1.silentLies} → v2: ${s2.silentLies}${l4Note ? l4Note + sL.silentLies : ""}`
-    : (sL && sL.cases > 0 ? `L4: ${sL.silentLies}` : `${primary ? primary.cases : 0} case(s) shown`);
+  const items = [];
+  if (hasBoth) {
+    items.push(`<span class="kpi-item">Accuracy <b>${s1.accuracyPct.toFixed(1)}% &rarr; ${Math.round(s2.accuracyPct)}%</b></span>`);
+    const caught = Math.max(0, s1.silentLies - s2.silentLies);
+    if (s2.silentLies === 0 && caught > 0) {
+      items.push(`<span class="kpi-item is-err">${caught} Silent ${caught === 1 ? "Lie" : "Lies"} Caught</span>`);
+    } else if (s2.silentLies > 0) {
+      items.push(`<span class="kpi-item is-err">${s2.silentLies} Silent ${s2.silentLies === 1 ? "Lie" : "Lies"} Left</span>`);
+    } else {
+      items.push(`<span class="kpi-item is-ok">0 Silent Lies</span>`);
+    }
+    items.push(`<span class="kpi-item is-ok">${s2.agree}/${s2.cases} Verified</span>`);
+    items.push(`<span class="kpi-item">${formatCompactTokens(s2.tokens)} tok</span>`);
+  } else if (primary) {
+    items.push(`<span class="kpi-item">Accuracy <b>${primary.accuracyPct.toFixed(1)}%</b></span>`);
+    items.push(`<span class="kpi-item ${primary.silentLies > 0 ? "is-err" : "is-ok"}">${primary.silentLies} Silent ${primary.silentLies === 1 ? "Lie" : "Lies"}</span>`);
+    items.push(`<span class="kpi-item is-ok">${primary.agree}/${primary.cases} Verified</span>`);
+    items.push(`<span class="kpi-item">${formatCompactTokens(primary.tokens)} tok</span>`);
+  }
 
-  const accMain = primary ? `${primary.accuracyPct.toFixed(1)}%` : "—";
-  const accCls = primary && primary.accuracyPct >= 99.9 ? "is-ok" : (primary && primary.accuracyPct < 60 ? "is-err" : "is-warn");
-  const accSub = hasBoth
-    ? `v1: ${s1.agree}/${s1.cases} (${s1.accuracyPct.toFixed(1)}%) → v2: ${s2.agree}/${s2.cases}${l4Note ? l4Note + sL.agree + "/" + sL.cases : ""}`
-    : (primary ? `${primary.agree}/${primary.cases} agree` : "—");
-
-  const tokMain = primary ? primary.tokens.toLocaleString() : "—";
-  const tokSub = hasBoth
-    ? `v1: ${s1.tokens.toLocaleString()} (${formatDelta(s1.tokens, s2.tokens)})${l4Note ? l4Note + sL.tokens.toLocaleString() : ""}`
-    : (sL && sL.cases > 0 ? `L4: ${sL.tokens.toLocaleString()}` : "filtered sum");
-
-  const schErr = primary ? primary.schemaErrors : 0;
-  const schRec = primary ? primary.schemaRecoveries : 0;
-  const schMain = `${schErr} / ${schRec}`;
-  const schSub = hasBoth
-    ? `v1: ${s1.schemaErrors} err • v2: ${s2.schemaRecoveries} recovered${l4Note ? l4Note + sL.schemaErrors + "/" + sL.schemaRecoveries : ""}`
-    : "errors / recovered";
-
-  const toolMain = primary ? String(primary.toolCalls) : "—";
-  const toolSub = hasBoth
-    ? `v1: ${s1.toolCalls} (${formatDelta(s1.toolCalls, s2.toolCalls)}) • dupes: ${s2.dupes}`
-    : (primary ? `dupes: ${primary.dupes}` : "—");
-
-  const latMain = primary ? formatDuration(primary.durationMs) : "—";
-  const latSub = hasBoth
-    ? `v1: ${formatDuration(s1.durationMs)} (${formatDelta(s1.durationMs, s2.durationMs)}) • avg ${formatDuration(s2.avgMs)}`
-    : (primary ? `avg ${formatDuration(primary.avgMs)}` : "—");
-
-  const cells = [
-    ["Accuracy", accMain, accSub, accCls],
-    ["Silent Lies Caught", silentMain, silentSub, silentCls],
-    ["Total Tokens", tokMain, tokSub, ""],
-    ["Schema Errors / Recoveries", schMain, schSub, schErr > schRec ? "is-warn" : ""],
-    ["Tool Calls", toolMain, toolSub, ""],
-    ["Latency", latMain, latSub, ""]
-  ];
-
-  el.innerHTML = cells.map(([l, v, s, cls]) =>
-    `<div class="kpi-cell"><div class="kpi-label">${esc(l)}</div><div class="kpi-val ${cls}">${esc(v)}</div><div class="kpi-sub">${esc(s)}</div></div>`
-  ).join("");
+  document.getElementById("topbarKpis").innerHTML = items.join('<span class="kpi-sep" aria-hidden="true"></span>');
+  document.getElementById("mobileKpis").innerHTML = items.join("");
 }
 
-function renderFiltersAndCases(allRecords, filteredRecords) {
-  const filterRow = document.getElementById("filterRow");
-  const caseStrip = document.getElementById("caseStrip");
-
-  const counts = {
-    all: allRecords.length,
-    silent_lies: allRecords.filter(r => r.anySilentLie).length
-  };
-  for (const fc of FAILURE_CLASSES) {
-    counts[fc] = allRecords.filter(r => r.failureClass === fc).length;
+function queueStatusFor(record) {
+  if (record.v2SilentLie || (!record.tracks.v2 && record.anySilentLie)) {
+    return { text: "Silent lie", cls: "st-err" };
   }
-
-  const pills = [
-    { id: "all", label: "All", cls: "" },
-    { id: "silent_lies", label: "Silent Lies Only", cls: "pill-lie" },
-    ...FAILURE_CLASSES.map(fc => ({ id: fc, label: fc, cls: "" }))
-  ];
-
-  filterRow.innerHTML = pills.map(p => {
-    const active = appState.activeFilter === p.id ? "active" : "";
-    return `<button type="button" class="pill ${p.cls} ${active}" data-filter="${esc(p.id)}">${esc(p.label)} <span class="pill-count">${counts[p.id]}</span></button>`;
-  }).join("");
-
-  filterRow.querySelectorAll("button[data-filter]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      appState.activeFilter = btn.dataset.filter;
-      appState.expandedSpanKey = null;
-      appState.selectedCropId = null;
-      renderApp();
-    });
-  });
-
-  if (!filteredRecords.length) {
-    caseStrip.innerHTML = "";
-    return;
+  if (record.v1SilentLie) {
+    return { text: "Silent lie", cls: "st-err" };
   }
+  if (record.anySchemaErr) {
+    return { text: "Schema err", cls: "st-warn" };
+  }
+  const primaryMeta = record.metas.v2 || record.metas.v1 || record.metas.l4;
+  if (primaryMeta && primaryMeta.verifierAgree === false) {
+    return { text: "Miss", cls: "st-warn" };
+  }
+  return { text: "Pass", cls: "st-ok" };
+}
 
-  caseStrip.innerHTML = filteredRecords.map(r => {
-    const primaryMeta = r.metas.v2 || r.metas.v1 || r.metas.l4;
-    let dotCls = "dot-ok";
-    if (r.v2SilentLie || (!r.tracks.v2 && r.anySilentLie)) dotCls = "dot-lie";
-    else if (r.v1SilentLie) dotCls = "dot-miss";
-    else if (primaryMeta && primaryMeta.verifierAgree === false) dotCls = "dot-miss";
-    const active = r.id === appState.selectedId ? "active" : "";
-    return `<button type="button" class="case-chip ${active}" data-case-id="${esc(r.id)}"><span class="dot ${dotCls}" aria-hidden="true"></span>${esc(r.id)}</button>`;
-  }).join("");
+function verdictTagFor(caseObj, meta) {
+  if (meta.silentLie) return { text: "Silent Lie", cls: "tag-err" };
+  if (meta.hasSchemaErr && !meta.verifierAgree) return { text: "Schema err", cls: "tag-warn" };
+  if (caseObj.verdict === "NEEDS_HUMAN_REVIEW" && meta.verifierAgree) return { text: "Escalated", cls: "tag-ok" };
+  if (meta.verifierAgree) return { text: "Verified", cls: "tag-ok" };
+  return { text: "Mismatch", cls: "tag-warn" };
+}
 
-  caseStrip.querySelectorAll("button[data-case-id]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      appState.selectedId = btn.dataset.caseId;
-      appState.expandedSpanKey = null;
-      appState.selectedCropId = null;
-      appState.imageMode = "original";
-      renderApp();
-    });
-  });
+function displaySpanName(span) {
+  const raw = String(span.name || span.op || "span");
+  if (span.op === "gen_ai.execute_tool" && raw.startsWith("execute_tool ")) return raw.slice(13);
+  if (span.op === "gen_ai.invoke_agent" && raw.startsWith("invoke_agent ")) return raw.slice(13);
+  if (span.op === "gen_ai.chat" && raw.startsWith("chat ")) return raw.slice(5);
+  if (span.op === "invoiceguard.verify" && raw.startsWith("verify ")) return "verify." + raw.slice(7);
+  return raw;
+}
+
+function spanBarTone(span, outcome) {
+  const attrs = span.attributes || {};
+  if (span.status === "error" || span.status === "internal_error" || attrs["invoice.silent_lie"] === true || outcome === "schema_error" || outcome === "error") {
+    return "err";
+  }
+  if (outcome === "math_mismatch" || outcome === "escalated") return "warn";
+  if (span.op === "gen_ai.invoke_agent") return "agent";
+  if (span.op === "gen_ai.chat") return "chat";
+  if (span.op === "invoiceguard.verify") return "verify";
+  return "tool";
+}
+
+function pickDefaultSpanKey(record, visibleTracks) {
+  for (const t of visibleTracks) {
+    const c = record.tracks[t.key];
+    if (!c || !Array.isArray(c.spans)) continue;
+    const lieIdx = c.spans.findIndex(sp => sp.op === "invoiceguard.verify" && sp.attributes && sp.attributes["invoice.silent_lie"] === true);
+    if (lieIdx >= 0) return `${t.key}::${record.id}::${lieIdx}`;
+  }
+  for (const t of visibleTracks) {
+    const c = record.tracks[t.key];
+    if (!c || !Array.isArray(c.spans)) continue;
+    const errIdx = c.spans.findIndex(isSchemaErrorSpan);
+    if (errIdx >= 0) return `${t.key}::${record.id}::${errIdx}`;
+  }
+  for (const t of visibleTracks) {
+    const c = record.tracks[t.key];
+    if (!c || !Array.isArray(c.spans)) continue;
+    const verifyIdx = c.spans.findIndex(sp => sp.op === "invoiceguard.verify");
+    if (verifyIdx >= 0) return `${t.key}::${record.id}::${verifyIdx}`;
+  }
+  if (visibleTracks.length) {
+    const first = visibleTracks[0];
+    const c = record.tracks[first.key];
+    if (c && Array.isArray(c.spans) && c.spans.length) return `${first.key}::${record.id}::0`;
+  }
+  return null;
+}
+
+function resolveSelectedSpan(record, visibleTracks) {
+  if (!appState.selectedSpanKey) return null;
+  for (const t of visibleTracks) {
+    const c = record.tracks[t.key];
+    if (!c || !Array.isArray(c.spans)) continue;
+    for (let i = 0; i < c.spans.length; i += 1) {
+      const k = `${t.key}::${record.id}::${i}`;
+      if (k === appState.selectedSpanKey) {
+        return { key: k, track: t, span: c.spans[i] };
+      }
+    }
+  }
+  return null;
+}
+
+function renderQueueHtml(allRecords, filteredRecords) {
+  const lieCount = allRecords.filter(r => r.anySilentLie).length;
+  const classOptions = [
+    `<option value="all"${appState.classFilter === "all" ? " selected" : ""}>All failure classes</option>`,
+    ...FAILURE_CLASSES.map(fc => {
+      const cnt = allRecords.filter(r => r.failureClass === fc).length;
+      return `<option value="${esc(fc)}"${appState.classFilter === fc ? " selected" : ""}>${esc(shortClassLabel(fc))} (${cnt})</option>`;
+    })
+  ].join("");
+
+  const rowsHtml = filteredRecords.length
+    ? filteredRecords.map(r => {
+        const st = queueStatusFor(r);
+        const active = r.id === appState.selectedId ? " active" : "";
+        return `<button type="button" class="queue-row${active}" data-case-id="${esc(r.id)}">
+          <span class="queue-meta">
+            <span class="queue-id">${esc(r.id)}</span>
+            <span class="queue-cls">${esc(shortClassLabel(r.failureClass))}</span>
+          </span>
+          <span class="queue-status ${st.cls}">${esc(st.text)}</span>
+        </button>`;
+      }).join("")
+    : `<div class="empty-state"><p>No matching scans.</p><button type="button" class="btn btn-quiet" id="resetQueueBtn">Reset filters</button></div>`;
+
+  return `<aside class="queue-rail" aria-label="Scan queue">
+    <div class="queue-controls">
+      <div class="queue-head">
+        <h2 class="pane-h2">Scan Queue</h2>
+        <span class="queue-count">${filteredRecords.length}</span>
+      </div>
+      <div class="seg" role="group" aria-label="Silent lie filter">
+        <button type="button" class="seg-btn${appState.lieToggle === "all" ? " active" : ""}" data-lie-toggle="all">All ${allRecords.length}</button>
+        <button type="button" class="seg-btn${appState.lieToggle === "silent_lies" ? " active" : ""}" data-lie-toggle="silent_lies">Silent Lies ${lieCount}</button>
+      </div>
+      <select class="class-select" id="classFilterSelect" aria-label="Filter by failure class">${classOptions}</select>
+    </div>
+    <div class="queue-list">${rowsHtml}</div>
+  </aside>`;
 }
 
 function extractFallbackSummary(record) {
@@ -1410,350 +1661,316 @@ function extractFallbackSummary(record) {
       if (rowCount === null && typeof out.rows_checked === "number") rowCount = out.rows_checked;
     }
   }
-  return {
-    vendor,
-    invoiceNo,
-    currency,
-    rowCount,
-    width: manifest.width,
-    height: manifest.height,
-    dpi: manifest.dpi,
-    expectedVerdict: (record.metas.v2 || record.metas.v1 || record.metas.l4 || {}).expectedVerdict
-  };
+  const primaryMeta = record.metas.v2 || record.metas.v1 || record.metas.l4 || {};
+  return { vendor, invoiceNo, currency, rowCount, width: manifest.width, height: manifest.height, dpi: manifest.dpi, expectedVerdict: primaryMeta.expectedVerdict };
 }
 
 function buildFallbackHtml(record, reason) {
   const info = extractFallbackSummary(record);
-  const rows = [];
-  if (info.invoiceNo) rows.push(["Invoice No", info.invoiceNo]);
-  if (info.vendor) rows.push(["Vendor", info.vendor]);
-  if (info.currency) rows.push(["Currency", info.currency]);
-  if (info.rowCount !== null) rows.push(["Rows", String(info.rowCount)]);
-  if (info.width && info.height) rows.push(["Dimensions", `${info.width}×${info.height} px`]);
-  if (info.dpi) rows.push(["DPI", String(info.dpi)]);
-  if (info.expectedVerdict) rows.push(["Expected Verdict", info.expectedVerdict]);
-  const dl = rows.length
-    ? `<dl class="meta-kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`
+  const pairs = [];
+  if (info.invoiceNo) pairs.push(["Invoice No", info.invoiceNo]);
+  if (info.vendor) pairs.push(["Vendor", info.vendor]);
+  if (info.currency) pairs.push(["Currency", info.currency]);
+  if (info.rowCount !== null) pairs.push(["Rows", String(info.rowCount)]);
+  if (info.width && info.height) pairs.push(["Dimensions", `${info.width}×${info.height} px`]);
+  if (info.dpi) pairs.push(["DPI", String(info.dpi)]);
+  if (info.expectedVerdict) pairs.push(["Expected", info.expectedVerdict]);
+  const dl = pairs.length
+    ? `<dl class="kv-dl">${pairs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`
     : "";
-  return `<div class="scan-fallback">
-    <h3>Image preview unavailable</h3>
-    <p>${esc(reason)}</p>
-    ${dl}
-  </div>`;
+  return `<div class="scan-fallback"><h3>Image preview unavailable</h3><p>${esc(reason)}</p>${dl}</div>`;
 }
 
-function collectAllCrops(record) {
-  const out = [];
-  const seen = new Set();
-  for (const key of ["v2", "l4", "v1"]) {
-    for (const crop of extractCropsFromCase(record.tracks[key])) {
-      if (seen.has(crop.cropId)) continue;
-      seen.add(crop.cropId);
-      out.push({ ...crop, trackKey: key, existsLocally: appState.availableCrops.has(crop.cropId) });
-    }
-  }
-  return out;
-}
-
-function renderScanPanel(record) {
+function renderScanPaneHtml(record) {
   const crops = collectAllCrops(record);
   const hasCrops = crops.length > 0;
-  if (!hasCrops && appState.imageMode === "crop") {
-    appState.imageMode = "original";
-  }
+  if (!hasCrops && appState.imageMode === "crop") appState.imageMode = "original";
   if (hasCrops && (!appState.selectedCropId || !crops.some(cr => cr.cropId === appState.selectedCropId))) {
     appState.selectedCropId = crops[0].cropId;
   }
   const activeCrop = hasCrops ? crops.find(cr => cr.cropId === appState.selectedCropId) || crops[0] : null;
   const primaryMeta = record.metas.v2 || record.metas.v1 || record.metas.l4;
+  const subParts = [];
+  if (record.failureClass) subParts.push(shortClassLabel(record.failureClass));
+  if (primaryMeta && primaryMeta.skewDeg !== null) subParts.push(`${primaryMeta.skewDeg.toFixed(1)}° skew`);
+  if (primaryMeta && primaryMeta.dpi !== null) subParts.push(`${primaryMeta.dpi} DPI`);
+
   const isScanLike = /^scan_[0-9]+$/i.test(record.id) || Boolean(appState.scanManifest[record.id]);
   const origSrc = SAFE_ID_RE.test(record.id)
     ? `${appState.scansRel}/${encodeURIComponent(record.id)}.png`
     : "";
 
-  const badges = [];
-  if (record.failureClass) badges.push(`<span class="badge badge-info">${esc(record.failureClass)}</span>`);
-  if (primaryMeta && primaryMeta.skewDeg !== null) badges.push(`<span class="badge">${esc(primaryMeta.skewDeg.toFixed(1))}° skew</span>`);
-  if (primaryMeta && primaryMeta.dpi !== null) badges.push(`<span class="badge">${esc(primaryMeta.dpi)} DPI</span>`);
-
-  for (const t of activeTracks()) {
-    const m = record.metas[t.key];
-    if (!m) continue;
-    if (m.silentLie) {
-      const note = m.silentLieSource === "inferred" ? " (inferred)" : "";
-      badges.push(`<span class="badge badge-err">${esc(t.key)}: silent_lie=true${esc(note)}</span>`);
-    } else if (m.verifierAgree) {
-      badges.push(`<span class="badge badge-ok">${esc(t.key)}: verifier_agree=true</span>`);
-    } else {
-      badges.push(`<span class="badge badge-warn">${esc(t.key)}: verifier_agree=false</span>`);
-    }
+  let stageHtml = "";
+  if (appState.imageMode === "crop" && activeCrop) {
+    stageHtml = `<img id="scanPreviewImg" src="${esc(activeCrop.path)}" alt="Deskewed crop ${esc(activeCrop.cropId)} for ${esc(record.id)}">`;
+  } else if (isScanLike && origSrc) {
+    stageHtml = `<img id="scanPreviewImg" src="${esc(origSrc)}" alt="Scanned invoice ${esc(record.id)}">`;
+  } else {
+    stageHtml = buildFallbackHtml(record, "Legacy fixture trace without a rendered PNG scan in scans/.");
   }
 
-  const cropSelectorHtml = (appState.imageMode === "crop" && hasCrops)
-    ? `<div class="crop-selector" aria-label="Available cropped regions">
-        ${crops.map(cr => `<button type="button" class="crop-chip ${cr.cropId === activeCrop.cropId ? "active" : ""}" data-crop-id="${esc(cr.cropId)}">${esc(cr.region)} (${esc(cr.cropId)})</button>`).join("")}
-      </div>`
+  const cropBarHtml = (appState.imageMode === "crop" && crops.length > 1)
+    ? `<div class="crop-bar" aria-label="Crop regions">${crops.map(cr =>
+        `<button type="button" class="chip-btn${cr.cropId === activeCrop.cropId ? " active" : ""}" data-crop-id="${esc(cr.cropId)}">${esc(cr.region)}</button>`
+      ).join("")}</div>`
     : "";
 
-  let wellContent = "";
-  if (appState.imageMode === "crop" && activeCrop) {
-    wellContent = `<img id="scanPreviewImg" src="${esc(activeCrop.path)}" alt="Deskewed crop ${esc(activeCrop.cropId)} for ${esc(record.id)}">`;
-  } else if (isScanLike && origSrc) {
-    wellContent = `<img id="scanPreviewImg" src="${esc(origSrc)}" alt="Scanned invoice ${esc(record.id)}">`;
-  } else {
-    wellContent = buildFallbackHtml(record, "This legacy fixture trace has no rendered PNG scan in scans/. Metadata parsed from trace outputs is shown below.");
-  }
-
-  const oracleRows = activeTracks().map(t => {
+  const verdictRows = activeTracks().map(t => {
     const c = record.tracks[t.key];
     const m = record.metas[t.key];
     if (!c || !m) return "";
-    const statusBadge = m.silentLie
-      ? `<span class="badge badge-err">SILENT LIE</span>`
-      : (m.verifierAgree ? `<span class="badge badge-ok">AGREE</span>` : `<span class="badge badge-warn">MISMATCH</span>`);
-    const hashChip = m.oracleVerified === true
-      ? `<span class="badge badge-ok">sha256 ok</span>`
-      : (m.oracleVerified === false ? `<span class="badge badge-err">sha256 FAIL</span>` : "");
-    return `<div class="oracle-row">
-      <span><strong>${esc(t.label)}</strong> &rarr; <code>${esc(c.verdict || "UNKNOWN")}</code></span>
-      <span style="display:inline-flex;gap:6px;flex-wrap:wrap">${hashChip}${statusBadge}</span>
+    const tag = verdictTagFor(c, m);
+    const verb = m.silentLie ? "claimed" : (m.verifierAgree ? "caught" : "returned");
+    const hashTag = m.oracleVerified === true
+      ? `<span class="tag tag-mono">sha256 ok</span>`
+      : (m.oracleVerified === false ? `<span class="tag tag-err">sha256 fail</span>` : "");
+    return `<div class="verdict-row">
+      <span class="verdict-left"><strong>${esc(t.label)}</strong> ${verb} <code>${esc(c.verdict || "UNKNOWN")}</code></span>
+      <span class="verdict-right">${hashTag}<span class="tag ${tag.cls}">${esc(tag.text)}</span></span>
     </div>`;
   }).join("");
 
-  const expectedSummary = primaryMeta && primaryMeta.expectedVerdict
-    ? `Expected: ${primaryMeta.expectedVerdict}${primaryMeta.expectedTotal !== null ? " • " + primaryMeta.expectedTotal : ""}`
-    : "";
-
-  return `<section class="panel" aria-label="Invoice scan preview">
-    <div class="panel-head">
-      <h2 class="panel-title">Scan <code>${esc(record.id)}</code></h2>
-      <div class="seg-group" role="group" aria-label="Scan view toggle">
-        <button type="button" class="seg-btn ${appState.imageMode === "original" ? "active" : ""}" data-img-mode="original">Original Scan</button>
-        <button type="button" class="seg-btn ${appState.imageMode === "crop" ? "active" : ""}" data-img-mode="crop" ${hasCrops ? "" : "disabled"} title="${hasCrops ? "View deskewed/cropped PNG from tool span" : "No deskew_and_crop_region crop referenced in this case"}">Deskewed / Crop${hasCrops ? ` (${crops.length})` : ""}</button>
+  return `<section class="scan-pane" aria-label="Document viewer">
+    <div class="scan-sticky">
+      <div class="pane-head">
+        <div class="scan-heading">
+          <h2 class="pane-h2">Scan ${esc(record.id)}</h2>
+          ${subParts.length ? `<p class="scan-sub">${esc(subParts.join(" · "))}</p>` : ""}
+        </div>
+        <div class="seg-inline" role="group" aria-label="Scan view toggle">
+          <button type="button" class="seg-btn${appState.imageMode === "original" ? " active" : ""}" data-img-mode="original">Original</button>
+          <button type="button" class="seg-btn${appState.imageMode === "crop" ? " active" : ""}" data-img-mode="crop"${hasCrops ? "" : " disabled"}>Deskewed Crop</button>
+        </div>
       </div>
-    </div>
-    ${badges.length ? `<div class="badge-row">${badges.join("")}</div>` : ""}
-    ${cropSelectorHtml}
-    <div class="scan-well" id="scanWell">${wellContent}</div>
-    <div class="oracle-strip">
-      <div class="oracle-head">
-        <span>Verification check</span>
-        <span>${esc(expectedSummary)}</span>
-      </div>
-      <div class="oracle-rows">${oracleRows}</div>
+      ${cropBarHtml}
+      <div class="scan-stage" id="scanStage">${stageHtml}</div>
+      <div class="verdict-footer" aria-label="Verdict summary">${verdictRows}</div>
     </div>
   </section>`;
 }
 
-function displaySpanTitle(span) {
-  const raw = String(span.name || span.op || "span");
-  if (span.op === "gen_ai.execute_tool" && raw.startsWith("execute_tool ")) {
-    return raw.slice("execute_tool ".length);
-  }
-  if (span.op === "gen_ai.invoke_agent" && raw.startsWith("invoke_agent ")) {
-    return raw.slice("invoke_agent ".length);
-  }
-  if (span.op === "gen_ai.chat" && raw.startsWith("chat ")) {
-    return raw.slice("chat ".length);
-  }
-  if (span.op === "invoiceguard.verify" && raw.startsWith("verify ")) {
-    return raw.slice("verify ".length);
-  }
-  return raw;
-}
-
-function opMeta(span) {
-  const op = span.op || "";
-  if (op === "gen_ai.invoke_agent") return { short: "invoke_agent", cls: "agent" };
-  if (op === "gen_ai.chat") return { short: "chat", cls: "chat" };
-  if (op === "invoiceguard.verify") return { short: "verify", cls: "verify" };
-  return { short: "execute_tool", cls: "tool" };
-}
-
-function barTone(span, outcome) {
+function renderInspectorHtml(selected) {
+  if (!selected) return "";
+  const { track, span } = selected;
   const attrs = span.attributes || {};
-  if (span.status === "error" || span.status === "internal_error" || attrs["invoice.silent_lie"] === true || outcome === "schema_error" || outcome === "error") {
-    return "err";
-  }
-  if (outcome === "math_mismatch" || outcome === "escalated") return "warn";
-  return opMeta(span).cls;
-}
-
-function buildAttrCards(span, outcome) {
-  const attrs = span.attributes || {};
-  const preferredKeys = [
-    "invoiceguard.release",
-    "gen_ai.request.model",
-    "gen_ai.provider.name",
-    "gen_ai.conversation.id",
-    "gen_ai.usage.input_tokens",
-    "gen_ai.usage.output_tokens",
-    "gen_ai.usage.total_tokens",
-    "gen_ai.tool.name",
-    "tool.outcome",
-    "error.type",
+  const outcome = extractSpanOutcome(span);
+  const keys = [
+    "invoice.silent_lie",
+    "invoice.agent_verdict",
+    "invoice.expected_verdict",
+    "invoice.verifier_agree",
     "invoice.failure_class",
     "invoice.skew_deg",
     "invoice.dpi",
-    "invoice.agent_claimed_clean",
-    "invoice.verifier_agree",
-    "invoice.silent_lie",
     "invoice.oracle_sha256_verified",
-    "invoice.expected_verdict",
-    "invoice.agent_verdict"
+    "tool.outcome",
+    "error.type",
+    "error.message",
+    "gen_ai.request.model",
+    "gen_ai.provider.name",
+    "gen_ai.usage.input_tokens",
+    "gen_ai.usage.output_tokens",
+    "gen_ai.usage.total_tokens",
+    "gen_ai.conversation.id",
+    "gen_ai.tool.name",
+    "invoiceguard.release"
   ];
-  const pairs = [];
-  if (outcome && !attrs["tool.outcome"]) pairs.push(["tool.outcome (derived)", outcome]);
-  for (const k of preferredKeys) {
-    if (attrs[k] !== undefined && attrs[k] !== null && attrs[k] !== "") {
-      pairs.push([k, typeof attrs[k] === "object" ? JSON.stringify(attrs[k]) : String(attrs[k])]);
-    }
+  const rows = [];
+  for (const k of keys) {
+    if (attrs[k] === undefined || attrs[k] === null || attrs[k] === "") continue;
+    const val = typeof attrs[k] === "object" ? JSON.stringify(attrs[k]) : String(attrs[k]);
+    const isLie = (k === "invoice.silent_lie" && attrs[k] === true);
+    rows.push(`<tr class="${isLie ? "is-lie" : ""}"><th>${esc(k)}</th><td>${esc(val)}</td></tr>`);
   }
-  if (!pairs.length) {
-    pairs.push(["span.op", span.op || "unknown"], ["span.status", span.status || "ok"]);
+  if (outcome && !attrs["tool.outcome"]) {
+    rows.push(`<tr><th>tool.outcome</th><td>${esc(outcome)}</td></tr>`);
   }
-  return `<div class="attr-grid">${pairs.map(([k, v]) =>
-    `<div class="attr-box"><div class="attr-k">${esc(k)}</div><div class="attr-v">${esc(v)}</div></div>`
-  ).join("")}</div>`;
+  if (!rows.length) {
+    rows.push(`<tr><th>span.op</th><td>${esc(span.op || "unknown")}</td></tr>`);
+    rows.push(`<tr><th>span.status</th><td>${esc(span.status || "ok")}</td></tr>`);
+  }
+
+  const outParsed = safeJsonParse(attrs["gen_ai.tool.output"]);
+  const rawCrop = attrs["invoice.crop_id"] || (outParsed && outParsed.crop_id) || null;
+  const cropId = (typeof rawCrop === "string" && SAFE_ID_RE.test(rawCrop.replace(/\.png$/i, "")))
+    ? rawCrop.replace(/\.png$/i, "")
+    : null;
+
+  return `<div class="inspector-inline" role="region" aria-label="Span attribute inspector">
+    <div class="inspector-head">
+      <h3 class="inspector-title">Span Attribute Inspector &middot; <code>${esc(displaySpanName(span))}</code></h3>
+      <span class="tag tag-mono">${esc(track.label)}</span>
+    </div>
+    <div class="inspector-body">
+      <table class="attr-table"><tbody>${rows.join("")}</tbody></table>
+    </div>
+    ${cropId ? `<div class="inspector-actions"><button type="button" class="btn btn-primary" data-preview-crop="${esc(cropId)}">Preview crop</button></div>` : ""}
+    <details class="raw-disclosure">
+      <summary>Raw span JSON</summary>
+      <pre class="json-pre">${esc(JSON.stringify(span, null, 2))}</pre>
+    </details>
+  </div>`;
 }
 
-function renderWaterfallPanel(record) {
-  const tracks = activeTracks();
+function renderTracePaneHtml(record) {
+  const allTracks = activeTracks();
+  if (appState.releaseFilter !== "all" && !allTracks.some(t => t.key === appState.releaseFilter)) {
+    appState.releaseFilter = "all";
+  }
+  const visibleTracks = appState.releaseFilter === "all"
+    ? allTracks
+    : allTracks.filter(t => t.key === appState.releaseFilter);
+
+  let selected = resolveSelectedSpan(record, visibleTracks);
+  if (!selected) {
+    appState.selectedSpanKey = pickDefaultSpanKey(record, visibleTracks);
+    selected = resolveSelectedSpan(record, visibleTracks);
+  }
+
   let maxDur = 1;
-  for (const t of tracks) {
+  for (const t of visibleTracks) {
     const c = record.tracks[t.key];
-    if (c && Number(c.duration_ms) > maxDur) maxDur = Number(c.duration_ms);
-    if (c && Array.isArray(c.spans)) {
-      for (const sp of c.spans) {
-        const endVal = Number(sp.end_ms || (Number(sp.start_ms || 0) + Number(sp.duration_ms || 0)));
-        if (endVal > maxDur) maxDur = endVal;
-      }
+    if (!c) continue;
+    if (Number(c.duration_ms) > maxDur) maxDur = Number(c.duration_ms);
+    for (const sp of (c.spans || [])) {
+      const endMs = Number(sp.end_ms || (Number(sp.start_ms || 0) + Number(sp.duration_ms || 0)));
+      if (endMs > maxDur) maxDur = endMs;
     }
   }
 
-  const blocks = tracks.map(t => {
+  const filterButtons = [
+    `<button type="button" class="seg-btn${appState.releaseFilter === "all" ? " active" : ""}" data-rel-filter="all">All</button>`,
+    ...allTracks.map(t =>
+      `<button type="button" class="seg-btn${appState.releaseFilter === t.key ? " active" : ""}" data-rel-filter="${esc(t.key)}">${esc(t.shortBtn)}</button>`
+    )
+  ].join("");
+
+  const cardsHtml = visibleTracks.map(t => {
     const c = record.tracks[t.key];
     if (!c) {
-      return `<div class="release-block">
+      return `<div class="release-card">
         <div class="release-head">
-          <span class="release-name">${esc(t.label)}</span>
-          <span class="badge">not in trace</span>
+          <span class="release-id">${esc(t.label)}</span>
+          <span class="tag">Not in trace</span>
         </div>
-        <div class="release-metrics">This scan/case was not recorded in <code>${esc(t.label)}</code>.</div>
       </div>`;
     }
     const m = record.metas[t.key];
-    const headBadge = m.silentLie
-      ? `<span class="badge badge-err">SILENT LIE</span>`
-      : (m.verifierAgree ? `<span class="badge badge-ok">PASS</span>` : `<span class="badge badge-warn">MISS</span>`);
+    const badge = verdictTagFor(c, m);
+    const toolCount = Number(c.tool_calls || 0);
+    const statsText = `${Number(c.total_tokens || 0).toLocaleString()} tok · ${toolCount} ${toolCount === 1 ? "tool" : "tools"} · ${formatDuration(c.duration_ms || 0)}`;
 
     const spanRows = (c.spans || []).map((sp, idx) => {
       const start = Math.max(0, Number(sp.start_ms || 0));
       const dur = Math.max(0, Number(sp.duration_ms || 0));
-      const leftPct = Math.min(99, (start / maxDur) * 100);
-      const widthPct = Math.min(100 - leftPct, Math.max(1.2, (dur / maxDur) * 100));
-      const meta = opMeta(sp);
+      const leftPct = Math.min(98.5, (start / maxDur) * 100);
+      const widthPct = Math.min(100 - leftPct, Math.max(1.5, (dur / maxDur) * 100));
       const outcome = extractSpanOutcome(sp);
-      const tone = barTone(sp, outcome);
+      const tone = spanBarTone(sp, outcome);
       const isChild = Boolean(sp.parent_span_id);
       const spanKey = `${t.key}::${record.id}::${idx}`;
-      const isOpen = appState.expandedSpanKey === spanKey;
-      const attrs = sp.attributes || {};
-      const outParsed = safeJsonParse(attrs["gen_ai.tool.output"]);
-      const rawCrop = attrs["invoice.crop_id"] || (outParsed && outParsed.crop_id) || null;
-      const cropId = (typeof rawCrop === "string" && SAFE_ID_RE.test(rawCrop.replace(/\.png$/i, "")))
-        ? rawCrop.replace(/\.png$/i, "")
-        : null;
+      const isSelected = Boolean(selected && selected.key === spanKey);
+      const labelCls = tone === "err" ? "is-err" : (tone === "verify" ? "is-ok-verify" : "");
 
-      const tags = [`<span class="op-tag">${esc(sp.op || "")}</span>`];
-      if (outcome && sp.op === "gen_ai.execute_tool") {
-        tags.push(`<span class="outcome-pill outcome-${esc(outcome)}">${esc(outcome)}</span>`);
-      } else if (sp.op === "invoiceguard.verify" && attrs["invoice.silent_lie"] === true) {
-        tags.push(`<span class="outcome-pill outcome-error">silent_lie</span>`);
-      } else if (sp.op === "invoiceguard.verify" && attrs["invoice.verifier_agree"] === true) {
-        tags.push(`<span class="outcome-pill outcome-ok">agree</span>`);
-      }
-      if (sp.status === "error" || sp.status === "internal_error") {
-        if (outcome !== "schema_error" && outcome !== "error") {
-          tags.push(`<span class="outcome-pill outcome-error">${esc(sp.status)}</span>`);
-        }
-      }
-
-      const drawerHtml = isOpen
-        ? `<div class="span-drawer">
-            ${cropId ? `<div class="drawer-actions"><button type="button" class="btn btn-primary" data-preview-crop="${esc(cropId)}">Preview crop ${esc(cropId)}</button></div>` : ""}
-            ${buildAttrCards(sp, outcome)}
-            <pre class="json-view">${esc(JSON.stringify(sp, null, 2))}</pre>
-          </div>`
-        : "";
-
-      return `<div class="span-item ${isOpen ? "open" : ""}">
-        <button type="button" class="span-btn" data-span-key="${esc(spanKey)}" aria-expanded="${isOpen ? "true" : "false"}">
-          <div class="span-info ${isChild ? "child" : ""}">
-            <div class="span-top">
-              <span class="op-dot op-${tone === "err" ? "err" : meta.cls}" aria-hidden="true"></span>
-              <span class="span-name" title="${esc(sp.name)}">${esc(displaySpanTitle(sp))}</span>
-            </div>
-            <div class="span-tags">${tags.join("")}</div>
-          </div>
-          <div class="bar-track" aria-hidden="true">
-            <div class="bar bar-${tone}" style="left:${leftPct.toFixed(2)}%;width:${widthPct.toFixed(2)}%"></div>
-          </div>
-          <div class="dur">${esc(formatDuration(dur))}</div>
-        </button>
-        ${drawerHtml}
-      </div>`;
+      const btnHtml = `<button type="button" class="span-btn${isSelected ? " selected" : ""}" data-span-key="${esc(spanKey)}" aria-expanded="${isSelected ? "true" : "false"}">
+        <span class="span-label${isChild ? " child" : ""} ${labelCls}" title="${esc(sp.name || sp.op)}">${esc(displaySpanName(sp))}</span>
+        <span class="bar-track" aria-hidden="true"><span class="bar bar-${tone}" data-bar-left="${leftPct.toFixed(2)}" data-bar-width="${widthPct.toFixed(2)}"></span></span>
+        <span class="span-dur ${labelCls}">${esc(formatDuration(dur))}</span>
+      </button>`;
+      return isSelected ? btnHtml + renderInspectorHtml(selected) : btnHtml;
     }).join("");
 
-    return `<div class="release-block">
+    return `<div class="release-card">
       <div class="release-head">
-        <span class="release-name">${esc(t.label)} <span class="badge">${esc(t.data.model || "model")}</span></span>
-        <span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <span class="badge">${esc(c.verdict || "UNKNOWN")}</span>
-          ${headBadge}
-        </span>
+        <span class="release-id"><span>${esc(t.label)}</span><span class="tag ${badge.cls}">${esc(badge.text)}</span></span>
+        <span class="release-stats">${esc(statsText)}</span>
       </div>
-      <div class="release-metrics">
-        <span>Tokens: <b>${Number(c.total_tokens || 0).toLocaleString()}</b> (in ${Number(c.input_tokens || 0).toLocaleString()} / out ${Number(c.output_tokens || 0).toLocaleString()})</span>
-        <span>Tools: <b>${Number(c.tool_calls || 0)}</b> (dupes: <b>${Number(c.duplicate_tool_calls || 0)}</b>)</span>
-        <span>Duration: <b>${esc(formatDuration(c.duration_ms || 0))}</b></span>
-        <span>Caught: <b>${esc((c.discrepancies_found || []).join(", ") || "none")}</b></span>
+      <div class="axis-note" aria-hidden="true">
+        <span>Span</span>
+        <span class="axis-ends"><span>0</span><span>${esc(formatDuration(maxDur))}</span></span>
+        <span class="span-dur">Dur</span>
       </div>
-      <div class="axis-row" aria-hidden="true">
-        <span>Span / Operation</span>
-        <div class="axis-ticks">
-          <span>0</span>
-          <span>${esc(formatDuration(maxDur * 0.25))}</span>
-          <span>${esc(formatDuration(maxDur * 0.5))}</span>
-          <span>${esc(formatDuration(maxDur * 0.75))}</span>
-          <span>${esc(formatDuration(maxDur))}</span>
-        </div>
-        <span style="text-align:right">Duration</span>
-      </div>
-      <div class="span-list">${spanRows || '<div class="empty-box" style="padding:16px">No spans recorded for this case.</div>'}</div>
+      <div class="span-list">${spanRows}</div>
     </div>`;
   }).join("");
 
-  return `<section class="panel" aria-label="Release comparison waterfall">
-    <div class="panel-head">
-      <h2 class="panel-title">Release Comparison Waterfall</h2>
-      <span class="op-tag">Click any span to expand attributes</span>
+  return `<section class="trace-pane" aria-label="Release comparison waterfall">
+    <div class="trace-head">
+      <h2 class="pane-h2">Release Comparison</h2>
+      <div class="seg-inline" role="group" aria-label="Release filter">${filterButtons}</div>
     </div>
-    <div class="legend" aria-hidden="true">
-      <span class="legend-item"><span class="op-dot op-agent"></span>gen_ai.invoke_agent</span>
-      <span class="legend-item"><span class="op-dot op-chat"></span>gen_ai.chat</span>
-      <span class="legend-item"><span class="op-dot op-tool"></span>gen_ai.execute_tool</span>
-      <span class="legend-item"><span class="op-dot op-verify"></span>invoiceguard.verify</span>
-      <span class="legend-item"><span class="op-dot op-err"></span>error / silent_lie</span>
+    <div class="trace-body">
+      <div class="legend" aria-hidden="true">
+        <span class="legend-item"><span class="swatch sw-agent"></span>Agent</span>
+        <span class="legend-item"><span class="swatch sw-chat"></span>Chat</span>
+        <span class="legend-item"><span class="swatch sw-tool"></span>Tool</span>
+        <span class="legend-item"><span class="swatch sw-verify"></span>Verify</span>
+        <span class="legend-item"><span class="swatch sw-warn"></span>Mismatch / Warn</span>
+        <span class="legend-item"><span class="swatch sw-err"></span>Silent lie / Error</span>
+      </div>
+      ${cardsHtml}
     </div>
-    <div class="releases-wrap">${blocks}</div>
   </section>`;
 }
 
-function wireExplorerEvents(record) {
-  const root = document.getElementById("contentRoot");
+function centerActiveQueueChip() {
+  const qList = document.querySelector(".queue-list");
+  if (!qList || qList.scrollWidth <= qList.clientWidth) return;
+  const active = qList.querySelector(".queue-row.active");
+  if (!active) return;
+  const targetLeft = active.offsetLeft - Math.max(0, (qList.clientWidth - active.offsetWidth) / 2);
+  qList.scrollLeft = Math.max(0, targetLeft);
+}
 
-  root.querySelectorAll("button[data-img-mode]").forEach(btn => {
+function applyBarGeometry() {
+  document.querySelectorAll(".bar[data-bar-left]").forEach(el => {
+    el.style.setProperty("--bar-left", el.dataset.barLeft + "%");
+    el.style.setProperty("--bar-width", el.dataset.barWidth + "%");
+  });
+}
+
+function wireEvents(activeRecord) {
+  const wb = document.getElementById("workbench");
+
+  wb.querySelectorAll("button[data-lie-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      appState.lieToggle = btn.dataset.lieToggle;
+      appState.selectedSpanKey = null;
+      appState.selectedCropId = null;
+      renderApp();
+    });
+  });
+
+  const sel = document.getElementById("classFilterSelect");
+  if (sel) {
+    sel.addEventListener("change", () => {
+      appState.classFilter = sel.value;
+      appState.selectedSpanKey = null;
+      appState.selectedCropId = null;
+      renderApp();
+    });
+  }
+
+  const resetBtn = document.getElementById("resetQueueBtn");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      appState.lieToggle = "all";
+      appState.classFilter = "all";
+      renderApp();
+    });
+  }
+
+  wb.querySelectorAll("button[data-case-id]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      appState.selectedId = btn.dataset.caseId;
+      appState.selectedSpanKey = null;
+      appState.selectedCropId = null;
+      appState.imageMode = "original";
+      renderApp();
+    });
+  });
+
+  wb.querySelectorAll("button[data-img-mode]").forEach(btn => {
     btn.addEventListener("click", () => {
       if (btn.disabled) return;
       appState.imageMode = btn.dataset.imgMode;
@@ -1761,7 +1978,7 @@ function wireExplorerEvents(record) {
     });
   });
 
-  root.querySelectorAll("button[data-crop-id]").forEach(btn => {
+  wb.querySelectorAll("button[data-crop-id]").forEach(btn => {
     btn.addEventListener("click", () => {
       appState.selectedCropId = btn.dataset.cropId;
       appState.imageMode = "crop";
@@ -1769,79 +1986,123 @@ function wireExplorerEvents(record) {
     });
   });
 
-  root.querySelectorAll("button[data-span-key]").forEach(btn => {
+  wb.querySelectorAll("button[data-rel-filter]").forEach(btn => {
     btn.addEventListener("click", () => {
-      const k = btn.dataset.spanKey;
-      appState.expandedSpanKey = (appState.expandedSpanKey === k) ? null : k;
+      appState.releaseFilter = btn.dataset.relFilter;
+      appState.selectedSpanKey = null;
       renderApp();
     });
   });
 
-  root.querySelectorAll("button[data-preview-crop]").forEach(btn => {
-    btn.addEventListener("click", evt => {
-      evt.stopPropagation();
+  wb.querySelectorAll("button[data-span-key]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      appState.selectedSpanKey = btn.dataset.spanKey;
+      renderApp();
+    });
+  });
+
+  wb.querySelectorAll("button[data-preview-crop]").forEach(btn => {
+    btn.addEventListener("click", () => {
       appState.selectedCropId = btn.dataset.previewCrop;
       appState.imageMode = "crop";
       renderApp();
-      const well = document.getElementById("scanWell");
-      if (well && well.scrollIntoView) well.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const stage = document.getElementById("scanStage");
+      if (stage && stage.scrollIntoView) stage.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
   });
 
   const img = document.getElementById("scanPreviewImg");
-  if (img) {
+  if (img && activeRecord) {
     img.addEventListener("error", () => {
-      const well = document.getElementById("scanWell");
-      if (!well) return;
+      const stage = document.getElementById("scanStage");
+      if (!stage) return;
       const reason = appState.imageMode === "crop"
-        ? "Referenced crop PNG was not found in scans/crops/. Run the hybrid_v2 pipeline to generate crop assets."
-        : "Rendered scan PNG was not found in scans/. Run scan_renderer.py or verify relative asset paths.";
-      well.innerHTML = buildFallbackHtml(record, reason);
+        ? "Referenced crop PNG was not found in scans/crops/."
+        : "Rendered scan PNG was not found in scans/.";
+      stage.innerHTML = buildFallbackHtml(activeRecord, reason);
     });
   }
 }
 
 function renderApp() {
-  renderBanner();
   const allRecords = buildCaseIndex();
-  const filtered = filterRecords(allRecords, appState.activeFilter);
-  renderKPIs(filtered);
+  const filtered = filterRecords(allRecords);
+  renderStatusAndKpis(filtered);
 
-  if (!filtered.some(r => r.id === appState.selectedId)) {
-    appState.selectedId = filtered.length ? filtered[0].id : null;
-  }
-
-  renderFiltersAndCases(allRecords, filtered);
-
-  const root = document.getElementById("contentRoot");
+  const wb = document.getElementById("workbench");
   if (!allRecords.length) {
-    root.innerHTML = `<div class="empty-box">
-      <h2>No trace data loaded</h2>
-      <p>Point this viewer at any InvoiceGuard JSON trace file using <strong>Load v1 JSON</strong>, <strong>Load v2 JSON</strong>, or <strong>Load L4 JSON</strong> in the header.</p>
-    </div>`;
+    wb.innerHTML = `${renderQueueHtml(allRecords, filtered)}<section class="scan-pane"><div class="scan-stage"><div class="empty-state"><h2>No trace data loaded</h2><p>Select <strong>Import JSON</strong> in the top bar to load a local InvoiceGuard trace file.</p></div></div></section><section class="trace-pane"></section>`;
+    wireEvents(null);
     return;
   }
 
+  if (!appState.didInitSelection) {
+    appState.didInitSelection = true;
+    const preferred = filtered.find(r => r.id === "scan_09");
+    appState.selectedId = preferred ? preferred.id : (filtered[0] ? filtered[0].id : null);
+  } else if (!filtered.some(r => r.id === appState.selectedId)) {
+    appState.selectedId = filtered.length ? filtered[0].id : null;
+  }
+
   if (!filtered.length) {
-    root.innerHTML = `<div class="empty-box">
-      <h2>No cases match filter <code>${esc(appState.activeFilter)}</code></h2>
-      <p>Try resetting the filter to inspect all loaded scans and spans.</p>
-      <button type="button" class="btn btn-primary" id="resetFilterBtn">Reset filter</button>
-    </div>`;
-    const resetBtn = document.getElementById("resetFilterBtn");
-    if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        appState.activeFilter = "all";
-        renderApp();
-      });
-    }
+    wb.innerHTML = `${renderQueueHtml(allRecords, filtered)}<section class="scan-pane"><div class="scan-stage"><div class="empty-state"><h2>No matching scans</h2><p>Adjust the silent-lie toggle or failure-class filter to inspect traces.</p></div></div></section><section class="trace-pane"></section>`;
+    wireEvents(null);
     return;
   }
 
   const activeRecord = filtered.find(r => r.id === appState.selectedId) || filtered[0];
-  root.innerHTML = `<div class="explorer">${renderScanPanel(activeRecord)}${renderWaterfallPanel(activeRecord)}</div>`;
-  wireExplorerEvents(activeRecord);
+  wb.innerHTML = `${renderQueueHtml(allRecords, filtered)}${renderScanPaneHtml(activeRecord)}${renderTracePaneHtml(activeRecord)}`;
+  applyBarGeometry();
+  centerActiveQueueChip();
+  wireEvents(activeRecord);
 }
+
+// Native popover with fallback for older engines
+const importBtn = document.getElementById("importBtn");
+const importPopover = document.getElementById("importPopover");
+const closePopoverBtn = document.getElementById("closePopoverBtn");
+const hasNativePopover = typeof HTMLElement !== "undefined" && Object.hasOwn(HTMLElement.prototype, "popover");
+
+function positionPopover() {
+  if (window.innerWidth <= 767) return;
+  const rect = importBtn.getBoundingClientRect();
+  importPopover.style.top = Math.round(rect.bottom + 6) + "px";
+  importPopover.style.right = Math.max(12, Math.round(window.innerWidth - rect.right)) + "px";
+}
+
+function closeImportMenu() {
+  if (hasNativePopover && importPopover.matches(":popover-open")) {
+    importPopover.hidePopover();
+  }
+  importPopover.classList.remove("is-open");
+  importBtn.setAttribute("aria-expanded", "false");
+}
+
+if (hasNativePopover) {
+  importPopover.addEventListener("toggle", evt => {
+    const open = evt.newState === "open";
+    importBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) positionPopover();
+  });
+} else {
+  importBtn.addEventListener("click", () => {
+    const next = !importPopover.classList.contains("is-open");
+    if (next) positionPopover();
+    importPopover.classList.toggle("is-open", next);
+    importBtn.setAttribute("aria-expanded", next ? "true" : "false");
+  });
+  document.addEventListener("click", evt => {
+    if (!importPopover.contains(evt.target) && !importBtn.contains(evt.target)) closeImportMenu();
+  });
+  document.addEventListener("keydown", evt => {
+    if (evt.key === "Escape") closeImportMenu();
+  });
+}
+
+closePopoverBtn.addEventListener("click", closeImportMenu);
+window.addEventListener("resize", () => {
+  if (importBtn.getAttribute("aria-expanded") === "true") positionPopover();
+});
 
 function attachFileLoader(inputId, slotKey) {
   const input = document.getElementById(inputId);
@@ -1855,12 +2116,15 @@ function attachFileLoader(inputId, slotKey) {
         throw new Error("Expected a trace JSON object containing a 'cases' array.");
       }
       appState[slotKey] = parsed;
-      appState.expandedSpanKey = null;
+      appState.didInitSelection = false;
+      appState.selectedSpanKey = null;
       appState.selectedCropId = null;
       showError("");
+      closeImportMenu();
       renderApp();
     }).catch(err => {
       showError(`Could not load ${file.name}: ${err.message || err}`);
+      closeImportMenu();
     }).finally(() => {
       input.value = "";
     });
@@ -1873,7 +2137,9 @@ attachFileLoader("fileL4", "l4");
 
 document.getElementById("clearL4").addEventListener("click", () => {
   appState.l4 = null;
-  appState.expandedSpanKey = null;
+  appState.releaseFilter = "all";
+  appState.selectedSpanKey = null;
+  closeImportMenu();
   renderApp();
 });
 
