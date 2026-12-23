@@ -1,0 +1,9 @@
+.env
+submission_manifest.json
+traces_out/*
+!traces_out/latest_vision_v1_live.json
+!traces_out/latest_hybrid_v2_live.json
+!traces_out/latest_openweight_l4_live.json
+__pycache__/
+.pytest_cache/
+*.pyc

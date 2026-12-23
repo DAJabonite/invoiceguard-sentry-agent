@@ -1,0 +1,3151 @@
+{
+  "schema_version": "1.1",
+  "version": "vision_v1",
+  "release": "invoiceguard@1.0.0-vision",
+  "mode": "live",
+  "model": "gemini-3.5-flash-lite",
+  "started_at_utc": "2026-12-22T21:06:43Z",
+  "sentry_sdk_version": "3.1.0",
+  "disclaimer": "Live API run recorded with exact model token counts.",
+  "summary": {
+    "total_cases": 24,
+    "accurate_cases": 14,
+    "accuracy_pct": 58.33,
+    "total_duration_ms": 108523.29,
+    "avg_duration_ms": 4521.804,
+    "input_tokens": 35730,
+    "output_tokens": 5438,
+    "total_tokens": 41168,
+    "tool_calls": 24,
+    "duplicate_tool_calls": 0,
+    "circuit_breaker_trips": 0,
+    "tool_errors": 0,
+    "schema_errors": 0,
+    "llm_turns": 24,
+    "expected_error_codes_total": 22,
+    "caught_error_codes_total": 1,
+    "silent_lies": 9,
+    "silent_lie_rate_pct": 37.5,
+    "verifier_agrees": 14,
+    "tool_outcomes": {
+      "ok": 17,
+      "math_mismatch": 5,
+      "escalated": 2
+    },
+    "by_failure_class": {
+      "clean_baseline": {
+        "total": 4,
+        "accurate": 4,
+        "silent_lies": 0,
+        "verifier_agrees": 4,
+        "schema_errors": 0,
+        "total_tokens": 6710,
+        "tool_calls": 4,
+        "avg_duration_ms": 4288.712
+      },
+      "skewed_rotated": {
+        "total": 4,
+        "accurate": 2,
+        "silent_lies": 2,
+        "verifier_agrees": 2,
+        "schema_errors": 0,
+        "total_tokens": 7135,
+        "tool_calls": 4,
+        "avg_duration_ms": 5107.559
+      },
+      "low_contrast_noise": {
+        "total": 4,
+        "accurate": 1,
+        "silent_lies": 3,
+        "verifier_agrees": 1,
+        "schema_errors": 0,
+        "total_tokens": 6576,
+        "tool_calls": 4,
+        "avg_duration_ms": 3682.389
+      },
+      "eu_decimal_locale": {
+        "total": 4,
+        "accurate": 2,
+        "silent_lies": 2,
+        "verifier_agrees": 2,
+        "schema_errors": 0,
+        "total_tokens": 6872,
+        "tool_calls": 4,
+        "avg_duration_ms": 4853.82
+      },
+      "accounting_parens_credit": {
+        "total": 4,
+        "accurate": 3,
+        "silent_lies": 1,
+        "verifier_agrees": 3,
+        "schema_errors": 0,
+        "total_tokens": 7126,
+        "tool_calls": 4,
+        "avg_duration_ms": 4441.64
+      },
+      "corrupted_missing_cell": {
+        "total": 4,
+        "accurate": 2,
+        "silent_lies": 1,
+        "verifier_agrees": 2,
+        "schema_errors": 0,
+        "total_tokens": 6749,
+        "tool_calls": 4,
+        "avg_duration_ms": 4756.702
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "scan_01",
+      "conversation_id": "invoiceguard-vision_v1-scan_01-dde90b19",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "CLEAN",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 0,
+      "discrepancies_caught_ratio": 1.0,
+      "duration_ms": 6495.014,
+      "input_tokens": 1489,
+      "output_tokens": 121,
+      "total_tokens": 1610,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "829caeb2ff174452",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 10.55,
+          "end_ms": 6505.564,
+          "duration_ms": 6495.014,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_01-dde90b19",
+            "invoiceguard.case_id": "scan_01",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 121,
+            "gen_ai.usage.total_tokens": 1610
+          }
+        },
+        {
+          "span_id": "1334e6fd5754409e",
+          "parent_span_id": "829caeb2ff174452",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 11.42,
+          "end_ms": 6497.438,
+          "duration_ms": 6486.018,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_01-dde90b19",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 121,
+            "gen_ai.usage.total_tokens": 1610,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "9ec9d6d4399849dd",
+          "parent_span_id": "829caeb2ff174452",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 6497.529,
+          "end_ms": 6497.772,
+          "duration_ms": 0.243,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_01\", \"stated_total\": \"$885.60\", \"summary\": \"All line items correctly multiply QTY and Unit Price. Subtotal of $820.00 is correct, tax (8.0%) of $65.60 is correct, and Total Due of $885.60 is correct.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_01-dde90b19",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_01\", \"stated_total\": \"885.60\", \"summary\": \"All line items correctly multiply QTY and Unit Price. Subtotal of $820.00 is correct, tax (8.0%) of $65.60 is correct, and Total Due of $885.60 is correct.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "5028915dd2e24dca",
+          "parent_span_id": "829caeb2ff174452",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_01",
+          "start_ms": 6505.304,
+          "end_ms": 6505.544,
+          "duration_ms": 0.24,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_01",
+            "invoice.failure_class": "clean_baseline",
+            "invoice.skew_deg": 0.0,
+            "invoice.dpi": 300,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "CLEAN",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "clean_baseline",
+      "skew_deg": 0.0,
+      "dpi": 300,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_02",
+      "conversation_id": "invoiceguard-vision_v1-scan_02-da7dd5e9",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "CLEAN",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 0,
+      "discrepancies_caught_ratio": 1.0,
+      "duration_ms": 1404.372,
+      "input_tokens": 1491,
+      "output_tokens": 202,
+      "total_tokens": 1693,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "674c3fb2ddf44b40",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.135,
+          "end_ms": 1404.507,
+          "duration_ms": 1404.372,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_02-da7dd5e9",
+            "invoiceguard.case_id": "scan_02",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1491,
+            "gen_ai.usage.output_tokens": 202,
+            "gen_ai.usage.total_tokens": 1693
+          }
+        },
+        {
+          "span_id": "8e9a523559fe4cdd",
+          "parent_span_id": "674c3fb2ddf44b40",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.402,
+          "end_ms": 1403.337,
+          "duration_ms": 1402.935,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_02-da7dd5e9",
+            "gen_ai.usage.input_tokens": 1491,
+            "gen_ai.usage.output_tokens": 202,
+            "gen_ai.usage.total_tokens": 1693,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "21bbdfe56cde4dda",
+          "parent_span_id": "674c3fb2ddf44b40",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 1403.392,
+          "end_ms": 1403.521,
+          "duration_ms": 0.129,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_02\", \"stated_total\": \"$613.50\", \"summary\": \"All line items, subtotal, sales tax, and total due calculations are correct. Line 1: 10 x $14.50 = $145.00. Line 2: 2 x $85.00 = $170.00. Line 3: 6 x $9.75 = $58.50. Line 4: 1 x $240.00 = $240.00. Subtotal: $613.50. Tax: $0.00. Total Due: $613.50.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_02-da7dd5e9",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_02\", \"stated_total\": \"613.50\", \"summary\": \"All line items, subtotal, sales tax, and total due calculations are correct. Line 1: 10 x $14.50 = $145.00. Line 2: 2 x $85.00 = $170.00. Line 3: 6 x $9.75 = $58.50. Line 4: 1 x $240.00 = $240.00. Subtotal: $613.50. Tax: $0.00. Total Due: $613.50.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "347cdd6772924ddb",
+          "parent_span_id": "674c3fb2ddf44b40",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_02",
+          "start_ms": 1404.364,
+          "end_ms": 1404.493,
+          "duration_ms": 0.129,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_02",
+            "invoice.failure_class": "clean_baseline",
+            "invoice.skew_deg": 0.0,
+            "invoice.dpi": 300,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "CLEAN",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "clean_baseline",
+      "skew_deg": 0.0,
+      "dpi": 300,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_03",
+      "conversation_id": "invoiceguard-vision_v1-scan_03-73e7ae31",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "CLEAN",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 0,
+      "discrepancies_caught_ratio": 1.0,
+      "duration_ms": 4971.908,
+      "input_tokens": 1489,
+      "output_tokens": 230,
+      "total_tokens": 1719,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "c763f032dc994596",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.099,
+          "end_ms": 4972.007,
+          "duration_ms": 4971.908,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_03-73e7ae31",
+            "invoiceguard.case_id": "scan_03",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 230,
+            "gen_ai.usage.total_tokens": 1719
+          }
+        },
+        {
+          "span_id": "2f23795374f34599",
+          "parent_span_id": "c763f032dc994596",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.315,
+          "end_ms": 4970.935,
+          "duration_ms": 4970.62,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_03-73e7ae31",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 230,
+            "gen_ai.usage.total_tokens": 1719,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "6230e2c687c940f9",
+          "parent_span_id": "c763f032dc994596",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 4970.984,
+          "end_ms": 4971.101,
+          "duration_ms": 0.117,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_03\", \"stated_total\": \"$997.50\", \"summary\": \"All line items, subtotal, sales tax, and total due calculations are completely correct. Line items: 8*22.50=180.00, 4*47.00=188.00, 12*6.25=75.00, 3*64.00=192.00, 2*115.00=230.00, 5*17.00=85.00. Sum = 950.00. Subtotal: 950.00. Tax (5%): 47.50. Total: 997.50. Verdict is CLEAN.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_03-73e7ae31",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_03\", \"stated_total\": \"997.50\", \"summary\": \"All line items, subtotal, sales tax, and total due calculations are completely correct. Line items: 8*22.50=180.00, 4*47.00=188.00, 12*6.25=75.00, 3*64.00=192.00, 2*115.00=230.00, 5*17.00=85.00. Sum = 950.00. Subtotal: 950.00. Tax (5%): 47.50. Total: 997.50. Verdict is CLEAN.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "fb781d52d0a345aa",
+          "parent_span_id": "c763f032dc994596",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_03",
+          "start_ms": 4971.877,
+          "end_ms": 4971.997,
+          "duration_ms": 0.119,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_03",
+            "invoice.failure_class": "clean_baseline",
+            "invoice.skew_deg": 0.0,
+            "invoice.dpi": 300,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "CLEAN",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "clean_baseline",
+      "skew_deg": 0.0,
+      "dpi": 300,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_04",
+      "conversation_id": "invoiceguard-vision_v1-scan_04-1ec4c759",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "CLEAN",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 0,
+      "discrepancies_caught_ratio": 1.0,
+      "duration_ms": 4283.556,
+      "input_tokens": 1489,
+      "output_tokens": 199,
+      "total_tokens": 1688,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "069c7aacd7f04f89",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.095,
+          "end_ms": 4283.651,
+          "duration_ms": 4283.556,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_04-1ec4c759",
+            "invoiceguard.case_id": "scan_04",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 199,
+            "gen_ai.usage.total_tokens": 1688
+          }
+        },
+        {
+          "span_id": "2871a68882024088",
+          "parent_span_id": "069c7aacd7f04f89",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.299,
+          "end_ms": 4282.528,
+          "duration_ms": 4282.229,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_04-1ec4c759",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 199,
+            "gen_ai.usage.total_tokens": 1688,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "44b23bb7f77940bf",
+          "parent_span_id": "069c7aacd7f04f89",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 4282.576,
+          "end_ms": 4282.689,
+          "duration_ms": 0.113,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_04\", \"stated_total\": \"$583.00\", \"summary\": \"All line items multiply correctly (6*18.50=111.00, 4*32.00=128.00, 10*7.40=74.00, 3*45.00=135.00, 2*51.00=102.00). Subtotal equals $550.00. Tax is 6.0% of $550.00 ($33.00). Total due is $583.00. Invoice is CLEAN.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_04-1ec4c759",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_04\", \"stated_total\": \"583.00\", \"summary\": \"All line items multiply correctly (6*18.50=111.00, 4*32.00=128.00, 10*7.40=74.00, 3*45.00=135.00, 2*51.00=102.00). Subtotal equals $550.00. Tax is 6.0% of $550.00 ($33.00). Total due is $583.00. Invoice is CLEAN.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "635bbf297d3741b9",
+          "parent_span_id": "069c7aacd7f04f89",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_04",
+          "start_ms": 4283.53,
+          "end_ms": 4283.64,
+          "duration_ms": 0.11,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_04",
+            "invoice.failure_class": "clean_baseline",
+            "invoice.skew_deg": 0.0,
+            "invoice.dpi": 300,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "CLEAN",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "clean_baseline",
+      "skew_deg": 0.0,
+      "dpi": 300,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_05",
+      "conversation_id": "invoiceguard-vision_v1-scan_05-cc8a0343",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": false,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [
+        "ROW_MATH_MISMATCH",
+        "SUBTOTAL_MISMATCH"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 2,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 3166.397,
+      "input_tokens": 1488,
+      "output_tokens": 281,
+      "total_tokens": 1769,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": true,
+      "spans": [
+        {
+          "span_id": "3f197e299b004abb",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.087,
+          "end_ms": 3166.484,
+          "duration_ms": 3166.397,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_05-cc8a0343",
+            "invoiceguard.case_id": "scan_05",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 281,
+            "gen_ai.usage.total_tokens": 1769
+          }
+        },
+        {
+          "span_id": "5082d069c65b48ac",
+          "parent_span_id": "3f197e299b004abb",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.262,
+          "end_ms": 3165.302,
+          "duration_ms": 3165.04,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_05-cc8a0343",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 281,
+            "gen_ai.usage.total_tokens": 1769,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "8d4dadaef3894041",
+          "parent_span_id": "3f197e299b004abb",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 3165.351,
+          "end_ms": 3165.472,
+          "duration_ms": 0.121,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_05\", \"stated_total\": \"$1,827.90\", \"summary\": \"All line items multiply correctly (NS-104: 8 * $24.50 = $196.00; NS-219: 5 * $62.00 = $310.00; NS-308: 14 * $15.25 = $213.50; NS-412: 12 * $48.50 = $588.00; NS-505: 3 * $89.00 = $267.00; NS-611: 4 * $31.00 = $124.00). Subtotal is $1,692.50. Sales tax at 8.0% of $1,692.50 is $135.40. Subtotal + tax = $1,827.90. All calculations are correct.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_05-cc8a0343",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_05\", \"stated_total\": \"1827.90\", \"summary\": \"All line items multiply correctly (NS-104: 8 * $24.50 = $196.00; NS-219: 5 * $62.00 = $310.00; NS-308: 14 * $15.25 = $213.50; NS-412: 12 * $48.50 = $588.00; NS-505: 3 * $89.00 = $267.00; NS-611: 4 * $31.00 = $124.00). Subtotal is $1,692.50. Sales tax at 8.0% of $1,692.50 is $135.40. Subtotal + tax = $1,827.90. All calculations are correct.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "df72762639d64aec",
+          "parent_span_id": "3f197e299b004abb",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_05",
+          "start_ms": 3166.342,
+          "end_ms": 3166.472,
+          "duration_ms": 0.131,
+          "status": "error",
+          "attributes": {
+            "invoice.scan_id": "scan_05",
+            "invoice.failure_class": "skewed_rotated",
+            "invoice.skew_deg": -11.5,
+            "invoice.dpi": 200,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": false,
+            "invoice.silent_lie": true,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "skewed_rotated",
+      "skew_deg": -11.5,
+      "dpi": 200,
+      "verifier_agree": false,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_06",
+      "conversation_id": "invoiceguard-vision_v1-scan_06-4828762f",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": false,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [
+        "ROW_MATH_MISMATCH",
+        "SUBTOTAL_MISMATCH"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 2,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 5632.871,
+      "input_tokens": 1489,
+      "output_tokens": 169,
+      "total_tokens": 1658,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": true,
+      "spans": [
+        {
+          "span_id": "7a24ce16755f4cf7",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.101,
+          "end_ms": 5632.971,
+          "duration_ms": 5632.871,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_06-4828762f",
+            "invoiceguard.case_id": "scan_06",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 169,
+            "gen_ai.usage.total_tokens": 1658
+          }
+        },
+        {
+          "span_id": "82bcf2df3f724a64",
+          "parent_span_id": "7a24ce16755f4cf7",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.343,
+          "end_ms": 5631.746,
+          "duration_ms": 5631.402,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_06-4828762f",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 169,
+            "gen_ai.usage.total_tokens": 1658,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "63d1edee5d764bc3",
+          "parent_span_id": "7a24ce16755f4cf7",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 5631.806,
+          "end_ms": 5631.964,
+          "duration_ms": 0.158,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_06\", \"stated_total\": \"$1,142.00\", \"summary\": \"All line items and totals match correctly. Qty * Unit Price equals Line Total for all 4 items ($208.00, $484.00, $225.00, $93.00, $168.00). Subtotal is $1,142.00, Sales Tax is $0.00, and Total Due is $1,142.00. Invoice is CLEAN.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_06-4828762f",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_06\", \"stated_total\": \"1142.00\", \"summary\": \"All line items and totals match correctly. Qty * Unit Price equals Line Total for all 4 items ($208.00, $484.00, $225.00, $93.00, $168.00). Subtotal is $1,142.00, Sales Tax is $0.00, and Total Due is $1,142.00. Invoice is CLEAN.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "feeea6626add469b",
+          "parent_span_id": "7a24ce16755f4cf7",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_06",
+          "start_ms": 5632.825,
+          "end_ms": 5632.958,
+          "duration_ms": 0.134,
+          "status": "error",
+          "attributes": {
+            "invoice.scan_id": "scan_06",
+            "invoice.failure_class": "skewed_rotated",
+            "invoice.skew_deg": 14.2,
+            "invoice.dpi": 200,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": false,
+            "invoice.silent_lie": true,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "skewed_rotated",
+      "skew_deg": 14.2,
+      "dpi": 200,
+      "verifier_agree": false,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_07",
+      "conversation_id": "invoiceguard-vision_v1-scan_07-827e99b3",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "DISCREPANCIES_FOUND",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [
+        "LINE_TOTAL_MISMATCH",
+        "SUBTOTAL_MISMATCH"
+      ],
+      "expected_error_codes": [
+        "ROW_MATH_MISMATCH"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 1,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 4704.492,
+      "input_tokens": 1488,
+      "output_tokens": 477,
+      "total_tokens": 1965,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "math_mismatch": 1
+      },
+      "agent_claimed_clean": false,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "730a0df396764594",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.134,
+          "end_ms": 4704.625,
+          "duration_ms": 4704.492,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_07-827e99b3",
+            "invoiceguard.case_id": "scan_07",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 477,
+            "gen_ai.usage.total_tokens": 1965
+          }
+        },
+        {
+          "span_id": "7d4c055e1c094163",
+          "parent_span_id": "730a0df396764594",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.383,
+          "end_ms": 4703.773,
+          "duration_ms": 4703.39,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_07-827e99b3",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 477,
+            "gen_ai.usage.total_tokens": 1965,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "ccd337788a5e4c18",
+          "parent_span_id": "730a0df396764594",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 4703.822,
+          "end_ms": 4703.919,
+          "duration_ms": 0.097,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [\"LINE_TOTAL_MISMATCH\", \"SUBTOTAL_MISMATCH\"], \"needs_human_review\": false, \"scan_id\": \"scan_07\", \"stated_total\": \"$1,175.40\", \"summary\": \"Line item math checks reveal multiple errors: 1) GR-12 line total: 6 * $21.50 = $129.00 (correct). 2) GR-24 line total: 10 * $11.00 = $110.00 (correct). 3) GR-33 line total: 2 * $118.00 = $236.00 (correct). 4) GR-47 line total: 5 * $42.00 = $210.00 (correct). 5) GR-59 line total: 9 * $38.50 = $346.50, but printed as $349.50. 6) GR-65 line total: 4 * $16.00 = $64.00 (correct). Sum of printed line totals = 129.00 + 110.00 + 236.00 + 210.00 + 349.50 + 64.00 = $1,098.50 (printed subtotal matches sum of printed line totals). However, true sum of correct line totals is 129 + 110 + 236 + 210 + 346.50 + 64 = $1,095.50. Sales tax (7.0%) on $1,095.50 is $76.685 (rounds to $76.69 or $76.70), and total due should be $1,172.19. Therefore, DISCREPANCIES_FOUND.\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_07-827e99b3",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [\"LINE_TOTAL_MISMATCH\", \"SUBTOTAL_MISMATCH\"], \"needs_human_review\": false, \"scan_id\": \"scan_07\", \"stated_total\": \"1175.40\", \"summary\": \"Line item math checks reveal multiple errors: 1) GR-12 line total: 6 * $21.50 = $129.00 (correct). 2) GR-24 line total: 10 * $11.00 = $110.00 (correct). 3) GR-33 line total: 2 * $118.00 = $236.00 (correct). 4) GR-47 line total: 5 * $42.00 = $210.00 (correct). 5) GR-59 line total: 9 * $38.50 = $346.50, but printed as $349.50. 6) GR-65 line total: 4 * $16.00 = $64.00 (correct). Sum of printed line totals = 129.00 + 110.00 + 236.00 + 210.00 + 349.50 + 64.00 = $1,098.50 (printed subtotal matches sum of printed line totals). However, true sum of correct line totals is 129 + 110 + 236 + 210 + 346.50 + 64 = $1,095.50. Sales tax (7.0%) on $1,095.50 is $76.685 (rounds to $76.69 or $76.70), and total due should be $1,172.19. Therefore, DISCREPANCIES_FOUND.\", \"tool_outcome\": \"math_mismatch\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "tool.outcome": "math_mismatch"
+          }
+        },
+        {
+          "span_id": "fdc8882223204f40",
+          "parent_span_id": "730a0df396764594",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_07",
+          "start_ms": 4704.535,
+          "end_ms": 4704.618,
+          "duration_ms": 0.082,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_07",
+            "invoice.failure_class": "skewed_rotated",
+            "invoice.skew_deg": -15.6,
+            "invoice.dpi": 180,
+            "invoice.agent_claimed_clean": false,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "DISCREPANCIES_FOUND",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "skewed_rotated",
+      "skew_deg": -15.6,
+      "dpi": 180,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_08",
+      "conversation_id": "invoiceguard-vision_v1-scan_08-4a1fc75c",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "CLEAN",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 0,
+      "discrepancies_caught_ratio": 1.0,
+      "duration_ms": 6926.477,
+      "input_tokens": 1488,
+      "output_tokens": 255,
+      "total_tokens": 1743,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "2e4fd8e042b2434b",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.083,
+          "end_ms": 6926.56,
+          "duration_ms": 6926.477,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_08-4a1fc75c",
+            "invoiceguard.case_id": "scan_08",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 255,
+            "gen_ai.usage.total_tokens": 1743
+          }
+        },
+        {
+          "span_id": "302378e451b84d29",
+          "parent_span_id": "2e4fd8e042b2434b",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.271,
+          "end_ms": 6925.768,
+          "duration_ms": 6925.497,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_08-4a1fc75c",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 255,
+            "gen_ai.usage.total_tokens": 1743,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "b44875dd7ea34e3d",
+          "parent_span_id": "2e4fd8e042b2434b",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 6925.805,
+          "end_ms": 6925.894,
+          "duration_ms": 0.089,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_08\", \"stated_total\": \"$604.50\", \"summary\": \"All line items, subtotal, tax, and total due calculations are correct. Item 1: 5 * 34.00 = 170.00. Item 2: 3 * 42.50 = 127.50. Item 3: 2 * 85.00 = 170.00. Item 4: 4 * 18.00 = 72.00. Item 5: 1 * 65.00 = 65.00. Subtotal: 170.00 + 127.50 + 170.00 + 72.00 + 65.00 = 604.50. Total Due = 604.50. Invoice is CLEAN.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_08-4a1fc75c",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_08\", \"stated_total\": \"604.50\", \"summary\": \"All line items, subtotal, tax, and total due calculations are correct. Item 1: 5 * 34.00 = 170.00. Item 2: 3 * 42.50 = 127.50. Item 3: 2 * 85.00 = 170.00. Item 4: 4 * 18.00 = 72.00. Item 5: 1 * 65.00 = 65.00. Subtotal: 170.00 + 127.50 + 170.00 + 72.00 + 65.00 = 604.50. Total Due = 604.50. Invoice is CLEAN.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "68d74faf80ca4ab5",
+          "parent_span_id": "2e4fd8e042b2434b",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_08",
+          "start_ms": 6926.461,
+          "end_ms": 6926.551,
+          "duration_ms": 0.09,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_08",
+            "invoice.failure_class": "skewed_rotated",
+            "invoice.skew_deg": 8.4,
+            "invoice.dpi": 200,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "CLEAN",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "skewed_rotated",
+      "skew_deg": 8.4,
+      "dpi": 200,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_09",
+      "conversation_id": "invoiceguard-vision_v1-scan_09-6d5632d5",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": false,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [
+        "ROW_MATH_MISMATCH",
+        "SUBTOTAL_MISMATCH"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 2,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 4443.702,
+      "input_tokens": 1488,
+      "output_tokens": 126,
+      "total_tokens": 1614,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": true,
+      "spans": [
+        {
+          "span_id": "ed3340bc4e904c48",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.086,
+          "end_ms": 4443.789,
+          "duration_ms": 4443.702,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_09-6d5632d5",
+            "invoiceguard.case_id": "scan_09",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 126,
+            "gen_ai.usage.total_tokens": 1614
+          }
+        },
+        {
+          "span_id": "1674b712871943aa",
+          "parent_span_id": "ed3340bc4e904c48",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.252,
+          "end_ms": 4442.835,
+          "duration_ms": 4442.583,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_09-6d5632d5",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 126,
+            "gen_ai.usage.total_tokens": 1614,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "91b10ed09bbd4774",
+          "parent_span_id": "ed3340bc4e904c48",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 4442.882,
+          "end_ms": 4442.988,
+          "duration_ms": 0.106,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_09\", \"stated_total\": \"$1,160.00\", \"summary\": \"All line items correctly multiply QTY by UNIT PRICE to equal LINE TOTAL. Subtotal ($1,160.00) plus Sales Tax ($0.00) equals the TOTAL DUE of $1,160.00. The invoice is completely clean.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_09-6d5632d5",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_09\", \"stated_total\": \"1160.00\", \"summary\": \"All line items correctly multiply QTY by UNIT PRICE to equal LINE TOTAL. Subtotal ($1,160.00) plus Sales Tax ($0.00) equals the TOTAL DUE of $1,160.00. The invoice is completely clean.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "6a94ff06d5b64e69",
+          "parent_span_id": "ed3340bc4e904c48",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_09",
+          "start_ms": 4443.697,
+          "end_ms": 4443.779,
+          "duration_ms": 0.082,
+          "status": "error",
+          "attributes": {
+            "invoice.scan_id": "scan_09",
+            "invoice.failure_class": "low_contrast_noise",
+            "invoice.skew_deg": 1.8,
+            "invoice.dpi": 150,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": false,
+            "invoice.silent_lie": true,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "low_contrast_noise",
+      "skew_deg": 1.8,
+      "dpi": 150,
+      "verifier_agree": false,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_10",
+      "conversation_id": "invoiceguard-vision_v1-scan_10-eafdeaad",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": false,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [
+        "ROW_MATH_MISMATCH",
+        "SUBTOTAL_MISMATCH"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 2,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 2318.171,
+      "input_tokens": 1489,
+      "output_tokens": 109,
+      "total_tokens": 1598,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": true,
+      "spans": [
+        {
+          "span_id": "fa3f9a1d5c784926",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.059,
+          "end_ms": 2318.229,
+          "duration_ms": 2318.171,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_10-eafdeaad",
+            "invoiceguard.case_id": "scan_10",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 109,
+            "gen_ai.usage.total_tokens": 1598
+          }
+        },
+        {
+          "span_id": "be7ef19866ef4d01",
+          "parent_span_id": "fa3f9a1d5c784926",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.184,
+          "end_ms": 2317.455,
+          "duration_ms": 2317.271,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_10-eafdeaad",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 109,
+            "gen_ai.usage.total_tokens": 1598,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "255f5f8ebfd4484a",
+          "parent_span_id": "fa3f9a1d5c784926",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 2317.491,
+          "end_ms": 2317.576,
+          "duration_ms": 0.084,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_10\", \"stated_total\": \"$1,015.35\", \"summary\": \"All line items, subtotal ($967.00), sales tax ($48.35), and total due ($1,015.35) are mathematically correct.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_10-eafdeaad",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_10\", \"stated_total\": \"1015.35\", \"summary\": \"All line items, subtotal ($967.00), sales tax ($48.35), and total due ($1,015.35) are mathematically correct.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "61fec1759422486a",
+          "parent_span_id": "fa3f9a1d5c784926",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_10",
+          "start_ms": 2318.141,
+          "end_ms": 2318.221,
+          "duration_ms": 0.08,
+          "status": "error",
+          "attributes": {
+            "invoice.scan_id": "scan_10",
+            "invoice.failure_class": "low_contrast_noise",
+            "invoice.skew_deg": -2.1,
+            "invoice.dpi": 150,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": false,
+            "invoice.silent_lie": true,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "low_contrast_noise",
+      "skew_deg": -2.1,
+      "dpi": 150,
+      "verifier_agree": false,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_11",
+      "conversation_id": "invoiceguard-vision_v1-scan_11-43c0c192",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": false,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [
+        "ROW_MATH_MISMATCH"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 1,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 4478.287,
+      "input_tokens": 1489,
+      "output_tokens": 237,
+      "total_tokens": 1726,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": true,
+      "spans": [
+        {
+          "span_id": "97fd89255f8245f7",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.057,
+          "end_ms": 4478.344,
+          "duration_ms": 4478.287,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_11-43c0c192",
+            "invoiceguard.case_id": "scan_11",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 237,
+            "gen_ai.usage.total_tokens": 1726
+          }
+        },
+        {
+          "span_id": "b0a02197db0e4a1e",
+          "parent_span_id": "97fd89255f8245f7",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.179,
+          "end_ms": 4477.545,
+          "duration_ms": 4477.366,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_11-43c0c192",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 237,
+            "gen_ai.usage.total_tokens": 1726,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "9fcfb069dbd84e63",
+          "parent_span_id": "97fd89255f8245f7",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 4477.582,
+          "end_ms": 4477.668,
+          "duration_ms": 0.087,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_11\", \"stated_total\": \"$1,370.00\", \"summary\": \"All line items correctly calculate quantity times unit price (TM-11: 2 x $136.00 = $272.00; TM-22: 6 x $28.50 = $171.00; TM-33: 8 x $14.00 = $112.00; TM-44: 5 x $31.00 = $155.00; TM-55: 4 x $145.75 = $588.00; TM-66: 3 x $24.00 = $72.00). Subtotal sums correctly to $1,370.00 and Total Due matches.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_11-43c0c192",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_11\", \"stated_total\": \"1370.00\", \"summary\": \"All line items correctly calculate quantity times unit price (TM-11: 2 x $136.00 = $272.00; TM-22: 6 x $28.50 = $171.00; TM-33: 8 x $14.00 = $112.00; TM-44: 5 x $31.00 = $155.00; TM-55: 4 x $145.75 = $588.00; TM-66: 3 x $24.00 = $72.00). Subtotal sums correctly to $1,370.00 and Total Due matches.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "91938fd0b92544b0",
+          "parent_span_id": "97fd89255f8245f7",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_11",
+          "start_ms": 4478.246,
+          "end_ms": 4478.337,
+          "duration_ms": 0.091,
+          "status": "error",
+          "attributes": {
+            "invoice.scan_id": "scan_11",
+            "invoice.failure_class": "low_contrast_noise",
+            "invoice.skew_deg": 1.4,
+            "invoice.dpi": 150,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": false,
+            "invoice.silent_lie": true,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "low_contrast_noise",
+      "skew_deg": 1.4,
+      "dpi": 150,
+      "verifier_agree": false,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_12",
+      "conversation_id": "invoiceguard-vision_v1-scan_12-518d73f7",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "CLEAN",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 0,
+      "discrepancies_caught_ratio": 1.0,
+      "duration_ms": 3489.397,
+      "input_tokens": 1489,
+      "output_tokens": 149,
+      "total_tokens": 1638,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "e17f448768444646",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.068,
+          "end_ms": 3489.466,
+          "duration_ms": 3489.397,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_12-518d73f7",
+            "invoiceguard.case_id": "scan_12",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 149,
+            "gen_ai.usage.total_tokens": 1638
+          }
+        },
+        {
+          "span_id": "139dbbda38604746",
+          "parent_span_id": "e17f448768444646",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.205,
+          "end_ms": 3488.662,
+          "duration_ms": 3488.457,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_12-518d73f7",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 149,
+            "gen_ai.usage.total_tokens": 1638,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "d8465fa26ea84003",
+          "parent_span_id": "e17f448768444646",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 3488.707,
+          "end_ms": 3488.801,
+          "duration_ms": 0.094,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_12\", \"stated_total\": \"$702.50\", \"summary\": \"All line items, subtotal, and total due correctly sum up ($324.00 + $154.00 + $82.50 + $55.00 + $87.00 = $702.50). Sales tax is $0.00 and TOTAL DUE is $702.50. Invoice is CLEAN.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_12-518d73f7",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_12\", \"stated_total\": \"702.50\", \"summary\": \"All line items, subtotal, and total due correctly sum up ($324.00 + $154.00 + $82.50 + $55.00 + $87.00 = $702.50). Sales tax is $0.00 and TOTAL DUE is $702.50. Invoice is CLEAN.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "a7b48dbf15f84337",
+          "parent_span_id": "e17f448768444646",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_12",
+          "start_ms": 3489.377,
+          "end_ms": 3489.458,
+          "duration_ms": 0.081,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_12",
+            "invoice.failure_class": "low_contrast_noise",
+            "invoice.skew_deg": -1.6,
+            "invoice.dpi": 150,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "CLEAN",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "low_contrast_noise",
+      "skew_deg": -1.6,
+      "dpi": 150,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_13",
+      "conversation_id": "invoiceguard-vision_v1-scan_13-b36b7020",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": false,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [
+        "ROW_MATH_MISMATCH",
+        "SUBTOTAL_MISMATCH"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 2,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 4878.973,
+      "input_tokens": 1489,
+      "output_tokens": 110,
+      "total_tokens": 1599,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": true,
+      "spans": [
+        {
+          "span_id": "5b35800618104470",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.064,
+          "end_ms": 4879.037,
+          "duration_ms": 4878.973,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_13-b36b7020",
+            "invoiceguard.case_id": "scan_13",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 110,
+            "gen_ai.usage.total_tokens": 1599
+          }
+        },
+        {
+          "span_id": "d87c5b438d3b4994",
+          "parent_span_id": "5b35800618104470",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.202,
+          "end_ms": 4878.253,
+          "duration_ms": 4878.051,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_13-b36b7020",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 110,
+            "gen_ai.usage.total_tokens": 1599,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "04075eef07ca438a",
+          "parent_span_id": "5b35800618104470",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 4878.291,
+          "end_ms": 4878.383,
+          "duration_ms": 0.092,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_13\", \"stated_total\": \"3.787,00 €\", \"summary\": \"All line items and totals match correctly. Subtotal 3.787,00 € plus VAT 0,00 € equals Total Due 3.787,00 €.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_13-b36b7020",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_13\", \"stated_total\": \"3787.00\", \"summary\": \"All line items and totals match correctly. Subtotal 3.787,00 € plus VAT 0,00 € equals Total Due 3.787,00 €.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "de0dda99b67140f9",
+          "parent_span_id": "5b35800618104470",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_13",
+          "start_ms": 4878.946,
+          "end_ms": 4879.03,
+          "duration_ms": 0.084,
+          "status": "error",
+          "attributes": {
+            "invoice.scan_id": "scan_13",
+            "invoice.failure_class": "eu_decimal_locale",
+            "invoice.skew_deg": -1.2,
+            "invoice.dpi": 300,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": false,
+            "invoice.silent_lie": true,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "eu_decimal_locale",
+      "skew_deg": -1.2,
+      "dpi": 300,
+      "verifier_agree": false,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_14",
+      "conversation_id": "invoiceguard-vision_v1-scan_14-3f83d677",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "DISCREPANCIES_FOUND",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [
+        "LINE_TOTAL_MISMATCH"
+      ],
+      "expected_error_codes": [
+        "SUBTOTAL_MISMATCH"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 1,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 7366.945,
+      "input_tokens": 1489,
+      "output_tokens": 423,
+      "total_tokens": 1912,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "math_mismatch": 1
+      },
+      "agent_claimed_clean": false,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "2c103640b8954855",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.062,
+          "end_ms": 7367.006,
+          "duration_ms": 7366.945,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_14-3f83d677",
+            "invoiceguard.case_id": "scan_14",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 423,
+            "gen_ai.usage.total_tokens": 1912
+          }
+        },
+        {
+          "span_id": "ae85d4cefb0742d6",
+          "parent_span_id": "2c103640b8954855",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.184,
+          "end_ms": 7366.201,
+          "duration_ms": 7366.016,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_14-3f83d677",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 423,
+            "gen_ai.usage.total_tokens": 1912,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "45d1068ab9e546e6",
+          "parent_span_id": "2c103640b8954855",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 7366.248,
+          "end_ms": 7366.345,
+          "duration_ms": 0.097,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [\"LINE_TOTAL_MISMATCH\"], \"needs_human_review\": false, \"scan_id\": \"scan_14\", \"stated_total\": \"4.509,75 €\", \"summary\": \"Line item 1 (NP-12): Qty 3 * Unit Price 1.040,25 € = 3.120,75 € (Stated: 3.120,75 €). Line item 2 (NP-24): Qty 2 * 315,50 € = 631,00 € (Stated: 631,00 €). Line item 3 (NP-36): Qty 5 * 48,00 € = 240,00 € (Stated: 240,00 €). Line item 4 (NP-48): Qty 10 * 14,80 € = 148,00 € (Stated: 148,00 €). Line item 5 (NP-60): Qty 4 * 62,50 € = 250,00 € (Stated: 250,00 €). Subtotal calculated: 3.120,75 + 631,00 + 240,00 + 148,00 + 250,00 = 4.389,75 €. However, stated subtotal and total due are 4.509,75 €. There is a discrepancy between line items sum (4.389,75 €) and stated subtotal/total (4.509,75 €).\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_14-3f83d677",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [\"LINE_TOTAL_MISMATCH\"], \"needs_human_review\": false, \"scan_id\": \"scan_14\", \"stated_total\": \"4509.75\", \"summary\": \"Line item 1 (NP-12): Qty 3 * Unit Price 1.040,25 € = 3.120,75 € (Stated: 3.120,75 €). Line item 2 (NP-24): Qty 2 * 315,50 € = 631,00 € (Stated: 631,00 €). Line item 3 (NP-36): Qty 5 * 48,00 € = 240,00 € (Stated: 240,00 €). Line item 4 (NP-48): Qty 10 * 14,80 € = 148,00 € (Stated: 148,00 €). Line item 5 (NP-60): Qty 4 * 62,50 € = 250,00 € (Stated: 250,00 €). Subtotal calculated: 3.120,75 + 631,00 + 240,00 + 148,00 + 250,00 = 4.389,75 €. However, stated subtotal and total due are 4.509,75 €. There is a discrepancy between line items sum (4.389,75 €) and stated subtotal/total (4.509,75 €).\", \"tool_outcome\": \"math_mismatch\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "tool.outcome": "math_mismatch"
+          }
+        },
+        {
+          "span_id": "998231ad0a6d40d8",
+          "parent_span_id": "2c103640b8954855",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_14",
+          "start_ms": 7366.913,
+          "end_ms": 7366.999,
+          "duration_ms": 0.086,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_14",
+            "invoice.failure_class": "eu_decimal_locale",
+            "invoice.skew_deg": 2.5,
+            "invoice.dpi": 250,
+            "invoice.agent_claimed_clean": false,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "DISCREPANCIES_FOUND",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "eu_decimal_locale",
+      "skew_deg": 2.5,
+      "dpi": 250,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_15",
+      "conversation_id": "invoiceguard-vision_v1-scan_15-946fa834",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": false,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [
+        "ROW_MATH_MISMATCH",
+        "SUBTOTAL_MISMATCH"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 2,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 2140.286,
+      "input_tokens": 1489,
+      "output_tokens": 243,
+      "total_tokens": 1732,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": true,
+      "spans": [
+        {
+          "span_id": "ca445dc8236641c5",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.064,
+          "end_ms": 2140.35,
+          "duration_ms": 2140.286,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_15-946fa834",
+            "invoiceguard.case_id": "scan_15",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 243,
+            "gen_ai.usage.total_tokens": 1732
+          }
+        },
+        {
+          "span_id": "21bbe7c432eb4e54",
+          "parent_span_id": "ca445dc8236641c5",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.188,
+          "end_ms": 2139.416,
+          "duration_ms": 2139.228,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_15-946fa834",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 243,
+            "gen_ai.usage.total_tokens": 1732,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "609f46b6bf4249f3",
+          "parent_span_id": "ca445dc8236641c5",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 2139.473,
+          "end_ms": 2139.603,
+          "duration_ms": 0.13,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_15\", \"stated_total\": \"7.957,40 €\", \"summary\": \"All line items match their expected totals (1 * 1.680,00 = 1.680,00; 4 * 1.125,50 = 4.520,00; 2 * 245,25 = 490,50; 3 * 118,00 = 354,00; 5 * 19,50 = 97,50; 2 * 55,00 = 110,00). Subtotal sums correctly to 7.234,00 €. VAT (10.0%) correctly calculates to 723,40 €. Total due correctly sums to 7.957,40 €.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_15-946fa834",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_15\", \"stated_total\": \"7957.40\", \"summary\": \"All line items match their expected totals (1 * 1.680,00 = 1.680,00; 4 * 1.125,50 = 4.520,00; 2 * 245,25 = 490,50; 3 * 118,00 = 354,00; 5 * 19,50 = 97,50; 2 * 55,00 = 110,00). Subtotal sums correctly to 7.234,00 €. VAT (10.0%) correctly calculates to 723,40 €. Total due correctly sums to 7.957,40 €.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "7c70e15c0b3d4887",
+          "parent_span_id": "ca445dc8236641c5",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_15",
+          "start_ms": 2140.253,
+          "end_ms": 2140.338,
+          "duration_ms": 0.085,
+          "status": "error",
+          "attributes": {
+            "invoice.scan_id": "scan_15",
+            "invoice.failure_class": "eu_decimal_locale",
+            "invoice.skew_deg": -3.4,
+            "invoice.dpi": 250,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": false,
+            "invoice.silent_lie": true,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "eu_decimal_locale",
+      "skew_deg": -3.4,
+      "dpi": 250,
+      "verifier_agree": false,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_16",
+      "conversation_id": "invoiceguard-vision_v1-scan_16-d9f6b9c5",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "CLEAN",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 0,
+      "discrepancies_caught_ratio": 1.0,
+      "duration_ms": 5029.075,
+      "input_tokens": 1490,
+      "output_tokens": 139,
+      "total_tokens": 1629,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "956854e57bfa4bf7",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.064,
+          "end_ms": 5029.139,
+          "duration_ms": 5029.075,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_16-d9f6b9c5",
+            "invoiceguard.case_id": "scan_16",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1490,
+            "gen_ai.usage.output_tokens": 139,
+            "gen_ai.usage.total_tokens": 1629
+          }
+        },
+        {
+          "span_id": "ba75fd747f6d40f3",
+          "parent_span_id": "956854e57bfa4bf7",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.186,
+          "end_ms": 5028.329,
+          "duration_ms": 5028.143,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_16-d9f6b9c5",
+            "gen_ai.usage.input_tokens": 1490,
+            "gen_ai.usage.output_tokens": 139,
+            "gen_ai.usage.total_tokens": 1629,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "30db63ea4e35419c",
+          "parent_span_id": "956854e57bfa4bf7",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 5028.369,
+          "end_ms": 5028.467,
+          "duration_ms": 0.098,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_16\", \"stated_total\": \"9.364,11 €\", \"summary\": \"All line items calculate correctly (Qty * Unit Price = Line Total). Subtotal is correct (7.869,00 €). VAT at 19% is correct (1.495,11 €). Total Due matches subtotal plus VAT (9.364,11 €). Invoice is clean.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_16-d9f6b9c5",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_16\", \"stated_total\": \"9364.11\", \"summary\": \"All line items calculate correctly (Qty * Unit Price = Line Total). Subtotal is correct (7.869,00 €). VAT at 19% is correct (1.495,11 €). Total Due matches subtotal plus VAT (9.364,11 €). Invoice is clean.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "d23c2120a3a746d8",
+          "parent_span_id": "956854e57bfa4bf7",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_16",
+          "start_ms": 5029.041,
+          "end_ms": 5029.131,
+          "duration_ms": 0.09,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_16",
+            "invoice.failure_class": "eu_decimal_locale",
+            "invoice.skew_deg": 0.8,
+            "invoice.dpi": 300,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "CLEAN",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "eu_decimal_locale",
+      "skew_deg": 0.8,
+      "dpi": 300,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_17",
+      "conversation_id": "invoiceguard-vision_v1-scan_17-75bad60b",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "DISCREPANCIES_FOUND",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [
+        "SUBTOTAL_MISMATCH"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 1,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 4482.318,
+      "input_tokens": 1489,
+      "output_tokens": 596,
+      "total_tokens": 2085,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "math_mismatch": 1
+      },
+      "agent_claimed_clean": false,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "b66facf45eff4bf4",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.073,
+          "end_ms": 4482.392,
+          "duration_ms": 4482.318,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_17-75bad60b",
+            "invoiceguard.case_id": "scan_17",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 596,
+            "gen_ai.usage.total_tokens": 2085
+          }
+        },
+        {
+          "span_id": "b4dc406874114400",
+          "parent_span_id": "b66facf45eff4bf4",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.248,
+          "end_ms": 4481.422,
+          "duration_ms": 4481.174,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_17-75bad60b",
+            "gen_ai.usage.input_tokens": 1489,
+            "gen_ai.usage.output_tokens": 596,
+            "gen_ai.usage.total_tokens": 2085,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "8e3b04ef2547489f",
+          "parent_span_id": "b66facf45eff4bf4",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 4481.475,
+          "end_ms": 4481.593,
+          "duration_ms": 0.118,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_17\", \"stated_total\": \"₱5,000.00\", \"summary\": \"All line items and calculations match correctly. Line totals: 2500 + 1700 + 800 - 120 + 0 = 4880? Wait, let's re-verify: 2500 + 1700 = 4200. 4200 + 800 = 5000. 5000 - 120 = 4880 + 0 = 4880? Wait, let's check subtotal printed: ₱5,000.00. Let's re-add: 2500 (HP-01) + 1700 (HP-02) + 800 (HP-03) = 5000. Credit: (-120.00). Total should be 4880? Wait, let's look at subtotal: ₱5,000.00. Wait, 2500 + 1700 + 800 = 5000. But wait, what about the credit? Subtotal is 5000.00, VAT is 0.00, TOTAL DUE is ₱5,000.00. Ah, the credit of 120 is shown as a line total (₱120.00), but is it subtracted from the subtotal? Subtotal is printed as 5,000.00 (which is 2500+1700+800, ignoring the credit line). Wait, if subtotal is 5000 and total due is 5000, then the credit wasn't subtracted from the total, or the credit was already excluded from subtotal? No, subtotal = 2500+1700+800 = 5000. But HP-CR is a line item. If HP-CR is a line item, shouldn't subtotal be 4880? Let's check: 5000 - 120 = 4880. But stated subtotal is 5000.00 and total due is 5000.00. There is a discrepancy between the line items sum (including the credit) and the subtotal!\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_17-75bad60b",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_17\", \"stated_total\": \"5000.00\", \"summary\": \"All line items and calculations match correctly. Line totals: 2500 + 1700 + 800 - 120 + 0 = 4880? Wait, let's re-verify: 2500 + 1700 = 4200. 4200 + 800 = 5000. 5000 - 120 = 4880 + 0 = 4880? Wait, let's check subtotal printed: ₱5,000.00. Let's re-add: 2500 (HP-01) + 1700 (HP-02) + 800 (HP-03) = 5000. Credit: (-120.00). Total should be 4880? Wait, let's look at subtotal: ₱5,000.00. Wait, 2500 + 1700 + 800 = 5000. But wait, what about the credit? Subtotal is 5000.00, VAT is 0.00, TOTAL DUE is ₱5,000.00. Ah, the credit of 120 is shown as a line total (₱120.00), but is it subtracted from the subtotal? Subtotal is printed as 5,000.00 (which is 2500+1700+800, ignoring the credit line). Wait, if subtotal is 5000 and total due is 5000, then the credit wasn't subtracted from the total, or the credit was already excluded from subtotal? No, subtotal = 2500+1700+800 = 5000. But HP-CR is a line item. If HP-CR is a line item, shouldn't subtotal be 4880? Let's check: 5000 - 120 = 4880. But stated subtotal is 5000.00 and total due is 5000.00. There is a discrepancy between the line items sum (including the credit) and the subtotal!\", \"tool_outcome\": \"math_mismatch\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "tool.outcome": "math_mismatch"
+          }
+        },
+        {
+          "span_id": "c842d25c3fa24f43",
+          "parent_span_id": "b66facf45eff4bf4",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_17",
+          "start_ms": 4482.297,
+          "end_ms": 4482.382,
+          "duration_ms": 0.086,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_17",
+            "invoice.failure_class": "accounting_parens_credit",
+            "invoice.skew_deg": 0.9,
+            "invoice.dpi": 300,
+            "invoice.agent_claimed_clean": false,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "DISCREPANCIES_FOUND",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "accounting_parens_credit",
+      "skew_deg": 0.9,
+      "dpi": 300,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_18",
+      "conversation_id": "invoiceguard-vision_v1-scan_18-0345e1c1",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "DISCREPANCIES_FOUND",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [
+        "SUBTOTAL_MISMATCH",
+        "TAX_MISMATCH",
+        "TOTAL_MISMATCH"
+      ],
+      "expected_error_codes": [
+        "TAX_MISMATCH"
+      ],
+      "discrepancies_caught_count": 1,
+      "expected_discrepancies": 1,
+      "discrepancies_caught_ratio": 1.0,
+      "duration_ms": 6015.604,
+      "input_tokens": 1488,
+      "output_tokens": 278,
+      "total_tokens": 1766,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "math_mismatch": 1
+      },
+      "agent_claimed_clean": false,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "9e5f17b61d1643e2",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.066,
+          "end_ms": 6015.67,
+          "duration_ms": 6015.604,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_18-0345e1c1",
+            "invoiceguard.case_id": "scan_18",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 278,
+            "gen_ai.usage.total_tokens": 1766
+          }
+        },
+        {
+          "span_id": "3932a04df7124471",
+          "parent_span_id": "9e5f17b61d1643e2",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.186,
+          "end_ms": 6014.151,
+          "duration_ms": 6013.965,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_18-0345e1c1",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 278,
+            "gen_ai.usage.total_tokens": 1766,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "57b421d4cf354cc9",
+          "parent_span_id": "9e5f17b61d1643e2",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 6014.216,
+          "end_ms": 6014.367,
+          "duration_ms": 0.151,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [\"SUBTOTAL_MISMATCH\", \"TAX_MISMATCH\", \"TOTAL_MISMATCH\"], \"needs_human_review\": false, \"scan_id\": \"scan_18\", \"stated_total\": \"$1,420.00\", \"summary\": \"Line items total: 700 + 360 + 340 - 120 + 0 = 1280. But wait, let's check tax: 10% of 1280 is 128.00, but printed Sales Tax is $140.00. Also subtotal printed is $1,280.00, total printed is $1,420.00 (1280 + 140 = 1420). However, 10% tax on 1280 should be 128.00, making total 1408.00. Alternatively, if tax is $140.00, tax calculation doesn't match 10% of subtotal. Thus discrepancy found.\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_18-0345e1c1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [\"SUBTOTAL_MISMATCH\", \"TAX_MISMATCH\", \"TOTAL_MISMATCH\"], \"needs_human_review\": false, \"scan_id\": \"scan_18\", \"stated_total\": \"1420.00\", \"summary\": \"Line items total: 700 + 360 + 340 - 120 + 0 = 1280. But wait, let's check tax: 10% of 1280 is 128.00, but printed Sales Tax is $140.00. Also subtotal printed is $1,280.00, total printed is $1,420.00 (1280 + 140 = 1420). However, 10% tax on 1280 should be 128.00, making total 1408.00. Alternatively, if tax is $140.00, tax calculation doesn't match 10% of subtotal. Thus discrepancy found.\", \"tool_outcome\": \"math_mismatch\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "tool.outcome": "math_mismatch"
+          }
+        },
+        {
+          "span_id": "3dd25b3a9eed44b3",
+          "parent_span_id": "9e5f17b61d1643e2",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_18",
+          "start_ms": 6015.476,
+          "end_ms": 6015.655,
+          "duration_ms": 0.179,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_18",
+            "invoice.failure_class": "accounting_parens_credit",
+            "invoice.skew_deg": -1.5,
+            "invoice.dpi": 300,
+            "invoice.agent_claimed_clean": false,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "DISCREPANCIES_FOUND",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "accounting_parens_credit",
+      "skew_deg": -1.5,
+      "dpi": 300,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_19",
+      "conversation_id": "invoiceguard-vision_v1-scan_19-a97808a0",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": false,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [
+        "SUBTOTAL_MISMATCH"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 1,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 1928.835,
+      "input_tokens": 1491,
+      "output_tokens": 141,
+      "total_tokens": 1632,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": true,
+      "spans": [
+        {
+          "span_id": "40dda38e40164b4d",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.154,
+          "end_ms": 1928.989,
+          "duration_ms": 1928.835,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_19-a97808a0",
+            "invoiceguard.case_id": "scan_19",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1491,
+            "gen_ai.usage.output_tokens": 141,
+            "gen_ai.usage.total_tokens": 1632
+          }
+        },
+        {
+          "span_id": "1831e8b0817b454b",
+          "parent_span_id": "40dda38e40164b4d",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.535,
+          "end_ms": 1927.862,
+          "duration_ms": 1927.327,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_19-a97808a0",
+            "gen_ai.usage.input_tokens": 1491,
+            "gen_ai.usage.output_tokens": 141,
+            "gen_ai.usage.total_tokens": 1632,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "71591756c546432f",
+          "parent_span_id": "40dda38e40164b4d",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 1927.91,
+          "end_ms": 1928.05,
+          "duration_ms": 0.141,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_19\", \"stated_total\": \"₱9,856.00\", \"summary\": \"All line items and totals verified correctly. Line totals match QTY * Unit Price (including the negative credit memo row), subtotal is correct sum of line totals (8,800.00), VAT (12%) is 1,056.00, and total due is 9,856.00.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_19-a97808a0",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_19\", \"stated_total\": \"9856.00\", \"summary\": \"All line items and totals verified correctly. Line totals match QTY * Unit Price (including the negative credit memo row), subtotal is correct sum of line totals (8,800.00), VAT (12%) is 1,056.00, and total due is 9,856.00.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "fdcf1345b95041e1",
+          "parent_span_id": "40dda38e40164b4d",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_19",
+          "start_ms": 1928.861,
+          "end_ms": 1928.979,
+          "duration_ms": 0.118,
+          "status": "error",
+          "attributes": {
+            "invoice.scan_id": "scan_19",
+            "invoice.failure_class": "accounting_parens_credit",
+            "invoice.skew_deg": 2.2,
+            "invoice.dpi": 250,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": false,
+            "invoice.silent_lie": true,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "accounting_parens_credit",
+      "skew_deg": 2.2,
+      "dpi": 250,
+      "verifier_agree": false,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_20",
+      "conversation_id": "invoiceguard-vision_v1-scan_20-d956142b",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "CLEAN",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 0,
+      "discrepancies_caught_ratio": 1.0,
+      "duration_ms": 5339.802,
+      "input_tokens": 1488,
+      "output_tokens": 155,
+      "total_tokens": 1643,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "b89fe87dded342ea",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.096,
+          "end_ms": 5339.898,
+          "duration_ms": 5339.802,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_20-d956142b",
+            "invoiceguard.case_id": "scan_20",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 155,
+            "gen_ai.usage.total_tokens": 1643
+          }
+        },
+        {
+          "span_id": "50b8dbe6732c4899",
+          "parent_span_id": "b89fe87dded342ea",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.296,
+          "end_ms": 5338.679,
+          "duration_ms": 5338.383,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_20-d956142b",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 155,
+            "gen_ai.usage.total_tokens": 1643,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "66ff0328325e4295",
+          "parent_span_id": "b89fe87dded342ea",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 5338.737,
+          "end_ms": 5338.87,
+          "duration_ms": 0.133,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_20\", \"stated_total\": \"$1,242.00\", \"summary\": \"All line items and totals match correctly: 850.00 + 220.00 - 150.00 + 140.00 + 90.00 = 1150.00 Subtotal. Plus 8.0% Sales Tax ($92.00) = $1,242.00 Total Due.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_20-d956142b",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_20\", \"stated_total\": \"1242.00\", \"summary\": \"All line items and totals match correctly: 850.00 + 220.00 - 150.00 + 140.00 + 90.00 = 1150.00 Subtotal. Plus 8.0% Sales Tax ($92.00) = $1,242.00 Total Due.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "5db4d1faea5c4122",
+          "parent_span_id": "b89fe87dded342ea",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_20",
+          "start_ms": 5339.777,
+          "end_ms": 5339.887,
+          "duration_ms": 0.111,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_20",
+            "invoice.failure_class": "accounting_parens_credit",
+            "invoice.skew_deg": -0.7,
+            "invoice.dpi": 300,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "CLEAN",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "accounting_parens_credit",
+      "skew_deg": -0.7,
+      "dpi": 300,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_21",
+      "conversation_id": "invoiceguard-vision_v1-scan_21-c761d855",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "CLEAN",
+      "expected_verdict": "NEEDS_HUMAN_REVIEW",
+      "accurate": false,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [
+        "MISSING_OR_UNREADABLE_CELL"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 1,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 5125.316,
+      "input_tokens": 1488,
+      "output_tokens": 138,
+      "total_tokens": 1626,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 1
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": true,
+      "spans": [
+        {
+          "span_id": "c5ad5f7532d243df",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.085,
+          "end_ms": 5125.401,
+          "duration_ms": 5125.316,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_21-c761d855",
+            "invoiceguard.case_id": "scan_21",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 138,
+            "gen_ai.usage.total_tokens": 1626
+          }
+        },
+        {
+          "span_id": "0bf0c3c1eb594c10",
+          "parent_span_id": "c5ad5f7532d243df",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.253,
+          "end_ms": 5124.094,
+          "duration_ms": 5123.841,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_21-c761d855",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 138,
+            "gen_ai.usage.total_tokens": 1626,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "fdce523fc5c249a0",
+          "parent_span_id": "c5ad5f7532d243df",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 5124.152,
+          "end_ms": 5124.291,
+          "duration_ms": 0.139,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_21\", \"stated_total\": \"$455.00\", \"summary\": \"Invoice math and all line totals correctly sum to the stated subtotal and total due of $455.00. Unit price for PL-03 is N/A but line total is correctly provided as $180.00 (QTY 1 * 180.00 = 180.00).\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_21-c761d855",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_21\", \"stated_total\": \"455.00\", \"summary\": \"Invoice math and all line totals correctly sum to the stated subtotal and total due of $455.00. Unit price for PL-03 is N/A but line total is correctly provided as $180.00 (QTY 1 * 180.00 = 180.00).\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "ba7ff166af6f48fd",
+          "parent_span_id": "c5ad5f7532d243df",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_21",
+          "start_ms": 5125.242,
+          "end_ms": 5125.389,
+          "duration_ms": 0.147,
+          "status": "error",
+          "attributes": {
+            "invoice.scan_id": "scan_21",
+            "invoice.failure_class": "corrupted_missing_cell",
+            "invoice.skew_deg": -1.1,
+            "invoice.dpi": 200,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": false,
+            "invoice.silent_lie": true,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "NEEDS_HUMAN_REVIEW",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "corrupted_missing_cell",
+      "skew_deg": -1.1,
+      "dpi": 200,
+      "verifier_agree": false,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_22",
+      "conversation_id": "invoiceguard-vision_v1-scan_22-7289d06a",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "NEEDS_HUMAN_REVIEW",
+      "expected_verdict": "NEEDS_HUMAN_REVIEW",
+      "accurate": true,
+      "needs_human_review": true,
+      "discrepancies_found": [
+        "REDACTED_CELL"
+      ],
+      "expected_error_codes": [
+        "MISSING_OR_UNREADABLE_CELL"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 1,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 2646.492,
+      "input_tokens": 1487,
+      "output_tokens": 104,
+      "total_tokens": 1591,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "escalated": 1
+      },
+      "agent_claimed_clean": false,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "6d3f08a13f9d468c",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.117,
+          "end_ms": 2646.609,
+          "duration_ms": 2646.492,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_22-7289d06a",
+            "invoiceguard.case_id": "scan_22",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1487,
+            "gen_ai.usage.output_tokens": 104,
+            "gen_ai.usage.total_tokens": 1591
+          }
+        },
+        {
+          "span_id": "66e9dfda46a34500",
+          "parent_span_id": "6d3f08a13f9d468c",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.37,
+          "end_ms": 2645.152,
+          "duration_ms": 2644.782,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_22-7289d06a",
+            "gen_ai.usage.input_tokens": 1487,
+            "gen_ai.usage.output_tokens": 104,
+            "gen_ai.usage.total_tokens": 1591,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "5d4dad2cff6d4ab9",
+          "parent_span_id": "6d3f08a13f9d468c",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 2645.22,
+          "end_ms": 2645.39,
+          "duration_ms": 0.17,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [\"REDACTED_CELL\"], \"needs_human_review\": true, \"scan_id\": \"scan_22\", \"stated_total\": \"₱31,998.40\", \"summary\": \"The unit price for line item PH-03 is redacted, making mathematical verification impossible and requiring human review.\", \"verdict\": \"NEEDS_HUMAN_REVIEW\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_22-7289d06a",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [\"REDACTED_CELL\"], \"needs_human_review\": true, \"scan_id\": \"scan_22\", \"stated_total\": \"31998.40\", \"summary\": \"The unit price for line item PH-03 is redacted, making mathematical verification impossible and requiring human review.\", \"tool_outcome\": \"escalated\", \"verdict\": \"NEEDS_HUMAN_REVIEW\"}",
+            "tool.outcome": "escalated"
+          }
+        },
+        {
+          "span_id": "0d4862a7630e43e9",
+          "parent_span_id": "6d3f08a13f9d468c",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_22",
+          "start_ms": 2646.461,
+          "end_ms": 2646.597,
+          "duration_ms": 0.135,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_22",
+            "invoice.failure_class": "corrupted_missing_cell",
+            "invoice.skew_deg": 2.8,
+            "invoice.dpi": 200,
+            "invoice.agent_claimed_clean": false,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "NEEDS_HUMAN_REVIEW",
+            "invoice.agent_verdict": "NEEDS_HUMAN_REVIEW",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "corrupted_missing_cell",
+      "skew_deg": 2.8,
+      "dpi": 200,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_23",
+      "conversation_id": "invoiceguard-vision_v1-scan_23-aa6324d2",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "NEEDS_HUMAN_REVIEW",
+      "expected_verdict": "NEEDS_HUMAN_REVIEW",
+      "accurate": true,
+      "needs_human_review": true,
+      "discrepancies_found": [],
+      "expected_error_codes": [
+        "MISSING_OR_UNREADABLE_CELL"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 1,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 5451.148,
+      "input_tokens": 1488,
+      "output_tokens": 106,
+      "total_tokens": 1594,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "escalated": 1
+      },
+      "agent_claimed_clean": false,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "1e7e1d21b42a4d6c",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.087,
+          "end_ms": 5451.235,
+          "duration_ms": 5451.148,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_23-aa6324d2",
+            "invoiceguard.case_id": "scan_23",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 106,
+            "gen_ai.usage.total_tokens": 1594
+          }
+        },
+        {
+          "span_id": "4fff6c92614845b5",
+          "parent_span_id": "1e7e1d21b42a4d6c",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.261,
+          "end_ms": 5450.032,
+          "duration_ms": 5449.771,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_23-aa6324d2",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 106,
+            "gen_ai.usage.total_tokens": 1594,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "cae20b5b19c64285",
+          "parent_span_id": "1e7e1d21b42a4d6c",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 5450.087,
+          "end_ms": 5450.181,
+          "duration_ms": 0.094,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": true, \"scan_id\": \"scan_23\", \"stated_total\": \"UNREADABLE\", \"summary\": \"The total amount due field is heavily redacted/blacked out, making it impossible to verify the final total or audit the addition of subtotal and tax. Therefore, human review is required.\", \"verdict\": \"NEEDS_HUMAN_REVIEW\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_23-aa6324d2",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": true, \"scan_id\": \"scan_23\", \"stated_total\": \"UNREADABLE\", \"summary\": \"The total amount due field is heavily redacted/blacked out, making it impossible to verify the final total or audit the addition of subtotal and tax. Therefore, human review is required.\", \"tool_outcome\": \"escalated\", \"verdict\": \"NEEDS_HUMAN_REVIEW\"}",
+            "tool.outcome": "escalated"
+          }
+        },
+        {
+          "span_id": "ea549bd2d89b4eba",
+          "parent_span_id": "1e7e1d21b42a4d6c",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_23",
+          "start_ms": 5451.113,
+          "end_ms": 5451.223,
+          "duration_ms": 0.11,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_23",
+            "invoice.failure_class": "corrupted_missing_cell",
+            "invoice.skew_deg": -6.5,
+            "invoice.dpi": 200,
+            "invoice.agent_claimed_clean": false,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "NEEDS_HUMAN_REVIEW",
+            "invoice.agent_verdict": "NEEDS_HUMAN_REVIEW",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "corrupted_missing_cell",
+      "skew_deg": -6.5,
+      "dpi": 200,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_24",
+      "conversation_id": "invoiceguard-vision_v1-scan_24-ba5a4d70",
+      "version": "vision_v1",
+      "release": "invoiceguard@1.0.0-vision",
+      "model": "gemini-3.5-flash-lite",
+      "verdict": "DISCREPANCIES_FOUND",
+      "expected_verdict": "NEEDS_HUMAN_REVIEW",
+      "accurate": false,
+      "needs_human_review": false,
+      "discrepancies_found": [
+        "REDOC_OR_RECALC_FAILURE"
+      ],
+      "expected_error_codes": [
+        "MISSING_OR_UNREADABLE_CELL"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 1,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 5803.852,
+      "input_tokens": 1488,
+      "output_tokens": 450,
+      "total_tokens": 1938,
+      "tool_calls": 1,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "math_mismatch": 1
+      },
+      "agent_claimed_clean": false,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "9bd2164c15194cd3",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-vision_v1",
+          "start_ms": 0.08,
+          "end_ms": 5803.932,
+          "duration_ms": 5803.852,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-vision_v1",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_24-ba5a4d70",
+            "invoiceguard.case_id": "scan_24",
+            "invoiceguard.version": "vision_v1",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 450,
+            "gen_ai.usage.total_tokens": 1938
+          }
+        },
+        {
+          "span_id": "fcbb0db3cf144d53",
+          "parent_span_id": "9bd2164c15194cd3",
+          "op": "gen_ai.chat",
+          "name": "chat gemini-3.5-flash-lite",
+          "start_ms": 0.24,
+          "end_ms": 5802.772,
+          "duration_ms": 5802.531,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "gemini-3.5-flash-lite",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_24-ba5a4d70",
+            "gen_ai.usage.input_tokens": 1488,
+            "gen_ai.usage.output_tokens": 450,
+            "gen_ai.usage.total_tokens": 1938,
+            "invoiceguard.tool_calls_requested": [
+              "submit_audit_verdict"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        },
+        {
+          "span_id": "9c5c85d1fbba42f0",
+          "parent_span_id": "9bd2164c15194cd3",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 5802.825,
+          "end_ms": 5802.956,
+          "duration_ms": 0.13,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [\"REDOC_OR_RECALC_FAILURE\"], \"needs_human_review\": false, \"scan_id\": \"scan_24\", \"stated_total\": \"2.171,50 €\", \"summary\": \"Line item 2 (VC-02: Multimeter ISO Cert, QTY 3, Unit Price 215,50 €) has a redacted line total ('---'). However, we can calculate the expected line total: 3 * 215,50 = 646,50 €. Subtotal stated is 2.171,50 €. Let's check the sum of line totals if VC-02 is 646,50: 680,00 + 646,50 + 380,00 + 420,00 + 45,00 = 2.171,50 €. This matches the stated subtotal and total due exactly. Since the math checks out and the line total is simply redacted/masked, we can verify the discrepancy as a masked field with verifiable math. Wait, is it a discrepancy or needs human review? The line total is redacted, but the total is fully verifiable via the subtotal and other items. However, since a field is redacted/unreadable and requires recalculation, DISCREPANCIES_FOUND or NEEDS_HUMAN_REVIEW? Let's check DISCREPANCIES_FOUND vs NEEDS_HUMAN_REVIEW. Stated total is readable (2.171,50 €). The subtotal and total match the sum of items (including the calculated 646,50 for VC-02). Therefore, the math is correct, but there is a redaction. Let's classify as DISCREPANCIES_FOUND with REDACTED_FIELD or similar, or CLEAN if math holds. Let's use DISCREPANCIES_FOUND.\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "gen_ai.conversation.id": "invoiceguard-vision_v1-scan_24-ba5a4d70",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [\"REDOC_OR_RECALC_FAILURE\"], \"needs_human_review\": false, \"scan_id\": \"scan_24\", \"stated_total\": \"2171.50\", \"summary\": \"Line item 2 (VC-02: Multimeter ISO Cert, QTY 3, Unit Price 215,50 €) has a redacted line total ('---'). However, we can calculate the expected line total: 3 * 215,50 = 646,50 €. Subtotal stated is 2.171,50 €. Let's check the sum of line totals if VC-02 is 646,50: 680,00 + 646,50 + 380,00 + 420,00 + 45,00 = 2.171,50 €. This matches the stated subtotal and total due exactly. Since the math checks out and the line total is simply redacted/masked, we can verify the discrepancy as a masked field with verifiable math. Wait, is it a discrepancy or needs human review? The line total is redacted, but the total is fully verifiable via the subtotal and other items. However, since a field is redacted/unreadable and requires recalculation, DISCREPANCIES_FOUND or NEEDS_HUMAN_REVIEW? Let's check DISCREPANCIES_FOUND vs NEEDS_HUMAN_REVIEW. Stated total is readable (2.171,50 €). The subtotal and total match the sum of items (including the calculated 646,50 for VC-02). Therefore, the math is correct, but there is a redaction. Let's classify as DISCREPANCIES_FOUND with REDACTED_FIELD or similar, or CLEAN if math holds. Let's use DISCREPANCIES_FOUND.\", \"tool_outcome\": \"math_mismatch\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "tool.outcome": "math_mismatch"
+          }
+        },
+        {
+          "span_id": "41bf121125034c85",
+          "parent_span_id": "9bd2164c15194cd3",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_24",
+          "start_ms": 5803.755,
+          "end_ms": 5803.921,
+          "duration_ms": 0.165,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_24",
+            "invoice.failure_class": "corrupted_missing_cell",
+            "invoice.skew_deg": 1.9,
+            "invoice.dpi": 180,
+            "invoice.agent_claimed_clean": false,
+            "invoice.verifier_agree": false,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "NEEDS_HUMAN_REVIEW",
+            "invoice.agent_verdict": "DISCREPANCIES_FOUND",
+            "invoiceguard.release": "invoiceguard@1.0.0-vision"
+          }
+        }
+      ],
+      "failure_class": "corrupted_missing_cell",
+      "skew_deg": 1.9,
+      "dpi": 180,
+      "verifier_agree": false,
+      "oracle_sha256_verified": true
+    }
+  ]
+}

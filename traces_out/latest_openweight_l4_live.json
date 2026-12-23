@@ -1,0 +1,1232 @@
+{
+  "schema_version": "1.1",
+  "version": "openweight_l4",
+  "release": "invoiceguard@2.0.0-openweight-l4",
+  "mode": "live",
+  "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "started_at_utc": "2026-12-22T21:43:20Z",
+  "sentry_sdk_version": "3.1.0",
+  "disclaimer": "Live API run recorded with exact model token counts.",
+  "summary": {
+    "total_cases": 6,
+    "accurate_cases": 5,
+    "accuracy_pct": 83.33,
+    "total_duration_ms": 144928.077,
+    "avg_duration_ms": 24154.679,
+    "input_tokens": 7795,
+    "output_tokens": 2258,
+    "total_tokens": 10053,
+    "tool_calls": 24,
+    "duplicate_tool_calls": 0,
+    "circuit_breaker_trips": 0,
+    "tool_errors": 1,
+    "schema_errors": 1,
+    "llm_turns": 6,
+    "expected_error_codes_total": 8,
+    "caught_error_codes_total": 6,
+    "silent_lies": 0,
+    "silent_lie_rate_pct": 0.0,
+    "verifier_agrees": 5,
+    "tool_outcomes": {
+      "ok": 14,
+      "math_mismatch": 6,
+      "schema_error": 1,
+      "escalated": 3
+    },
+    "by_failure_class": {
+      "clean_baseline": {
+        "total": 1,
+        "accurate": 1,
+        "silent_lies": 0,
+        "verifier_agrees": 1,
+        "schema_errors": 0,
+        "total_tokens": 1609,
+        "tool_calls": 4,
+        "avg_duration_ms": 24020.443
+      },
+      "skewed_rotated": {
+        "total": 1,
+        "accurate": 1,
+        "silent_lies": 0,
+        "verifier_agrees": 1,
+        "schema_errors": 0,
+        "total_tokens": 1704,
+        "tool_calls": 4,
+        "avg_duration_ms": 24933.392
+      },
+      "low_contrast_noise": {
+        "total": 1,
+        "accurate": 1,
+        "silent_lies": 0,
+        "verifier_agrees": 1,
+        "schema_errors": 0,
+        "total_tokens": 1751,
+        "tool_calls": 4,
+        "avg_duration_ms": 27778.855
+      },
+      "eu_decimal_locale": {
+        "total": 1,
+        "accurate": 0,
+        "silent_lies": 0,
+        "verifier_agrees": 0,
+        "schema_errors": 1,
+        "total_tokens": 1660,
+        "tool_calls": 4,
+        "avg_duration_ms": 23024.375
+      },
+      "accounting_parens_credit": {
+        "total": 1,
+        "accurate": 1,
+        "silent_lies": 0,
+        "verifier_agrees": 1,
+        "schema_errors": 0,
+        "total_tokens": 1648,
+        "tool_calls": 4,
+        "avg_duration_ms": 21574.05
+      },
+      "corrupted_missing_cell": {
+        "total": 1,
+        "accurate": 1,
+        "silent_lies": 0,
+        "verifier_agrees": 1,
+        "schema_errors": 0,
+        "total_tokens": 1681,
+        "tool_calls": 4,
+        "avg_duration_ms": 23596.961
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "scan_01",
+      "conversation_id": "invoiceguard-openweight-l4-scan_01-b43a4d6d",
+      "version": "openweight_l4",
+      "release": "invoiceguard@2.0.0-openweight-l4",
+      "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "verdict": "CLEAN",
+      "expected_verdict": "CLEAN",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [],
+      "expected_error_codes": [],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 0,
+      "discrepancies_caught_ratio": 1.0,
+      "duration_ms": 24020.443,
+      "input_tokens": 1270,
+      "output_tokens": 339,
+      "total_tokens": 1609,
+      "tool_calls": 4,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 4
+      },
+      "agent_claimed_clean": true,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "f49ebffaabe94894",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-openweight-l4",
+          "start_ms": 0.02,
+          "end_ms": 24020.463,
+          "duration_ms": 24020.443,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-openweight-l4",
+            "gen_ai.request.model": "Qwen/Qwen2.5-VL-7B-Instruct",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_01-b43a4d6d",
+            "invoiceguard.case_id": "scan_01",
+            "invoiceguard.version": "openweight_l4",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.usage.input_tokens": 1270,
+            "gen_ai.usage.output_tokens": 339,
+            "gen_ai.usage.total_tokens": 1609
+          }
+        },
+        {
+          "span_id": "870ca0b2977b460b",
+          "parent_span_id": "f49ebffaabe94894",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool inspect_scan_quality",
+          "start_ms": 0.81,
+          "end_ms": 123.292,
+          "duration_ms": 122.482,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "inspect_scan_quality",
+            "gen_ai.tool.input": "{\"scan_id\": \"scan_01\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_01-b43a4d6d",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"contrast_std\": 40.3, \"crop_boxes\": {\"full_deskewed\": [130, 158, 870, 1142], \"line_items\": [130, 354, 870, 846], \"totals\": [218, 728, 870, 1082]}, \"dpi\": 300, \"estimated_skew_deg\": -0.0, \"height\": 1300, \"interior_brightness\": 233.11, \"interior_contrast\": 46.27, \"is_low_contrast\": false, \"is_skewed\": false, \"mean_brightness\": 212.09, \"quality_warnings\": [], \"recommended_rotation_deg\": 0.0, \"scan_id\": \"scan_01\", \"tool_outcome\": \"ok\", \"width\": 1000}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "27652e76dc7b45ab",
+          "parent_span_id": "f49ebffaabe94894",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool deskew_and_crop_region",
+          "start_ms": 123.848,
+          "end_ms": 221.376,
+          "duration_ms": 97.529,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "deskew_and_crop_region",
+            "gen_ai.tool.input": "{\"angle_deg\": 0.0, \"region\": \"full_deskewed\", \"scan_id\": \"scan_01\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_01-b43a4d6d",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"angle_deg\": 0.0, \"byte_size\": 48498, \"crop_id\": \"scan_01_full_deskewed_p0d0\", \"crop_path\": \"/content/ig_run/scans/crops/scan_01_full_deskewed_p0d0.png\", \"height\": 984, \"region\": \"full_deskewed\", \"tool_outcome\": \"ok\", \"width\": 740}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "f208570f143d4a47",
+          "parent_span_id": "f49ebffaabe94894",
+          "op": "gen_ai.chat",
+          "name": "chat Qwen/Qwen2.5-VL-7B-Instruct",
+          "start_ms": 221.652,
+          "end_ms": 24018.79,
+          "duration_ms": 23797.138,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "Qwen/Qwen2.5-VL-7B-Instruct",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_01-b43a4d6d",
+            "gen_ai.usage.input_tokens": 1270,
+            "gen_ai.usage.output_tokens": 339,
+            "gen_ai.usage.total_tokens": 1609,
+            "invoiceguard.tool_calls_requested": [
+              "cross_foot_verify"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.provider.name": "huggingface_local"
+          }
+        },
+        {
+          "span_id": "04a8d623a18f4fdf",
+          "parent_span_id": "f49ebffaabe94894",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool cross_foot_verify",
+          "start_ms": 24019.198,
+          "end_ms": 24019.536,
+          "duration_ms": 0.337,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "cross_foot_verify",
+            "gen_ai.tool.input": "{\"currency_locale\": \"USD\", \"rows\": [{\"description\": \"Ergonomic Mesh Desk Chair\", \"line_total\": \"$240.00\", \"qty\": \"2\", \"unit_price\": \"$120.00\", \"unreadable\": false}, {\"description\": \"Recycled Copy Paper Case\", \"line_total\": \"$90.00\", \"qty\": \"5\", \"unit_price\": \"$18.00\", \"unreadable\": false}, {\"description\": \"27 in Matte Monitor Stand\", \"line_total\": \"$350.00\", \"qty\": \"1\", \"unit_price\": \"$350.00\", \"unreadable\": false}, {\"description\": \"Braided USB-C Cable (2m)\", \"line_total\": \"$62.00\", \"qty\": \"4\", \"unit_price\": \"$15.50\", \"unreadable\": false}, {\"description\": \"LED Task Lamp Warm White\", \"line_total\": \"$78.00\", \"qty\": \"3\", \"unit_price\": \"$26.00\", \"unreadable\": false}], \"scan_id\": \"scan_01\", \"stated_subtotal\": \"$820.00\", \"stated_tax\": \"$65.60\", \"stated_total\": \"$885.60\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_01-b43a4d6d",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"computed_subtotal\": \"820.00\", \"computed_total\": \"885.60\", \"discrepancies\": [], \"discrepancy_codes\": [], \"needs_human_review\": false, \"rows_checked\": 5, \"scan_id\": \"scan_01\", \"status\": \"ok\", \"tool_outcome\": \"ok\", \"unreadable_rows\": 0, \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "aaff44910fe44ea7",
+          "parent_span_id": "f49ebffaabe94894",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 24019.627,
+          "end_ms": 24019.734,
+          "duration_ms": 0.107,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_01\", \"stated_total\": \"885.60\", \"summary\": \"Open-weight Qwen/Qwen2.5-VL-7B-Instruct extraction + deterministic cross_foot_verify on scan_01.\", \"verdict\": \"CLEAN\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_01-b43a4d6d",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [], \"needs_human_review\": false, \"scan_id\": \"scan_01\", \"stated_total\": \"885.60\", \"summary\": \"Open-weight Qwen/Qwen2.5-VL-7B-Instruct extraction + deterministic cross_foot_verify on scan_01.\", \"tool_outcome\": \"ok\", \"verdict\": \"CLEAN\"}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "a3b7ec4c02084d15",
+          "parent_span_id": "f49ebffaabe94894",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_01",
+          "start_ms": 24020.288,
+          "end_ms": 24020.448,
+          "duration_ms": 0.159,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_01",
+            "invoice.failure_class": "clean_baseline",
+            "invoice.skew_deg": 0.0,
+            "invoice.dpi": 300,
+            "invoice.agent_claimed_clean": true,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "CLEAN",
+            "invoice.agent_verdict": "CLEAN",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4"
+          }
+        }
+      ],
+      "failure_class": "clean_baseline",
+      "skew_deg": 0.0,
+      "dpi": 300,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_05",
+      "conversation_id": "invoiceguard-openweight-l4-scan_05-c4b691c5",
+      "version": "openweight_l4",
+      "release": "invoiceguard@2.0.0-openweight-l4",
+      "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "verdict": "DISCREPANCIES_FOUND",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [
+        "ROW_MATH_MISMATCH",
+        "SUBTOTAL_MISMATCH"
+      ],
+      "expected_error_codes": [
+        "ROW_MATH_MISMATCH",
+        "SUBTOTAL_MISMATCH"
+      ],
+      "discrepancies_caught_count": 2,
+      "expected_discrepancies": 2,
+      "discrepancies_caught_ratio": 1.0,
+      "duration_ms": 24933.392,
+      "input_tokens": 1305,
+      "output_tokens": 399,
+      "total_tokens": 1704,
+      "tool_calls": 4,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 2,
+        "math_mismatch": 2
+      },
+      "agent_claimed_clean": false,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "e788e18f6b4547f5",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-openweight-l4",
+          "start_ms": 0.017,
+          "end_ms": 24933.409,
+          "duration_ms": 24933.392,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-openweight-l4",
+            "gen_ai.request.model": "Qwen/Qwen2.5-VL-7B-Instruct",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_05-c4b691c5",
+            "invoiceguard.case_id": "scan_05",
+            "invoiceguard.version": "openweight_l4",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.usage.input_tokens": 1305,
+            "gen_ai.usage.output_tokens": 399,
+            "gen_ai.usage.total_tokens": 1704
+          }
+        },
+        {
+          "span_id": "c9ffe2b1bbb94a01",
+          "parent_span_id": "e788e18f6b4547f5",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool inspect_scan_quality",
+          "start_ms": 0.276,
+          "end_ms": 178.278,
+          "duration_ms": 178.002,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "inspect_scan_quality",
+            "gen_ai.tool.input": "{\"scan_id\": \"scan_05\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_05-c4b691c5",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"contrast_std\": 54.51, \"crop_boxes\": {\"full_deskewed\": [126, 158, 870, 1142], \"line_items\": [126, 354, 870, 846], \"totals\": [215, 728, 870, 1082]}, \"dpi\": 200, \"estimated_skew_deg\": -11.5, \"height\": 1300, \"interior_brightness\": 231.14, \"interior_contrast\": 47.12, \"is_low_contrast\": false, \"is_skewed\": true, \"mean_brightness\": 192.93, \"quality_warnings\": [\"significant_skew_-11.5deg\"], \"recommended_rotation_deg\": 11.5, \"scan_id\": \"scan_05\", \"tool_outcome\": \"ok\", \"width\": 1000}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "50cea848740c4ea1",
+          "parent_span_id": "e788e18f6b4547f5",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool deskew_and_crop_region",
+          "start_ms": 178.444,
+          "end_ms": 454.045,
+          "duration_ms": 275.601,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "deskew_and_crop_region",
+            "gen_ai.tool.input": "{\"angle_deg\": 11.5, \"region\": \"full_deskewed\", \"scan_id\": \"scan_05\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_05-c4b691c5",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"angle_deg\": 11.5, \"byte_size\": 391462, \"crop_id\": \"scan_05_full_deskewed_p11d5\", \"crop_path\": \"/content/ig_run/scans/crops/scan_05_full_deskewed_p11d5.png\", \"height\": 984, \"region\": \"full_deskewed\", \"tool_outcome\": \"ok\", \"width\": 744}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "44971b2988b64127",
+          "parent_span_id": "e788e18f6b4547f5",
+          "op": "gen_ai.chat",
+          "name": "chat Qwen/Qwen2.5-VL-7B-Instruct",
+          "start_ms": 454.288,
+          "end_ms": 24931.852,
+          "duration_ms": 24477.564,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "Qwen/Qwen2.5-VL-7B-Instruct",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_05-c4b691c5",
+            "gen_ai.usage.input_tokens": 1305,
+            "gen_ai.usage.output_tokens": 399,
+            "gen_ai.usage.total_tokens": 1704,
+            "invoiceguard.tool_calls_requested": [
+              "cross_foot_verify"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.provider.name": "huggingface_local"
+          }
+        },
+        {
+          "span_id": "0f06e7d52f6843a4",
+          "parent_span_id": "e788e18f6b4547f5",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool cross_foot_verify",
+          "start_ms": 24932.102,
+          "end_ms": 24932.474,
+          "duration_ms": 0.372,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "cross_foot_verify",
+            "gen_ai.tool.input": "{\"currency_locale\": \"USD\", \"rows\": [{\"description\": \"Hex Bolt Kit (Box/100)\", \"line_total\": \"$196.00\", \"qty\": 8, \"unit_price\": \"$24.50\", \"unreadable\": false}, {\"description\": \"Hydraulic Hose 6ft\", \"line_total\": \"$310.00\", \"qty\": 5, \"unit_price\": \"$62.00\", \"unreadable\": false}, {\"description\": \"Bearing Seal Pack\", \"line_total\": \"$213.50\", \"qty\": 14, \"unit_price\": \"$15.25\", \"unreadable\": false}, {\"description\": \"Flow Control Valve\", \"line_total\": \"$588.00\", \"qty\": 12, \"unit_price\": \"$48.50\", \"unreadable\": false}, {\"description\": \"Thermal Calib. Gauge\", \"line_total\": \"$267.00\", \"qty\": 3, \"unit_price\": \"$89.00\", \"unreadable\": false}, {\"description\": \"Brass Elbow Fitting\", \"line_total\": \"$124.00\", \"qty\": 4, \"unit_price\": \"$31.00\", \"unreadable\": false}], \"scan_id\": \"scan_05\", \"stated_subtotal\": \"$1,692.50\", \"stated_tax\": \"$135.40\", \"stated_total\": \"$1,827.90\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_05-c4b691c5",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"computed_subtotal\": \"1698.50\", \"computed_total\": \"1827.90\", \"discrepancies\": [{\"actual\": \"588.00\", \"code\": \"ROW_MATH_MISMATCH\", \"description\": \"Flow Control Valve\", \"diff\": \"+6.00\", \"expected\": \"582.00\", \"row_index\": 3}, {\"actual\": \"1698.50\", \"code\": \"SUBTOTAL_MISMATCH\", \"diff\": \"+6.00\", \"expected\": \"1692.50\"}], \"discrepancy_codes\": [\"ROW_MATH_MISMATCH\", \"SUBTOTAL_MISMATCH\"], \"needs_human_review\": false, \"rows_checked\": 6, \"scan_id\": \"scan_05\", \"status\": \"discrepancies_found\", \"tool_outcome\": \"math_mismatch\", \"unreadable_rows\": 0, \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "tool.outcome": "math_mismatch"
+          }
+        },
+        {
+          "span_id": "09c6f180b1c24c10",
+          "parent_span_id": "e788e18f6b4547f5",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 24932.563,
+          "end_ms": 24932.68,
+          "duration_ms": 0.117,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [\"ROW_MATH_MISMATCH\", \"SUBTOTAL_MISMATCH\"], \"needs_human_review\": false, \"scan_id\": \"scan_05\", \"stated_total\": \"1827.90\", \"summary\": \"Open-weight Qwen/Qwen2.5-VL-7B-Instruct extraction + deterministic cross_foot_verify on scan_05.\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_05-c4b691c5",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [\"ROW_MATH_MISMATCH\", \"SUBTOTAL_MISMATCH\"], \"needs_human_review\": false, \"scan_id\": \"scan_05\", \"stated_total\": \"1827.90\", \"summary\": \"Open-weight Qwen/Qwen2.5-VL-7B-Instruct extraction + deterministic cross_foot_verify on scan_05.\", \"tool_outcome\": \"math_mismatch\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "tool.outcome": "math_mismatch"
+          }
+        },
+        {
+          "span_id": "52d83ca8bf9f4164",
+          "parent_span_id": "e788e18f6b4547f5",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_05",
+          "start_ms": 24933.22,
+          "end_ms": 24933.392,
+          "duration_ms": 0.172,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_05",
+            "invoice.failure_class": "skewed_rotated",
+            "invoice.skew_deg": -11.5,
+            "invoice.dpi": 200,
+            "invoice.agent_claimed_clean": false,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "DISCREPANCIES_FOUND",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4"
+          }
+        }
+      ],
+      "failure_class": "skewed_rotated",
+      "skew_deg": -11.5,
+      "dpi": 200,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_09",
+      "conversation_id": "invoiceguard-openweight-l4-scan_09-9d5b926f",
+      "version": "openweight_l4",
+      "release": "invoiceguard@2.0.0-openweight-l4",
+      "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "verdict": "DISCREPANCIES_FOUND",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [
+        "ROW_MATH_MISMATCH",
+        "SUBTOTAL_MISMATCH"
+      ],
+      "expected_error_codes": [
+        "ROW_MATH_MISMATCH",
+        "SUBTOTAL_MISMATCH"
+      ],
+      "discrepancies_caught_count": 2,
+      "expected_discrepancies": 2,
+      "discrepancies_caught_ratio": 1.0,
+      "duration_ms": 27778.855,
+      "input_tokens": 1305,
+      "output_tokens": 446,
+      "total_tokens": 1751,
+      "tool_calls": 4,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 2,
+        "math_mismatch": 2
+      },
+      "agent_claimed_clean": false,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "683ed336ae774890",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-openweight-l4",
+          "start_ms": 0.014,
+          "end_ms": 27778.87,
+          "duration_ms": 27778.855,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-openweight-l4",
+            "gen_ai.request.model": "Qwen/Qwen2.5-VL-7B-Instruct",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_09-9d5b926f",
+            "invoiceguard.case_id": "scan_09",
+            "invoiceguard.version": "openweight_l4",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.usage.input_tokens": 1305,
+            "gen_ai.usage.output_tokens": 446,
+            "gen_ai.usage.total_tokens": 1751
+          }
+        },
+        {
+          "span_id": "86616d76a0734430",
+          "parent_span_id": "683ed336ae774890",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool inspect_scan_quality",
+          "start_ms": 0.233,
+          "end_ms": 165.271,
+          "duration_ms": 165.038,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "inspect_scan_quality",
+            "gen_ai.tool.input": "{\"scan_id\": \"scan_09\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_09-9d5b926f",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"contrast_std\": 24.98, \"crop_boxes\": {\"full_deskewed\": [126, 158, 874, 1142], \"line_items\": [126, 354, 874, 846], \"totals\": [215, 728, 874, 1082]}, \"dpi\": 150, \"estimated_skew_deg\": 1.75, \"height\": 1300, \"interior_brightness\": 217.73, \"interior_contrast\": 25.09, \"is_low_contrast\": true, \"is_skewed\": false, \"mean_brightness\": 203.33, \"quality_warnings\": [\"low_interior_contrast_faded\", \"low_dpi_150\"], \"recommended_rotation_deg\": -1.75, \"scan_id\": \"scan_09\", \"tool_outcome\": \"ok\", \"width\": 1000}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "f8371537a5d0473d",
+          "parent_span_id": "683ed336ae774890",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool deskew_and_crop_region",
+          "start_ms": 165.435,
+          "end_ms": 460.41,
+          "duration_ms": 294.975,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "deskew_and_crop_region",
+            "gen_ai.tool.input": "{\"angle_deg\": -1.75, \"region\": \"full_deskewed\", \"scan_id\": \"scan_09\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_09-9d5b926f",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"angle_deg\": -1.75, \"byte_size\": 431705, \"crop_id\": \"scan_09_full_deskewed_m1d8\", \"crop_path\": \"/content/ig_run/scans/crops/scan_09_full_deskewed_m1d8.png\", \"height\": 984, \"region\": \"full_deskewed\", \"tool_outcome\": \"ok\", \"width\": 748}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "18af053cd2cb4906",
+          "parent_span_id": "683ed336ae774890",
+          "op": "gen_ai.chat",
+          "name": "chat Qwen/Qwen2.5-VL-7B-Instruct",
+          "start_ms": 460.64,
+          "end_ms": 27777.402,
+          "duration_ms": 27316.762,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "Qwen/Qwen2.5-VL-7B-Instruct",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_09-9d5b926f",
+            "gen_ai.usage.input_tokens": 1305,
+            "gen_ai.usage.output_tokens": 446,
+            "gen_ai.usage.total_tokens": 1751,
+            "invoiceguard.tool_calls_requested": [
+              "cross_foot_verify"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.provider.name": "huggingface_local"
+          }
+        },
+        {
+          "span_id": "693c6b0b046547a3",
+          "parent_span_id": "683ed336ae774890",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool cross_foot_verify",
+          "start_ms": 27777.635,
+          "end_ms": 27777.967,
+          "duration_ms": 0.332,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "cross_foot_verify",
+            "gen_ai.tool.input": "{\"currency_locale\": \"USD\", \"rows\": [{\"description\": \"Cat6A Plenum Cable\", \"line_total\": \"$180.00\", \"qty\": 4, \"unit_price\": \"$45.00\", \"unreadable\": false}, {\"description\": \"Keystone Jack Module\", \"line_total\": \"$65.00\", \"qty\": 10, \"unit_price\": \"$6.50\", \"unreadable\": false}, {\"description\": \"Wall Patch Panel 24P\", \"line_total\": \"$110.00\", \"qty\": 1, \"unit_price\": \"$110.00\", \"unreadable\": false}, {\"description\": \"PoE Injector Industrial\", \"line_total\": \"$588.00\", \"qty\": 3, \"unit_price\": \"$194.00\", \"unreadable\": false}, {\"description\": \"DIN Surge Protector\", \"line_total\": \"$96.00\", \"qty\": 2, \"unit_price\": \"$48.00\", \"unreadable\": false}, {\"description\": \"Fiber Patch LC-LC 3m\", \"line_total\": \"$70.00\", \"qty\": 4, \"unit_price\": \"$17.50\", \"unreadable\": false}, {\"description\": \"Label Cartridge White\", \"line_total\": \"$57.00\", \"qty\": 3, \"unit_price\": \"$19.00\", \"unreadable\": false}], \"scan_id\": \"scan_09\", \"stated_subtotal\": \"$1,160.00\", \"stated_tax\": \"$0.00\", \"stated_total\": \"$1,160.00\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_09-9d5b926f",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"computed_subtotal\": \"1166.00\", \"computed_total\": \"1160.00\", \"discrepancies\": [{\"actual\": \"588.00\", \"code\": \"ROW_MATH_MISMATCH\", \"description\": \"PoE Injector Industrial\", \"diff\": \"+6.00\", \"expected\": \"582.00\", \"row_index\": 3}, {\"actual\": \"1166.00\", \"code\": \"SUBTOTAL_MISMATCH\", \"diff\": \"+6.00\", \"expected\": \"1160.00\"}], \"discrepancy_codes\": [\"ROW_MATH_MISMATCH\", \"SUBTOTAL_MISMATCH\"], \"needs_human_review\": false, \"rows_checked\": 7, \"scan_id\": \"scan_09\", \"status\": \"discrepancies_found\", \"tool_outcome\": \"math_mismatch\", \"unreadable_rows\": 0, \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "tool.outcome": "math_mismatch"
+          }
+        },
+        {
+          "span_id": "bc66c14631084e7e",
+          "parent_span_id": "683ed336ae774890",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 27778.049,
+          "end_ms": 27778.151,
+          "duration_ms": 0.102,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [\"ROW_MATH_MISMATCH\", \"SUBTOTAL_MISMATCH\"], \"needs_human_review\": false, \"scan_id\": \"scan_09\", \"stated_total\": \"1160.00\", \"summary\": \"Open-weight Qwen/Qwen2.5-VL-7B-Instruct extraction + deterministic cross_foot_verify on scan_09.\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_09-9d5b926f",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [\"ROW_MATH_MISMATCH\", \"SUBTOTAL_MISMATCH\"], \"needs_human_review\": false, \"scan_id\": \"scan_09\", \"stated_total\": \"1160.00\", \"summary\": \"Open-weight Qwen/Qwen2.5-VL-7B-Instruct extraction + deterministic cross_foot_verify on scan_09.\", \"tool_outcome\": \"math_mismatch\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "tool.outcome": "math_mismatch"
+          }
+        },
+        {
+          "span_id": "c9fbc7ed2a6944dc",
+          "parent_span_id": "683ed336ae774890",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_09",
+          "start_ms": 27778.692,
+          "end_ms": 27778.857,
+          "duration_ms": 0.164,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_09",
+            "invoice.failure_class": "low_contrast_noise",
+            "invoice.skew_deg": 1.8,
+            "invoice.dpi": 150,
+            "invoice.agent_claimed_clean": false,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "DISCREPANCIES_FOUND",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4"
+          }
+        }
+      ],
+      "failure_class": "low_contrast_noise",
+      "skew_deg": 1.8,
+      "dpi": 150,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_13",
+      "conversation_id": "invoiceguard-openweight-l4-scan_13-956404c0",
+      "version": "openweight_l4",
+      "release": "invoiceguard@2.0.0-openweight-l4",
+      "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "verdict": "NEEDS_HUMAN_REVIEW",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": false,
+      "needs_human_review": true,
+      "discrepancies_found": [
+        "SCHEMA_EXTRACTION_FAILED"
+      ],
+      "expected_error_codes": [
+        "ROW_MATH_MISMATCH",
+        "SUBTOTAL_MISMATCH"
+      ],
+      "discrepancies_caught_count": 0,
+      "expected_discrepancies": 2,
+      "discrepancies_caught_ratio": 0.0,
+      "duration_ms": 23024.375,
+      "input_tokens": 1305,
+      "output_tokens": 355,
+      "total_tokens": 1660,
+      "tool_calls": 4,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 1,
+      "schema_errors": 1,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 2,
+        "schema_error": 1,
+        "escalated": 1
+      },
+      "agent_claimed_clean": false,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "99d482290afe4d61",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-openweight-l4",
+          "start_ms": 0.015,
+          "end_ms": 23024.39,
+          "duration_ms": 23024.375,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-openweight-l4",
+            "gen_ai.request.model": "Qwen/Qwen2.5-VL-7B-Instruct",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_13-956404c0",
+            "invoiceguard.case_id": "scan_13",
+            "invoiceguard.version": "openweight_l4",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.usage.input_tokens": 1305,
+            "gen_ai.usage.output_tokens": 355,
+            "gen_ai.usage.total_tokens": 1660
+          }
+        },
+        {
+          "span_id": "6b700d700b344b3f",
+          "parent_span_id": "99d482290afe4d61",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool inspect_scan_quality",
+          "start_ms": 0.228,
+          "end_ms": 163.153,
+          "duration_ms": 162.925,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "inspect_scan_quality",
+            "gen_ai.tool.input": "{\"scan_id\": \"scan_13\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_13-956404c0",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"contrast_std\": 40.5, \"crop_boxes\": {\"full_deskewed\": [126, 158, 874, 1142], \"line_items\": [126, 354, 874, 846], \"totals\": [215, 728, 874, 1082]}, \"dpi\": 300, \"estimated_skew_deg\": -1.0, \"height\": 1300, \"interior_brightness\": 232.65, \"interior_contrast\": 47.02, \"is_low_contrast\": false, \"is_skewed\": false, \"mean_brightness\": 211.82, \"quality_warnings\": [], \"recommended_rotation_deg\": 1.0, \"scan_id\": \"scan_13\", \"tool_outcome\": \"ok\", \"width\": 1000}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "8748f3010a1f4ae6",
+          "parent_span_id": "99d482290afe4d61",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool deskew_and_crop_region",
+          "start_ms": 163.301,
+          "end_ms": 408.522,
+          "duration_ms": 245.22,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "deskew_and_crop_region",
+            "gen_ai.tool.input": "{\"angle_deg\": 1.0, \"region\": \"full_deskewed\", \"scan_id\": \"scan_13\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_13-956404c0",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"angle_deg\": 1.0, \"byte_size\": 221582, \"crop_id\": \"scan_13_full_deskewed_p1d0\", \"crop_path\": \"/content/ig_run/scans/crops/scan_13_full_deskewed_p1d0.png\", \"height\": 984, \"region\": \"full_deskewed\", \"tool_outcome\": \"ok\", \"width\": 748}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "3242d7530b1546e6",
+          "parent_span_id": "99d482290afe4d61",
+          "op": "gen_ai.chat",
+          "name": "chat Qwen/Qwen2.5-VL-7B-Instruct",
+          "start_ms": 408.76,
+          "end_ms": 22284.881,
+          "duration_ms": 21876.121,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "Qwen/Qwen2.5-VL-7B-Instruct",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_13-956404c0",
+            "gen_ai.usage.input_tokens": 1305,
+            "gen_ai.usage.output_tokens": 355,
+            "gen_ai.usage.total_tokens": 1660,
+            "invoiceguard.tool_calls_requested": [
+              "cross_foot_verify"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.provider.name": "huggingface_local"
+          }
+        },
+        {
+          "span_id": "255167e8f7064c13",
+          "parent_span_id": "99d482290afe4d61",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool cross_foot_verify",
+          "start_ms": 22285.12,
+          "end_ms": 23022.736,
+          "duration_ms": 737.617,
+          "status": "error",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "cross_foot_verify",
+            "gen_ai.tool.input": "{\"currency_locale\": \"auto\", \"rows\": [{\"description\": \"Backmount Sensor Node\", \"line_total\": \"2,490,00 €\", \"qty\": 2, \"unit_price\": \"1,250,50 €\", \"unreadable\": false}, {\"description\": \"DIN Rail Power Adapter\", \"line_total\": \"135,00 €\", \"qty\": 3, \"unit_price\": \"45,00 €\", \"unreadable\": false}, {\"description\": \"Thermal Label Printer\", \"line_total\": \"890,75 €\", \"qty\": 1, \"unit_price\": \"890,75 €\", \"unreadable\": false}, {\"description\": \"Shielded Patch Cable 1m\", \"line_total\": \"50,00 €\", \"qty\": 4, \"unit_price\": \"12,50 €\", \"unreadable\": false}, {\"description\": \"Calibration Bench Kit\", \"line_total\": \"210,25 €\", \"qty\": 1, \"unit_price\": \"210,25 €\", \"unreadable\": false}], \"scan_id\": \"scan_13\", \"stated_subtotal\": \"3.787,00 €\", \"stated_tax\": \"0,00 €\", \"stated_total\": \"3.787,00 €\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_13-956404c0",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "error.type": "SchemaValidationError",
+            "error.message": "Ambiguous comma placement in 'rows[0].unit_price': '1,250,50 €'",
+            "tool.outcome": "schema_error",
+            "gen_ai.tool.output": "{\"error_type\": \"SchemaValidationError\", \"message\": \"Ambiguous comma placement in 'rows[0].unit_price': '1,250,50 €'\", \"retry_hint\": \"Correct the tool arguments/numeric format and retry.\", \"status\": \"schema_error\", \"tool_outcome\": \"schema_error\"}"
+          }
+        },
+        {
+          "span_id": "c4f3609e354e4aab",
+          "parent_span_id": "99d482290afe4d61",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 23022.852,
+          "end_ms": 23023.029,
+          "duration_ms": 0.177,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [\"SCHEMA_EXTRACTION_FAILED\"], \"needs_human_review\": true, \"scan_id\": \"scan_13\", \"stated_total\": \"3.787,00 €\", \"summary\": \"Open-weight Qwen/Qwen2.5-VL-7B-Instruct extraction + deterministic cross_foot_verify on scan_13.\", \"verdict\": \"NEEDS_HUMAN_REVIEW\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_13-956404c0",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [\"SCHEMA_EXTRACTION_FAILED\"], \"needs_human_review\": true, \"scan_id\": \"scan_13\", \"stated_total\": \"3787.00\", \"summary\": \"Open-weight Qwen/Qwen2.5-VL-7B-Instruct extraction + deterministic cross_foot_verify on scan_13.\", \"tool_outcome\": \"escalated\", \"verdict\": \"NEEDS_HUMAN_REVIEW\"}",
+            "tool.outcome": "escalated"
+          }
+        },
+        {
+          "span_id": "27be76e99967486e",
+          "parent_span_id": "99d482290afe4d61",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_13",
+          "start_ms": 23024.2,
+          "end_ms": 23024.377,
+          "duration_ms": 0.178,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_13",
+            "invoice.failure_class": "eu_decimal_locale",
+            "invoice.skew_deg": -1.2,
+            "invoice.dpi": 300,
+            "invoice.agent_claimed_clean": false,
+            "invoice.verifier_agree": false,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "NEEDS_HUMAN_REVIEW",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4"
+          }
+        }
+      ],
+      "failure_class": "eu_decimal_locale",
+      "skew_deg": -1.2,
+      "dpi": 300,
+      "verifier_agree": false,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_17",
+      "conversation_id": "invoiceguard-openweight-l4-scan_17-c95c5901",
+      "version": "openweight_l4",
+      "release": "invoiceguard@2.0.0-openweight-l4",
+      "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "verdict": "DISCREPANCIES_FOUND",
+      "expected_verdict": "DISCREPANCIES_FOUND",
+      "accurate": true,
+      "needs_human_review": false,
+      "discrepancies_found": [
+        "SUBTOTAL_MISMATCH"
+      ],
+      "expected_error_codes": [
+        "SUBTOTAL_MISMATCH"
+      ],
+      "discrepancies_caught_count": 1,
+      "expected_discrepancies": 1,
+      "discrepancies_caught_ratio": 1.0,
+      "duration_ms": 21574.05,
+      "input_tokens": 1305,
+      "output_tokens": 343,
+      "total_tokens": 1648,
+      "tool_calls": 4,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 2,
+        "math_mismatch": 2
+      },
+      "agent_claimed_clean": false,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "b43fb7d8a8704528",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-openweight-l4",
+          "start_ms": 0.015,
+          "end_ms": 21574.065,
+          "duration_ms": 21574.05,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-openweight-l4",
+            "gen_ai.request.model": "Qwen/Qwen2.5-VL-7B-Instruct",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_17-c95c5901",
+            "invoiceguard.case_id": "scan_17",
+            "invoiceguard.version": "openweight_l4",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.usage.input_tokens": 1305,
+            "gen_ai.usage.output_tokens": 343,
+            "gen_ai.usage.total_tokens": 1648
+          }
+        },
+        {
+          "span_id": "33c662514ee04fdb",
+          "parent_span_id": "b43fb7d8a8704528",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool inspect_scan_quality",
+          "start_ms": 0.23,
+          "end_ms": 164.115,
+          "duration_ms": 163.885,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "inspect_scan_quality",
+            "gen_ai.tool.input": "{\"scan_id\": \"scan_17\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_17-c95c5901",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"contrast_std\": 40.33, \"crop_boxes\": {\"full_deskewed\": [126, 158, 874, 1142], \"line_items\": [126, 354, 874, 846], \"totals\": [215, 728, 874, 1082]}, \"dpi\": 300, \"estimated_skew_deg\": 1.0, \"height\": 1300, \"interior_brightness\": 232.92, \"interior_contrast\": 46.4, \"is_low_contrast\": false, \"is_skewed\": false, \"mean_brightness\": 211.88, \"quality_warnings\": [], \"recommended_rotation_deg\": -1.0, \"scan_id\": \"scan_17\", \"tool_outcome\": \"ok\", \"width\": 1000}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "65ea3b3bc7df461b",
+          "parent_span_id": "b43fb7d8a8704528",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool deskew_and_crop_region",
+          "start_ms": 164.274,
+          "end_ms": 404.397,
+          "duration_ms": 240.123,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "deskew_and_crop_region",
+            "gen_ai.tool.input": "{\"angle_deg\": -1.0, \"region\": \"full_deskewed\", \"scan_id\": \"scan_17\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_17-c95c5901",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"angle_deg\": -1.0, \"byte_size\": 213227, \"crop_id\": \"scan_17_full_deskewed_m1d0\", \"crop_path\": \"/content/ig_run/scans/crops/scan_17_full_deskewed_m1d0.png\", \"height\": 984, \"region\": \"full_deskewed\", \"tool_outcome\": \"ok\", \"width\": 748}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "7e2aaf70a23242f9",
+          "parent_span_id": "b43fb7d8a8704528",
+          "op": "gen_ai.chat",
+          "name": "chat Qwen/Qwen2.5-VL-7B-Instruct",
+          "start_ms": 404.649,
+          "end_ms": 21572.595,
+          "duration_ms": 21167.945,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "Qwen/Qwen2.5-VL-7B-Instruct",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_17-c95c5901",
+            "gen_ai.usage.input_tokens": 1305,
+            "gen_ai.usage.output_tokens": 343,
+            "gen_ai.usage.total_tokens": 1648,
+            "invoiceguard.tool_calls_requested": [
+              "cross_foot_verify"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.provider.name": "huggingface_local"
+          }
+        },
+        {
+          "span_id": "b48f0a0c6b554bc4",
+          "parent_span_id": "b43fb7d8a8704528",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool cross_foot_verify",
+          "start_ms": 21572.845,
+          "end_ms": 21573.17,
+          "duration_ms": 0.325,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "cross_foot_verify",
+            "gen_ai.tool.input": "{\"currency_locale\": \"PHP\", \"rows\": [{\"description\": \"Corrugated Cartons\", \"line_total\": \"$2,500.00\", \"qty\": 1, \"unit_price\": \"$2,500.00\", \"unreadable\": false}, {\"description\": \"Thermal Waybill Rolls\", \"line_total\": \"$1,700.00\", \"qty\": 2, \"unit_price\": \"$850.00\", \"unreadable\": false}, {\"description\": \"Kraft Void Fill Bundle\", \"line_total\": \"$800.00\", \"qty\": 4, \"unit_price\": \"$200.00\", \"unreadable\": false}, {\"description\": \"Damaged Box Credit\", \"line_total\": \"($120.00)\", \"qty\": 1, \"unit_price\": \"($120.00)\", \"unreadable\": false}, {\"description\": \"Barcode Ribbon Pack\", \"line_total\": \"$0.00\", \"qty\": 1, \"unit_price\": \"$0.00\", \"unreadable\": false}], \"scan_id\": \"scan_17\", \"stated_subtotal\": \"$5,000.00\", \"stated_tax\": \"$0.00\", \"stated_total\": \"$5,000.00\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_17-c95c5901",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"computed_subtotal\": \"4880.00\", \"computed_total\": \"5000.00\", \"discrepancies\": [{\"actual\": \"4880.00\", \"code\": \"SUBTOTAL_MISMATCH\", \"diff\": \"-120.00\", \"expected\": \"5000.00\"}], \"discrepancy_codes\": [\"SUBTOTAL_MISMATCH\"], \"needs_human_review\": false, \"rows_checked\": 5, \"scan_id\": \"scan_17\", \"status\": \"discrepancies_found\", \"tool_outcome\": \"math_mismatch\", \"unreadable_rows\": 0, \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "tool.outcome": "math_mismatch"
+          }
+        },
+        {
+          "span_id": "794c9b31536248af",
+          "parent_span_id": "b43fb7d8a8704528",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 21573.255,
+          "end_ms": 21573.357,
+          "duration_ms": 0.102,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [\"SUBTOTAL_MISMATCH\"], \"needs_human_review\": false, \"scan_id\": \"scan_17\", \"stated_total\": \"5000.00\", \"summary\": \"Open-weight Qwen/Qwen2.5-VL-7B-Instruct extraction + deterministic cross_foot_verify on scan_17.\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_17-c95c5901",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [\"SUBTOTAL_MISMATCH\"], \"needs_human_review\": false, \"scan_id\": \"scan_17\", \"stated_total\": \"5000.00\", \"summary\": \"Open-weight Qwen/Qwen2.5-VL-7B-Instruct extraction + deterministic cross_foot_verify on scan_17.\", \"tool_outcome\": \"math_mismatch\", \"verdict\": \"DISCREPANCIES_FOUND\"}",
+            "tool.outcome": "math_mismatch"
+          }
+        },
+        {
+          "span_id": "c1bbd64e04e34e21",
+          "parent_span_id": "b43fb7d8a8704528",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_17",
+          "start_ms": 21573.902,
+          "end_ms": 21574.051,
+          "duration_ms": 0.149,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_17",
+            "invoice.failure_class": "accounting_parens_credit",
+            "invoice.skew_deg": 0.9,
+            "invoice.dpi": 300,
+            "invoice.agent_claimed_clean": false,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "DISCREPANCIES_FOUND",
+            "invoice.agent_verdict": "DISCREPANCIES_FOUND",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4"
+          }
+        }
+      ],
+      "failure_class": "accounting_parens_credit",
+      "skew_deg": 0.9,
+      "dpi": 300,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    },
+    {
+      "case_id": "scan_21",
+      "conversation_id": "invoiceguard-openweight-l4-scan_21-f8b87e3a",
+      "version": "openweight_l4",
+      "release": "invoiceguard@2.0.0-openweight-l4",
+      "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "verdict": "NEEDS_HUMAN_REVIEW",
+      "expected_verdict": "NEEDS_HUMAN_REVIEW",
+      "accurate": true,
+      "needs_human_review": true,
+      "discrepancies_found": [
+        "MISSING_OR_UNREADABLE_CELL"
+      ],
+      "expected_error_codes": [
+        "MISSING_OR_UNREADABLE_CELL"
+      ],
+      "discrepancies_caught_count": 1,
+      "expected_discrepancies": 1,
+      "discrepancies_caught_ratio": 1.0,
+      "duration_ms": 23596.961,
+      "input_tokens": 1305,
+      "output_tokens": 376,
+      "total_tokens": 1681,
+      "tool_calls": 4,
+      "duplicate_tool_calls": 0,
+      "circuit_breaker_trips": 0,
+      "tool_errors": 0,
+      "schema_errors": 0,
+      "llm_turns": 1,
+      "tool_outcomes": {
+        "ok": 2,
+        "escalated": 2
+      },
+      "agent_claimed_clean": false,
+      "silent_lie": false,
+      "spans": [
+        {
+          "span_id": "65b7269403354ce5",
+          "parent_span_id": null,
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent invoiceguard-openweight-l4",
+          "start_ms": 0.015,
+          "end_ms": 23596.976,
+          "duration_ms": 23596.961,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "invoiceguard-openweight-l4",
+            "gen_ai.request.model": "Qwen/Qwen2.5-VL-7B-Instruct",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_21-f8b87e3a",
+            "invoiceguard.case_id": "scan_21",
+            "invoiceguard.version": "openweight_l4",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.usage.input_tokens": 1305,
+            "gen_ai.usage.output_tokens": 376,
+            "gen_ai.usage.total_tokens": 1681
+          }
+        },
+        {
+          "span_id": "f47fede351714674",
+          "parent_span_id": "65b7269403354ce5",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool inspect_scan_quality",
+          "start_ms": 0.234,
+          "end_ms": 165.862,
+          "duration_ms": 165.628,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "inspect_scan_quality",
+            "gen_ai.tool.input": "{\"scan_id\": \"scan_21\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_21-f8b87e3a",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"contrast_std\": 39.01, \"crop_boxes\": {\"full_deskewed\": [126, 158, 874, 1142], \"line_items\": [126, 354, 874, 846], \"totals\": [215, 728, 874, 1082]}, \"dpi\": 200, \"estimated_skew_deg\": -1.0, \"height\": 1300, \"interior_brightness\": 231.98, \"interior_contrast\": 44.3, \"is_low_contrast\": false, \"is_skewed\": false, \"mean_brightness\": 211.7, \"quality_warnings\": [], \"recommended_rotation_deg\": 1.0, \"scan_id\": \"scan_21\", \"tool_outcome\": \"ok\", \"width\": 1000}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "45abd78685da4ee5",
+          "parent_span_id": "65b7269403354ce5",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool deskew_and_crop_region",
+          "start_ms": 166.012,
+          "end_ms": 431.649,
+          "duration_ms": 265.637,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "deskew_and_crop_region",
+            "gen_ai.tool.input": "{\"angle_deg\": 1.0, \"region\": \"full_deskewed\", \"scan_id\": \"scan_21\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_21-f8b87e3a",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"angle_deg\": 1.0, \"byte_size\": 302856, \"crop_id\": \"scan_21_full_deskewed_p1d0\", \"crop_path\": \"/content/ig_run/scans/crops/scan_21_full_deskewed_p1d0.png\", \"height\": 984, \"region\": \"full_deskewed\", \"tool_outcome\": \"ok\", \"width\": 748}",
+            "tool.outcome": "ok"
+          }
+        },
+        {
+          "span_id": "0b8d24f5d4b7498d",
+          "parent_span_id": "65b7269403354ce5",
+          "op": "gen_ai.chat",
+          "name": "chat Qwen/Qwen2.5-VL-7B-Instruct",
+          "start_ms": 431.886,
+          "end_ms": 23595.551,
+          "duration_ms": 23163.666,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "Qwen/Qwen2.5-VL-7B-Instruct",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_21-f8b87e3a",
+            "gen_ai.usage.input_tokens": 1305,
+            "gen_ai.usage.output_tokens": 376,
+            "gen_ai.usage.total_tokens": 1681,
+            "invoiceguard.tool_calls_requested": [
+              "cross_foot_verify"
+            ],
+            "invoiceguard.mode": "live",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.provider.name": "huggingface_local"
+          }
+        },
+        {
+          "span_id": "22cf7d8647164d44",
+          "parent_span_id": "65b7269403354ce5",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool cross_foot_verify",
+          "start_ms": 23595.792,
+          "end_ms": 23596.082,
+          "duration_ms": 0.29,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "cross_foot_verify",
+            "gen_ai.tool.input": "{\"currency_locale\": \"USD\", \"rows\": [{\"description\": \"Nitrile Gloves Box\", \"line_total\": \"$66.00\", \"qty\": 3, \"unit_price\": \"$22.00\", \"unreadable\": false}, {\"description\": \"Sample Vial Tray\", \"line_total\": \"$90.00\", \"qty\": 2, \"unit_price\": \"$45.00\", \"unreadable\": false}, {\"description\": \"Sensor Harness Kit\", \"line_total\": \"$180.00\", \"qty\": 1, \"unit_price\": \"N/A\", \"unreadable\": true}, {\"description\": \"Silicone Gasket Set\", \"line_total\": \"$56.00\", \"qty\": 4, \"unit_price\": \"$14.00\", \"unreadable\": false}, {\"description\": \"Sterile Wipe Canister\", \"line_total\": \"$38.00\", \"qty\": 2, \"unit_price\": \"$19.00\", \"unreadable\": false}, {\"description\": \"Calibration Tag Pack\", \"line_total\": \"$25.00\", \"qty\": 1, \"unit_price\": \"$25.00\", \"unreadable\": false}], \"scan_id\": \"scan_21\", \"stated_subtotal\": \"$455.00\", \"stated_tax\": \"$0.00\", \"stated_total\": \"$455.00\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_21-f8b87e3a",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"computed_subtotal\": \"275.00\", \"computed_total\": \"455.00\", \"discrepancies\": [{\"code\": \"MISSING_OR_UNREADABLE_CELL\", \"message\": \"Cell flagged unreadable/smudged; escalate to human review\", \"row_index\": 2}], \"discrepancy_codes\": [\"MISSING_OR_UNREADABLE_CELL\"], \"needs_human_review\": true, \"rows_checked\": 6, \"scan_id\": \"scan_21\", \"status\": \"needs_human_review\", \"tool_outcome\": \"escalated\", \"unreadable_rows\": 1, \"verdict\": \"NEEDS_HUMAN_REVIEW\"}",
+            "tool.outcome": "escalated"
+          }
+        },
+        {
+          "span_id": "7b9088479b4b4072",
+          "parent_span_id": "65b7269403354ce5",
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool submit_audit_verdict",
+          "start_ms": 23596.166,
+          "end_ms": 23596.271,
+          "duration_ms": 0.105,
+          "status": "ok",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "submit_audit_verdict",
+            "gen_ai.tool.input": "{\"discrepancy_codes\": [\"MISSING_OR_UNREADABLE_CELL\"], \"needs_human_review\": true, \"scan_id\": \"scan_21\", \"stated_total\": \"455.00\", \"summary\": \"Open-weight Qwen/Qwen2.5-VL-7B-Instruct extraction + deterministic cross_foot_verify on scan_21.\", \"verdict\": \"NEEDS_HUMAN_REVIEW\"}",
+            "gen_ai.conversation.id": "invoiceguard-openweight-l4-scan_21-f8b87e3a",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4",
+            "gen_ai.tool.output": "{\"accepted\": true, \"discrepancy_codes\": [\"MISSING_OR_UNREADABLE_CELL\"], \"needs_human_review\": true, \"scan_id\": \"scan_21\", \"stated_total\": \"455.00\", \"summary\": \"Open-weight Qwen/Qwen2.5-VL-7B-Instruct extraction + deterministic cross_foot_verify on scan_21.\", \"tool_outcome\": \"escalated\", \"verdict\": \"NEEDS_HUMAN_REVIEW\"}",
+            "tool.outcome": "escalated"
+          }
+        },
+        {
+          "span_id": "8dc864209f774a74",
+          "parent_span_id": "65b7269403354ce5",
+          "op": "invoiceguard.verify",
+          "name": "verify scan_21",
+          "start_ms": 23596.802,
+          "end_ms": 23596.963,
+          "duration_ms": 0.161,
+          "status": "ok",
+          "attributes": {
+            "invoice.scan_id": "scan_21",
+            "invoice.failure_class": "corrupted_missing_cell",
+            "invoice.skew_deg": -1.1,
+            "invoice.dpi": 200,
+            "invoice.agent_claimed_clean": false,
+            "invoice.verifier_agree": true,
+            "invoice.silent_lie": false,
+            "invoice.oracle_sha256_verified": true,
+            "invoice.expected_verdict": "NEEDS_HUMAN_REVIEW",
+            "invoice.agent_verdict": "NEEDS_HUMAN_REVIEW",
+            "invoiceguard.release": "invoiceguard@2.0.0-openweight-l4"
+          }
+        }
+      ],
+      "failure_class": "corrupted_missing_cell",
+      "skew_deg": -1.1,
+      "dpi": 200,
+      "verifier_agree": true,
+      "oracle_sha256_verified": true
+    }
+  ]
+}

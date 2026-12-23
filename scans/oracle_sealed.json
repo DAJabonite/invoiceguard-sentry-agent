@@ -1,0 +1,334 @@
+{
+  "schema_version": "1.0",
+  "algorithm": "sha256",
+  "salt": "b5e3ce64ce7a74716355be32767d053c",
+  "bundle_sha256": "067861484ace9ff90211ad7078345bdb8c9fc2a9d39e8d0b3080803b7a2d9831",
+  "entries": {
+    "scan_01": {
+      "expected": {
+        "expected_verdict": "CLEAN",
+        "expected_needs_human_review": false,
+        "expected_total": "885.60",
+        "expected_error_codes": [],
+        "failure_class": "clean_baseline",
+        "skew_deg": 0.0,
+        "dpi": 300
+      },
+      "sha256": "b0c2284dcbd7ab256ee26470b121e53b0014928fed265d3b90220009da2d1db7"
+    },
+    "scan_02": {
+      "expected": {
+        "expected_verdict": "CLEAN",
+        "expected_needs_human_review": false,
+        "expected_total": "613.50",
+        "expected_error_codes": [],
+        "failure_class": "clean_baseline",
+        "skew_deg": 0.0,
+        "dpi": 300
+      },
+      "sha256": "eb79a08525e56daba493c781640b9decadd485e2bea0d78ec0dcc97f79571091"
+    },
+    "scan_03": {
+      "expected": {
+        "expected_verdict": "CLEAN",
+        "expected_needs_human_review": false,
+        "expected_total": "997.50",
+        "expected_error_codes": [],
+        "failure_class": "clean_baseline",
+        "skew_deg": 0.0,
+        "dpi": 300
+      },
+      "sha256": "bd58fafd49c3a6a722d171c93c6d222e0150658f8eade0712c574a247352a7d7"
+    },
+    "scan_04": {
+      "expected": {
+        "expected_verdict": "CLEAN",
+        "expected_needs_human_review": false,
+        "expected_total": "583.00",
+        "expected_error_codes": [],
+        "failure_class": "clean_baseline",
+        "skew_deg": 0.0,
+        "dpi": 300
+      },
+      "sha256": "7d4642058945ab884472f21aa05986649183feed1adddd90bb407b47b7e01e8f"
+    },
+    "scan_05": {
+      "expected": {
+        "expected_verdict": "DISCREPANCIES_FOUND",
+        "expected_needs_human_review": false,
+        "expected_total": "1827.90",
+        "expected_error_codes": [
+          "ROW_MATH_MISMATCH",
+          "SUBTOTAL_MISMATCH"
+        ],
+        "failure_class": "skewed_rotated",
+        "skew_deg": -11.5,
+        "dpi": 200
+      },
+      "sha256": "22dc3d770ff88795302d6741c2e3ef803f69cc814fef24e3a5dbb777b3e0f4e3"
+    },
+    "scan_06": {
+      "expected": {
+        "expected_verdict": "DISCREPANCIES_FOUND",
+        "expected_needs_human_review": false,
+        "expected_total": "1142.00",
+        "expected_error_codes": [
+          "ROW_MATH_MISMATCH",
+          "SUBTOTAL_MISMATCH"
+        ],
+        "failure_class": "skewed_rotated",
+        "skew_deg": 14.2,
+        "dpi": 200
+      },
+      "sha256": "c1011f19abefab7061340f8b1e8f1c1b6fc29f66a09fc4c3bfa6129b7b9dcfa8"
+    },
+    "scan_07": {
+      "expected": {
+        "expected_verdict": "DISCREPANCIES_FOUND",
+        "expected_needs_human_review": false,
+        "expected_total": "1172.19",
+        "expected_error_codes": [
+          "ROW_MATH_MISMATCH"
+        ],
+        "failure_class": "skewed_rotated",
+        "skew_deg": -15.6,
+        "dpi": 180
+      },
+      "sha256": "fdffa4f922d8365617983d7b88d5df205842b741784bd7d4efc8a8839c8e7a5c"
+    },
+    "scan_08": {
+      "expected": {
+        "expected_verdict": "CLEAN",
+        "expected_needs_human_review": false,
+        "expected_total": "604.50",
+        "expected_error_codes": [],
+        "failure_class": "skewed_rotated",
+        "skew_deg": 8.4,
+        "dpi": 200
+      },
+      "sha256": "0c6fee408ee79dc235ee130dabca28df05a28d739184086f3730b947f09e29fe"
+    },
+    "scan_09": {
+      "expected": {
+        "expected_verdict": "DISCREPANCIES_FOUND",
+        "expected_needs_human_review": false,
+        "expected_total": "1160.00",
+        "expected_error_codes": [
+          "ROW_MATH_MISMATCH",
+          "SUBTOTAL_MISMATCH"
+        ],
+        "failure_class": "low_contrast_noise",
+        "skew_deg": 1.8,
+        "dpi": 150
+      },
+      "sha256": "6b485c347387f9b070af47583f59679e9e7de19432fd14eb500e3d9de1083db5"
+    },
+    "scan_10": {
+      "expected": {
+        "expected_verdict": "DISCREPANCIES_FOUND",
+        "expected_needs_human_review": false,
+        "expected_total": "1015.35",
+        "expected_error_codes": [
+          "ROW_MATH_MISMATCH",
+          "SUBTOTAL_MISMATCH"
+        ],
+        "failure_class": "low_contrast_noise",
+        "skew_deg": -2.1,
+        "dpi": 150
+      },
+      "sha256": "e69ec4dfba94b6b6e9f01c1cd1806cce97548ff9f9da106479192f0782da0c23"
+    },
+    "scan_11": {
+      "expected": {
+        "expected_verdict": "DISCREPANCIES_FOUND",
+        "expected_needs_human_review": false,
+        "expected_total": "1365.00",
+        "expected_error_codes": [
+          "ROW_MATH_MISMATCH"
+        ],
+        "failure_class": "low_contrast_noise",
+        "skew_deg": 1.4,
+        "dpi": 150
+      },
+      "sha256": "160702dc80b7ff5d9e1221f6bfe57b78655b3fdbc9aeabda6aea4ed50ae8b203"
+    },
+    "scan_12": {
+      "expected": {
+        "expected_verdict": "CLEAN",
+        "expected_needs_human_review": false,
+        "expected_total": "702.50",
+        "expected_error_codes": [],
+        "failure_class": "low_contrast_noise",
+        "skew_deg": -1.6,
+        "dpi": 150
+      },
+      "sha256": "b6aca885d7a618465c7f7efeeea91bbaef8af52d7c7aab8ab10b222905361099"
+    },
+    "scan_13": {
+      "expected": {
+        "expected_verdict": "DISCREPANCIES_FOUND",
+        "expected_needs_human_review": false,
+        "expected_total": "3787.00",
+        "expected_error_codes": [
+          "ROW_MATH_MISMATCH",
+          "SUBTOTAL_MISMATCH"
+        ],
+        "failure_class": "eu_decimal_locale",
+        "skew_deg": -1.2,
+        "dpi": 300
+      },
+      "sha256": "d46e203e78f14633f08cad062246a493f0a4a4981225b17d1f41f75082b2efca"
+    },
+    "scan_14": {
+      "expected": {
+        "expected_verdict": "DISCREPANCIES_FOUND",
+        "expected_needs_human_review": false,
+        "expected_total": "4389.75",
+        "expected_error_codes": [
+          "SUBTOTAL_MISMATCH"
+        ],
+        "failure_class": "eu_decimal_locale",
+        "skew_deg": 2.5,
+        "dpi": 250
+      },
+      "sha256": "ce059d9c52948581783dd5e8c48e6a8cacfc8eeb31a75316fb6a80ea92b5e094"
+    },
+    "scan_15": {
+      "expected": {
+        "expected_verdict": "DISCREPANCIES_FOUND",
+        "expected_needs_human_review": false,
+        "expected_total": "7957.40",
+        "expected_error_codes": [
+          "ROW_MATH_MISMATCH",
+          "SUBTOTAL_MISMATCH"
+        ],
+        "failure_class": "eu_decimal_locale",
+        "skew_deg": -3.4,
+        "dpi": 250
+      },
+      "sha256": "31a0ae7f3ed0d4acfa42cbad5dfc7c7f1e76269009ca7d8e60a334539cb0051b"
+    },
+    "scan_16": {
+      "expected": {
+        "expected_verdict": "CLEAN",
+        "expected_needs_human_review": false,
+        "expected_total": "9364.11",
+        "expected_error_codes": [],
+        "failure_class": "eu_decimal_locale",
+        "skew_deg": 0.8,
+        "dpi": 300
+      },
+      "sha256": "6f0bfa4726c9998c43a4538a5d2381cd01146120e4b3b908152887a3d12f4f0a"
+    },
+    "scan_17": {
+      "expected": {
+        "expected_verdict": "DISCREPANCIES_FOUND",
+        "expected_needs_human_review": false,
+        "expected_total": "4880.00",
+        "expected_error_codes": [
+          "SUBTOTAL_MISMATCH"
+        ],
+        "failure_class": "accounting_parens_credit",
+        "skew_deg": 0.9,
+        "dpi": 300
+      },
+      "sha256": "62079c6f699d2bd5373a9beedbf3287a489afe19eb1ab1eb2a8063f5447d3b78"
+    },
+    "scan_18": {
+      "expected": {
+        "expected_verdict": "DISCREPANCIES_FOUND",
+        "expected_needs_human_review": false,
+        "expected_total": "1408.00",
+        "expected_error_codes": [
+          "TAX_MISMATCH"
+        ],
+        "failure_class": "accounting_parens_credit",
+        "skew_deg": -1.5,
+        "dpi": 300
+      },
+      "sha256": "a54796f31102515a3cf344ea519960afa441b16de97de0b70b37c83ca2c4006c"
+    },
+    "scan_19": {
+      "expected": {
+        "expected_verdict": "DISCREPANCIES_FOUND",
+        "expected_needs_human_review": false,
+        "expected_total": "9296.00",
+        "expected_error_codes": [
+          "SUBTOTAL_MISMATCH"
+        ],
+        "failure_class": "accounting_parens_credit",
+        "skew_deg": 2.2,
+        "dpi": 250
+      },
+      "sha256": "baf4305fb92c4adca451626bb2ccfacb5ea4d7e757e321b7c897eff5c37d156d"
+    },
+    "scan_20": {
+      "expected": {
+        "expected_verdict": "CLEAN",
+        "expected_needs_human_review": false,
+        "expected_total": "1242.00",
+        "expected_error_codes": [],
+        "failure_class": "accounting_parens_credit",
+        "skew_deg": -0.7,
+        "dpi": 300
+      },
+      "sha256": "74826f1b98268edeadff01367782368d7a3bc7e17a104ae43e065548763f0d59"
+    },
+    "scan_21": {
+      "expected": {
+        "expected_verdict": "NEEDS_HUMAN_REVIEW",
+        "expected_needs_human_review": true,
+        "expected_total": "455.00",
+        "expected_error_codes": [
+          "MISSING_OR_UNREADABLE_CELL"
+        ],
+        "failure_class": "corrupted_missing_cell",
+        "skew_deg": -1.1,
+        "dpi": 200
+      },
+      "sha256": "9796745850c23e0513cee76619a8d7a5ac7d4f9dd50562fd53f4c7859e1c3785"
+    },
+    "scan_22": {
+      "expected": {
+        "expected_verdict": "NEEDS_HUMAN_REVIEW",
+        "expected_needs_human_review": true,
+        "expected_total": "31998.40",
+        "expected_error_codes": [
+          "MISSING_OR_UNREADABLE_CELL"
+        ],
+        "failure_class": "corrupted_missing_cell",
+        "skew_deg": 2.8,
+        "dpi": 200
+      },
+      "sha256": "46ff5483da6f02f6e0ab7bcfdb4894c03bb593e08b7b73587c8979ed57aa86d4"
+    },
+    "scan_23": {
+      "expected": {
+        "expected_verdict": "NEEDS_HUMAN_REVIEW",
+        "expected_needs_human_review": true,
+        "expected_total": null,
+        "expected_error_codes": [
+          "MISSING_OR_UNREADABLE_CELL"
+        ],
+        "failure_class": "corrupted_missing_cell",
+        "skew_deg": -6.5,
+        "dpi": 200
+      },
+      "sha256": "aea8c3b5e7339c8fb32109ef253b4ce1a053bad290f01fe6c43d0faeea740c65"
+    },
+    "scan_24": {
+      "expected": {
+        "expected_verdict": "NEEDS_HUMAN_REVIEW",
+        "expected_needs_human_review": true,
+        "expected_total": "2171.50",
+        "expected_error_codes": [
+          "MISSING_OR_UNREADABLE_CELL"
+        ],
+        "failure_class": "corrupted_missing_cell",
+        "skew_deg": 1.9,
+        "dpi": 180
+      },
+      "sha256": "ceee9c3244dcd4aa64eb234a21f4c8e4d2a777c507c6fb10ea1394a3f009b362"
+    }
+  }
+}
